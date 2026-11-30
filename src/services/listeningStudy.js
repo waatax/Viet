@@ -12,7 +12,8 @@ export function recordListeningCheck(records, id, correct, now = Date.now()) {
   // Early repeat never advances the schedule; errors always return to reinforcement.
   const level = correct ? Math.min(3, (previous?.level || 0) + (!previous || now >= previous.due ? 1 : 0)) : 0;
   const due = correct && previous && now < previous.due ? previous.due : now + (correct ? [1, 1, 3, 7][level] * DAY : 10 * 60000);
-  return { ...records, [id]: { level, due, correct, attempts: (previous?.attempts || 0) + 1 } };
+  const earned = correct || previous?.earned === true || previous?.correct === true;
+  return { ...records, [id]: { level, due, correct, earned, attempts: (previous?.attempts || 0) + 1 } };
 }
 export function saveListeningStudy(records) {
   try { localStorage.setItem(KEY, JSON.stringify(records)); return true; } catch { return false; }

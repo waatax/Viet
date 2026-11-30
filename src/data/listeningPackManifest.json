@@ -406,5 +406,533 @@
       "seconds": 13.655,
       "bytes": 109937
     }
+  },
+  "cafe-allergy": {
+    "1": {
+      "file": "listening/cafe-allergy-1.mp3",
+      "seconds": 26.09,
+      "bytes": 209576
+    },
+    "0.75": {
+      "file": "listening/cafe-allergy-0.75.mp3",
+      "seconds": 29.535,
+      "bytes": 237035
+    },
+    "1.25": {
+      "file": "listening/cafe-allergy-1.25.mp3",
+      "seconds": 24.037,
+      "bytes": 193067
+    },
+    "role": {
+      "file": "listening/cafe-allergy-role.mp3",
+      "seconds": 22.192,
+      "bytes": 178281
+    }
+  },
+  "cafe-wrong": {
+    "1": {
+      "file": "listening/cafe-wrong-1.mp3",
+      "seconds": 29.879,
+      "bytes": 239717
+    },
+    "0.75": {
+      "file": "listening/cafe-wrong-0.75.mp3",
+      "seconds": 33.818,
+      "bytes": 271400
+    },
+    "1.25": {
+      "file": "listening/cafe-wrong-1.25.mp3",
+      "seconds": 27.53,
+      "bytes": 221096
+    },
+    "role": {
+      "file": "listening/cafe-wrong-role.mp3",
+      "seconds": 23.68,
+      "bytes": 190182
+    }
+  },
+  "cafe-share": {
+    "1": {
+      "file": "listening/cafe-share-1.mp3",
+      "seconds": 26.575,
+      "bytes": 213419
+    },
+    "0.75": {
+      "file": "listening/cafe-share-0.75.mp3",
+      "seconds": 29.956,
+      "bytes": 240494
+    },
+    "1.25": {
+      "file": "listening/cafe-share-1.25.mp3",
+      "seconds": 24.549,
+      "bytes": 197102
+    },
+    "role": {
+      "file": "listening/cafe-share-role.mp3",
+      "seconds": 22.072,
+      "bytes": 177324
+    }
+  },
+  "cafe-reserve": {
+    "1": {
+      "file": "listening/cafe-reserve-1.mp3",
+      "seconds": 24.722,
+      "bytes": 198626
+    },
+    "0.75": {
+      "file": "listening/cafe-reserve-0.75.mp3",
+      "seconds": 28.012,
+      "bytes": 224933
+    },
+    "1.25": {
+      "file": "listening/cafe-reserve-1.25.mp3",
+      "seconds": 22.758,
+      "bytes": 182885
+    },
+    "role": {
+      "file": "listening/cafe-reserve-role.mp3",
+      "seconds": 21.784,
+      "bytes": 175011
+    }
+  },
+  "shop-try": {
+    "1": {
+      "file": "listening/shop-try-1.mp3",
+      "seconds": 26.093,
+      "bytes": 209579
+    },
+    "0.75": {
+      "file": "listening/shop-try-0.75.mp3",
+      "seconds": 29.616,
+      "bytes": 237614
+    },
+    "1.25": {
+      "file": "listening/shop-try-1.25.mp3",
+      "seconds": 23.987,
+      "bytes": 192686
+    },
+    "role": {
+      "file": "listening/shop-try-role.mp3",
+      "seconds": 22.48,
+      "bytes": 180588
+    }
+  },
+  "shop-return": {
+    "1": {
+      "file": "listening/shop-return-1.mp3",
+      "seconds": 25.06,
+      "bytes": 201311
+    },
+    "0.75": {
+      "file": "listening/shop-return-0.75.mp3",
+      "seconds": 28.288,
+      "bytes": 227042
+    },
+    "1.25": {
+      "file": "listening/shop-return-1.25.mp3",
+      "seconds": 23.125,
+      "bytes": 185762
+    },
+    "role": {
+      "file": "listening/shop-return-role.mp3",
+      "seconds": 21.592,
+      "bytes": 173472
+    }
+  },
+  "shop-quantity": {
+    "1": {
+      "file": "listening/shop-quantity-1.mp3",
+      "seconds": 25.074,
+      "bytes": 201317
+    },
+    "0.75": {
+      "file": "listening/shop-quantity-0.75.mp3",
+      "seconds": 28.13,
+      "bytes": 225896
+    },
+    "1.25": {
+      "file": "listening/shop-quantity-1.25.mp3",
+      "seconds": 23.247,
+      "bytes": 186728
+    },
+    "role": {
+      "file": "listening/shop-quantity-role.mp3",
+      "seconds": 21.016,
+      "bytes": 168870
+    }
+  },
+  "shop-pay": {
+    "1": {
+      "file": "listening/shop-pay-1.mp3",
+      "seconds": 25.239,
+      "bytes": 202658
+    },
+    "0.75": {
+      "file": "listening/shop-pay-0.75.mp3",
+      "seconds": 28.651,
+      "bytes": 229925
+    },
+    "1.25": {
+      "file": "listening/shop-pay-1.25.mp3",
+      "seconds": 23.213,
+      "bytes": 186533
+    },
+    "role": {
+      "file": "listening/shop-pay-role.mp3",
+      "seconds": 22.096,
+      "bytes": 177507
+    }
+  },
+  "trip-pickup": {
+    "1": {
+      "file": "listening/trip-pickup-1.mp3",
+      "seconds": 25.343,
+      "bytes": 203435
+    },
+    "0.75": {
+      "file": "listening/trip-pickup-0.75.mp3",
+      "seconds": 28.546,
+      "bytes": 229166
+    },
+    "1.25": {
+      "file": "listening/trip-pickup-1.25.mp3",
+      "seconds": 23.43,
+      "bytes": 188270
+    },
+    "role": {
+      "file": "listening/trip-pickup-role.mp3",
+      "seconds": 21.496,
+      "bytes": 172716
+    }
+  },
+  "trip-stop": {
+    "1": {
+      "file": "listening/trip-stop-1.mp3",
+      "seconds": 26.055,
+      "bytes": 209198
+    },
+    "0.75": {
+      "file": "listening/trip-stop-0.75.mp3",
+      "seconds": 29.47,
+      "bytes": 236465
+    },
+    "1.25": {
+      "file": "listening/trip-stop-1.25.mp3",
+      "seconds": 24.031,
+      "bytes": 193073
+    },
+    "role": {
+      "file": "listening/trip-stop-role.mp3",
+      "seconds": 22.096,
+      "bytes": 177519
+    }
+  },
+  "trip-ticket": {
+    "1": {
+      "file": "listening/trip-ticket-1.mp3",
+      "seconds": 26.254,
+      "bytes": 210731
+    },
+    "0.75": {
+      "file": "listening/trip-ticket-0.75.mp3",
+      "seconds": 29.639,
+      "bytes": 237806
+    },
+    "1.25": {
+      "file": "listening/trip-ticket-1.25.mp3",
+      "seconds": 24.237,
+      "bytes": 194606
+    },
+    "role": {
+      "file": "listening/trip-ticket-role.mp3",
+      "seconds": 22.024,
+      "bytes": 176940
+    }
+  },
+  "trip-platform": {
+    "1": {
+      "file": "listening/trip-platform-1.mp3",
+      "seconds": 30.504,
+      "bytes": 244718
+    },
+    "0.75": {
+      "file": "listening/trip-platform-0.75.mp3",
+      "seconds": 34.776,
+      "bytes": 278897
+    },
+    "1.25": {
+      "file": "listening/trip-platform-1.25.mp3",
+      "seconds": 27.956,
+      "bytes": 224369
+    },
+    "role": {
+      "file": "listening/trip-platform-role.mp3",
+      "seconds": 24.664,
+      "bytes": 198063
+    }
+  },
+  "stay-checkin": {
+    "1": {
+      "file": "listening/stay-checkin-1.mp3",
+      "seconds": 29.325,
+      "bytes": 235298
+    },
+    "0.75": {
+      "file": "listening/stay-checkin-0.75.mp3",
+      "seconds": 33.134,
+      "bytes": 265829
+    },
+    "1.25": {
+      "file": "listening/stay-checkin-1.25.mp3",
+      "seconds": 27.06,
+      "bytes": 217253
+    },
+    "role": {
+      "file": "listening/stay-checkin-role.mp3",
+      "seconds": 23.296,
+      "bytes": 187107
+    }
+  },
+  "stay-heater": {
+    "1": {
+      "file": "listening/stay-heater-1.mp3",
+      "seconds": 28.591,
+      "bytes": 229541
+    },
+    "0.75": {
+      "file": "listening/stay-heater-0.75.mp3",
+      "seconds": 32.503,
+      "bytes": 260840
+    },
+    "1.25": {
+      "file": "listening/stay-heater-1.25.mp3",
+      "seconds": 26.243,
+      "bytes": 210728
+    },
+    "role": {
+      "file": "listening/stay-heater-role.mp3",
+      "seconds": 23.656,
+      "bytes": 189990
+    }
+  },
+  "stay-bag": {
+    "1": {
+      "file": "listening/stay-bag-1.mp3",
+      "seconds": 28.846,
+      "bytes": 231458
+    },
+    "0.75": {
+      "file": "listening/stay-bag-0.75.mp3",
+      "seconds": 32.648,
+      "bytes": 261989
+    },
+    "1.25": {
+      "file": "listening/stay-bag-1.25.mp3",
+      "seconds": 26.574,
+      "bytes": 213413
+    },
+    "role": {
+      "file": "listening/stay-bag-role.mp3",
+      "seconds": 23.272,
+      "bytes": 186915
+    }
+  },
+  "stay-late": {
+    "1": {
+      "file": "listening/stay-late-1.mp3",
+      "seconds": 29.544,
+      "bytes": 237026
+    },
+    "0.75": {
+      "file": "listening/stay-late-0.75.mp3",
+      "seconds": 33.605,
+      "bytes": 269669
+    },
+    "1.25": {
+      "file": "listening/stay-late-1.25.mp3",
+      "seconds": 27.119,
+      "bytes": 217637
+    },
+    "role": {
+      "file": "listening/stay-late-role.mp3",
+      "seconds": 24.064,
+      "bytes": 193251
+    }
+  },
+  "social-invite": {
+    "1": {
+      "file": "listening/social-invite-1.mp3",
+      "seconds": 26.824,
+      "bytes": 215336
+    },
+    "0.75": {
+      "file": "listening/social-invite-0.75.mp3",
+      "seconds": 30.21,
+      "bytes": 242411
+    },
+    "1.25": {
+      "file": "listening/social-invite-1.25.mp3",
+      "seconds": 24.814,
+      "bytes": 199211
+    },
+    "role": {
+      "file": "listening/social-invite-role.mp3",
+      "seconds": 22.024,
+      "bytes": 176937
+    }
+  },
+  "social-name": {
+    "1": {
+      "file": "listening/social-name-1.mp3",
+      "seconds": 28.385,
+      "bytes": 227813
+    },
+    "0.75": {
+      "file": "listening/social-name-0.75.mp3",
+      "seconds": 32.011,
+      "bytes": 256808
+    },
+    "1.25": {
+      "file": "listening/social-name-1.25.mp3",
+      "seconds": 26.228,
+      "bytes": 210536
+    },
+    "role": {
+      "file": "listening/social-name-role.mp3",
+      "seconds": 22.744,
+      "bytes": 182694
+    }
+  },
+  "social-delivery": {
+    "1": {
+      "file": "listening/social-delivery-1.mp3",
+      "seconds": 27.81,
+      "bytes": 223211
+    },
+    "0.75": {
+      "file": "listening/social-delivery-0.75.mp3",
+      "seconds": 31.639,
+      "bytes": 253934
+    },
+    "1.25": {
+      "file": "listening/social-delivery-1.25.mp3",
+      "seconds": 25.522,
+      "bytes": 204974
+    },
+    "role": {
+      "file": "listening/social-delivery-role.mp3",
+      "seconds": 23.368,
+      "bytes": 187692
+    }
+  },
+  "social-phone": {
+    "1": {
+      "file": "listening/social-phone-1.mp3",
+      "seconds": 26.104,
+      "bytes": 209585
+    },
+    "0.75": {
+      "file": "listening/social-phone-0.75.mp3",
+      "seconds": 29.323,
+      "bytes": 235316
+    },
+    "1.25": {
+      "file": "listening/social-phone-1.25.mp3",
+      "seconds": 24.191,
+      "bytes": 194228
+    },
+    "role": {
+      "file": "listening/social-phone-role.mp3",
+      "seconds": 21.52,
+      "bytes": 172914
+    }
+  },
+  "work-deadline": {
+    "1": {
+      "file": "listening/work-deadline-1.mp3",
+      "seconds": 29.724,
+      "bytes": 238571
+    },
+    "0.75": {
+      "file": "listening/work-deadline-0.75.mp3",
+      "seconds": 33.616,
+      "bytes": 269678
+    },
+    "1.25": {
+      "file": "listening/work-deadline-1.25.mp3",
+      "seconds": 27.383,
+      "bytes": 219758
+    },
+    "role": {
+      "file": "listening/work-deadline-role.mp3",
+      "seconds": 23.608,
+      "bytes": 189612
+    }
+  },
+  "work-resend": {
+    "1": {
+      "file": "listening/work-resend-1.mp3",
+      "seconds": 34.031,
+      "bytes": 272948
+    },
+    "0.75": {
+      "file": "listening/work-resend-0.75.mp3",
+      "seconds": 38.474,
+      "bytes": 308663
+    },
+    "1.25": {
+      "file": "listening/work-resend-1.25.mp3",
+      "seconds": 31.38,
+      "bytes": 251831
+    },
+    "role": {
+      "file": "listening/work-resend-role.mp3",
+      "seconds": 25.192,
+      "bytes": 202293
+    }
+  },
+  "work-clarify": {
+    "1": {
+      "file": "listening/work-clarify-1.mp3",
+      "seconds": 27.114,
+      "bytes": 217640
+    },
+    "0.75": {
+      "file": "listening/work-clarify-0.75.mp3",
+      "seconds": 30.645,
+      "bytes": 245867
+    },
+    "1.25": {
+      "file": "listening/work-clarify-1.25.mp3",
+      "seconds": 25.01,
+      "bytes": 200939
+    },
+    "role": {
+      "file": "listening/work-clarify-role.mp3",
+      "seconds": 22.432,
+      "bytes": 180201
+    }
+  },
+  "work-incident": {
+    "1": {
+      "file": "listening/work-incident-1.mp3",
+      "seconds": 30.27,
+      "bytes": 242981
+    },
+    "0.75": {
+      "file": "listening/work-incident-0.75.mp3",
+      "seconds": 34.46,
+      "bytes": 276392
+    },
+    "1.25": {
+      "file": "listening/work-incident-1.25.mp3",
+      "seconds": 27.768,
+      "bytes": 222824
+    },
+    "role": {
+      "file": "listening/work-incident-role.mp3",
+      "seconds": 24.472,
+      "bytes": 196518
+    }
   }
 }

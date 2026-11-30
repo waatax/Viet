@@ -152,6 +152,14 @@ export class DialogueSequencer {
     this.ctx = { ...this.ctx, ...ctx };
   }
 
+  setTranscriptHidden(hidden) {
+    this.updateContext({ hideTranscript: hidden });
+    if (activeSequencer === this) {
+      updateActiveSnapshot();
+      this.updateMediaMetadata();
+    }
+  }
+
   setLines(rawLines, nativeLang = this.ctx.nativeLang) {
     this.lines = (rawLines || [])
       .map(line => ({
@@ -552,7 +560,7 @@ export class DialogueSequencer {
       : (this.ctx.nativeLang === 'zh' ? '純越文沉浸' : 'Vietnamese only');
     try {
       navigator.mediaSession.metadata = new window.MediaMetadata({
-        title: this.lines[index]?.viet || this.ctx.title || 'Viet Learning Hub',
+        title: (!this.ctx.hideTranscript && this.lines[index]?.viet) || this.ctx.title || 'Viet Learning Hub',
         artist: `${this.ctx.title || ''} · ${modeLabel}${index >= 0 ? ` · ${index + 1}/${total}` : ''}`,
         album: 'Viet Learning Hub'
       });

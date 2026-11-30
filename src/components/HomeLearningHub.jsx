@@ -45,9 +45,9 @@ const INSTANT_START_CARDS = [
     id: 'listen',
     Icon: Headphones,
     tone: 'teal',
-    badge: () => '雙語快播・MP3',
-    title: '單字＆雙語隨身聽',
-    desc: '核心單字與會話連播，越語 0.5×–1.5× 獨立調速'
+    badge: () => '雙語 MP3・角色練習',
+    title: '越語隨身聽',
+    desc: '用短會話練接話，附慢速 MP3、情境評量與到期複習'
   },
   {
     id: 'conversation',
@@ -184,13 +184,16 @@ export default function HomeLearningHub({ onStartStudy, onNavigate, onOpenSearch
         <div className="hub-hero-copy">
           <span className="hub-eyebrow">
             <Sparkles size={15} aria-hidden="true" />
-            <span>以「接近母語越文」為目標 · See → Do → Feedback</span>
+            <span>給華語使用者的越南語練習</span>
           </span>
           <h1 id="learning-hub-title">今天想怎麼學越南文？</h1>
-          <p>挑選最適合現在的學習入口，1 秒開始聽音樂、播單字、練會話或啟動 85% 甜蜜點盲聽特訓。</p>
+          <p>有幾分鐘就練一段會話，想深入時再選一門課。</p>
         </div>
 
         <div className="hub-hero-actions">
+          <button type="button" className="hub-listening-entry" onClick={() => onNavigate('listen')}>
+            <Headphones size={17} aria-hidden="true" /> 進入越語隨身聽
+          </button>
           {lastVisitedId && lastVisitedName && (
             <button
               type="button"
@@ -223,10 +226,9 @@ export default function HomeLearningHub({ onStartStudy, onNavigate, onOpenSearch
             badge();
 
           return (
+            <div key={id} role="listitem">
             <button
-              key={id}
               type="button"
-              role="listitem"
               className={`hub-instant-card tone-${tone}`}
               onClick={() => onNavigate(id)}
             >
@@ -245,6 +247,7 @@ export default function HomeLearningHub({ onStartStudy, onNavigate, onOpenSearch
                 <ArrowRight size={15} aria-hidden="true" />
               </span>
             </button>
+            </div>
           );
         })}
       </div>

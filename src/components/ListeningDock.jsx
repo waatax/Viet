@@ -185,7 +185,7 @@ export function ListeningDock() {
       </div>
 
       {/* Synchronous Bilingual Text Display: Vietnamese + Chinese */}
-      <div
+      {ctx.hideTranscript ? <div className="learning-dock-bilingual">字幕已遮住</div> : <div
         className="learning-dock-bilingual"
         onClick={handleScrollToActive}
         title="點擊捲動至對應內容"
@@ -204,7 +204,7 @@ export function ListeningDock() {
             <span className="learning-dock-native-text">{nativeText}</span>
           </div>
         ) : null}
-      </div>
+      </div>}
 
       {/* Complete Playback Transport Controls */}
       <div className="learning-dock-controls" role="group" aria-label="播放控制">

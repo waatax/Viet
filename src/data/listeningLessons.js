@@ -1,4 +1,6 @@
-// v2.25: 24 new teaching capsules. Existing 200 knowledge points are retained.
+import { conversationCapsules } from './conversationCapsules.js';
+
+// Each capsule is taught as a standalone lesson.
 // Each capsule adds a contrast, a production task, a diagnostic check and bilingual audio.
 const lesson = (id, kind, title, icon, rule, trap, task, lines, check) => ({
   id, kind, title, icon, rule, trap, task,
@@ -77,7 +79,13 @@ export const LISTENING_LESSONS = [
   ], ['要稱呼「醫師」，應選？', ['tiến sĩ', 'thạc sĩ', 'bác sĩ'], 2, 'bác sĩ 是醫師；tiến sĩ 是博士，thạc sĩ 是碩士。']),
   lesson('han-family', 'hanviet', '家人稱謂：內外分父母系', '🏡', 'nội／ngoại 對應內／外，在親屬詞中常分父系與母系。', 'ông ngoại 是外祖父，不是外國老人；整詞語境比字面重要。', '畫一個兩支家族樹，將四個稱謂放到正確位置。', [
     ['ông nội', '祖父', '父系・男性'], ['bà nội', '祖母', '父系・女性'], ['ông ngoại', '外祖父', '母系・男性'], ['bà ngoại', '外祖母', '母系・女性']
-  ], ['媽媽的媽媽應稱？', ['bà ngoại', 'bà nội', 'ông ngoại'], 0, 'bà 表祖母輩女性，ngoại 表母系；bà ngoại 是外祖母。'])
+  ], ['媽媽的媽媽應稱？', ['bà ngoại', 'bà nội', 'ông ngoại'], 0, 'bà 表祖母輩女性，ngoại 表母系；bà ngoại 是外祖母。']),
+  ...conversationCapsules.map(([id, topic, title, icon, rule, trap, task, turns, check]) => ({
+    ...lesson(id, 'conversation', title, icon, rule, trap, task,
+      turns.map(([viet, zh], index) => [viet, zh, index % 2 ? 'B・對方' : 'A・你']), check),
+    topic,
+    roleTurns: [0, 2]
+  }))
 ];
 
 export const LISTENING_KINDS = [
