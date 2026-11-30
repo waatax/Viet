@@ -31,7 +31,7 @@ const PRIMARY_STRIP_ITEMS = [
   { id: 'path', labelZh: '首頁', labelEn: 'Home', icon: Map },
   { id: 'ultra', labelZh: '母語超速特訓', labelEn: 'Ultralearn', icon: Flame },
   { id: 'songs', labelZh: '聽音樂學', labelEn: 'Songs', icon: Music2 },
-  { id: 'listen', labelZh: '單字隨身聽', labelEn: 'Audio Lab', icon: Headphones },
+  { id: 'listen', labelZh: '越語隨身聽', labelEn: 'Audio Lab', icon: Headphones },
   { id: 'conversation', labelZh: '情境會話', labelEn: 'Dialogues', icon: MessagesSquare },
   { id: 'flashcards', labelZh: '單字閃卡', labelEn: 'Flashcards', icon: Layers3 },
   { id: 'dialogvideo', labelZh: '影片課程', labelEn: 'Videos', icon: Film },
