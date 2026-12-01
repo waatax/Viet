@@ -1119,12 +1119,96 @@ function buildSongHtml(analyzed, prevSong, nextSong) {
     }
 
     @media screen and (max-width: 720px) {
+      html, body {
+        max-width: 100%;
+        overflow-x: clip;
+        background: var(--surface);
+      }
+      .meta-box {
+        min-width: 0;
+      }
+      .screen-bar {
+        position: static;
+        padding: 10px 10px;
+        gap: 8px;
+      }
+      .bar-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .bar-btn {
+        justify-content: center;
+        min-height: 40px;
+        padding: 7px 8px;
+        font-size: 12.5px;
+        text-align: center;
+      }
       .sheet {
-        margin: 8px;
-        padding: 14px 12px;
+        margin: 0;
+        padding: 12px 10px 28px;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .song-header {
+        padding: 12px 12px 10px;
+      }
+      .title-vi {
+        font-size: 17pt;
+      }
+      .title-zh {
+        font-size: 11.5pt;
       }
       .meta-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .meta-link {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        font-size: 7.5pt;
+      }
+      .lyric-card {
+        padding: 8px 9px;
+      }
+      .lyric-main {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .line-ts {
+        flex-direction: row;
+        gap: 5px;
+        min-width: 0;
+        padding: 2px 7px;
+        font-size: 11px;
+      }
+      .line-ts small {
+        font-size: 10.5px;
+      }
+      .line-vi {
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      .line-zh {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .gloss-strip {
+        gap: 5px;
+        margin-top: 7px;
+        padding-top: 7px;
+      }
+      .g-chip {
+        padding: 4px 7px;
+      }
+      .g-vi {
+        font-size: 12.5px;
+      }
+      .g-zh {
+        font-size: 11.5px;
+      }
+      .g-tag, .g-pos, .g-hv {
+        font-size: 10px;
       }
       .vocab-grid, .phrase-ref-grid {
         grid-template-columns: 1fr;
@@ -1460,7 +1544,7 @@ function buildIndexHtml(allAnalyzed) {
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
       gap: 14px;
     }
 
@@ -1609,6 +1693,48 @@ function buildIndexHtml(allAnalyzed) {
 
     .btn-pdf:hover {
       filter: brightness(1.07);
+    }
+
+    @media screen and (max-width: 640px) {
+      .wrap {
+        padding: 12px 10px 32px;
+      }
+      .hero {
+        padding: 16px 14px;
+        border-radius: 13px;
+      }
+      .hero-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-btn {
+        justify-content: center;
+        min-height: 44px;
+        padding: 8px 10px;
+        font-size: 13px;
+        text-align: center;
+      }
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .stat-pill {
+        font-size: 11.5px;
+        padding: 5px 8px;
+        text-align: center;
+      }
+      .search-bar input {
+        max-width: none;
+        width: 100%;
+        font-size: 16px;
+        min-height: 44px;
+      }
+      .btn-html, .btn-pdf {
+        min-height: 42px;
+        font-size: 13px;
+      }
     }
 
     @media print {

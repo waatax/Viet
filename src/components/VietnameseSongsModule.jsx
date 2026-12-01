@@ -57,6 +57,15 @@ export default function VietnameseSongsModule({
   const [copiedId, setCopiedId] = useState(null);
 
   const detailRef = useRef(null);
+  const timelineRef = useRef(null);
+  const printHubRef = useRef(null);
+
+  const jumpToSection = (ref, ensureOpen) => {
+    if (typeof ensureOpen === 'function') ensureOpen(true);
+    setTimeout(() => {
+      ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 30);
+  };
 
   useEffect(() => {
     if (initialSongId && VIETNAMESE_SONGS.some((s) => s.id === initialSongId)) {
@@ -251,19 +260,19 @@ export default function VietnameseSongsModule({
             </a>
             <button
               type="button"
-              className={`vs-secondary-btn ${showPrintHub ? 'is-active' : ''}`}
-              onClick={() => setShowPrintHub((prev) => !prev)}
-            >
-              <Printer size={15} aria-hidden="true" />
-              {showPrintHub ? '收起 24 首歌詞 PDF 下載列印區' : '展開 24 首歌詞 PDF 下載列印區'}
-            </button>
-            <button
-              type="button"
               className={`vs-secondary-btn ${showMasterTable ? 'is-active' : ''}`}
               onClick={() => setShowMasterTable((prev) => !prev)}
             >
               <Clock size={15} aria-hidden="true" />
               {showMasterTable ? '收起 24 首秒數時間軸總表' : '展開 24 首秒數時間軸總表'}
+            </button>
+            <button
+              type="button"
+              className={`vs-secondary-btn ${showPrintHub ? 'is-active' : ''}`}
+              onClick={() => setShowPrintHub((prev) => !prev)}
+            >
+              <Printer size={15} aria-hidden="true" />
+              {showPrintHub ? '收起 24 首歌詞 PDF 下載列印區' : '展開 24 首歌詞 PDF 下載列印區'}
             </button>
           </div>
         </div>
@@ -278,85 +287,42 @@ export default function VietnameseSongsModule({
           </div>
           <progress value={totals.listenedCount} max={totals.songs} aria-label="越南歌曲學習進度" />
         </div>
+
+        <nav className="vs-quick-jump" aria-label="頁面區塊快速跳轉">
+          <button
+            type="button"
+            className="vs-jump-pill"
+            onClick={() => jumpToSection(timelineRef, setShowMasterTable)}
+          >
+            <Clock size={14} aria-hidden="true" />
+            <span>時間軸總表 (24)</span>
+          </button>
+          <button
+            type="button"
+            className="vs-jump-pill"
+            onClick={() => jumpToSection(printHubRef, setShowPrintHub)}
+          >
+            <Printer size={14} aria-hidden="true" />
+            <span>PDF 下載列印區 (24)</span>
+          </button>
+          <button
+            type="button"
+            className="vs-jump-pill is-accent"
+            onClick={() => jumpToSection(detailRef)}
+          >
+            <BookOpen size={14} aria-hidden="true" />
+            <span>目前歌詞：#{String(current.no).padStart(2, '0')} {current.titleVi}</span>
+          </button>
+        </nav>
       </header>
 
-      {/* 24-Song Independent Printable HTML & A4 PDF Download Center */}
-      {showPrintHub && (
-        <section className="vs-print-hub" aria-label="24 首獨立歌詞講義 PDF 下載與列印中心">
-          <div className="vs-print-hub-head">
-            <div>
-              <h3>
-                <Printer size={18} aria-hidden="true" /> 24 首獨立歌詞講義・PDF 下載與列印專區
-              </h3>
-              <p>
-                每首歌皆獨立排版為專屬 <strong>HTML 列印頁</strong> 與 <strong>A4 精裝 PDF</strong>，
-                除完整越文歌詞與繁體中文整句翻譯外，更逐句標示<strong>「單字／片語」</strong>、
-                <strong>六聲調色點</strong>、<strong>漢越同源字</strong>與<strong>本曲核心詞彙精析</strong>。
-              </p>
-            </div>
-            <a
-              className="vs-print-hub-index-btn"
-              href={songSheetUrl('index.html')}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FileText size={15} aria-hidden="true" />
-              開啟獨立 24 首下載總覽頁
-              <ExternalLink size={13} aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="vs-print-grid">
-            {VIETNAMESE_SONGS.map((song) => {
-              const isSel = song.id === current.id;
-              const no = String(song.no).padStart(2, '0');
-              return (
-                <div key={`pdf-${song.id}`} className={`vs-print-card ${isSel ? 'is-selected' : ''}`}>
-                  <div className="vs-print-card-top">
-                    <span className="vs-print-no">{no}</span>
-                    <div className="vs-print-titles">
-                      <button
-                        type="button"
-                        className="vs-print-title-btn"
-                        onClick={() => selectSong(song.id, true)}
-                        title={`檢視第 ${no} 首《${song.titleVi}》互動歌詞`}
-                      >
-                        <span className="vs-print-vi">{song.titleVi}</span>
-                        <span className="vs-print-zh">{song.titleZh}</span>
-                      </button>
-                    </div>
-                  </div>
-                  <div className="vs-print-actions">
-                    <a
-                      className="vs-sheet-html-btn"
-                      href={songSheetUrl(`${song.id}.html`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={`開啟 #${no} ${song.titleVi} 獨立列印頁 (HTML)`}
-                    >
-                      <FileText size={13} aria-hidden="true" />
-                      列印頁 HTML
-                    </a>
-                    <a
-                      className="vs-sheet-pdf-btn"
-                      href={songSheetUrl(`${song.id}.pdf`)}
-                      download={`${song.id}.pdf`}
-                      title={`直接下載 #${no} ${song.titleVi} 獨立 A4 PDF`}
-                    >
-                      <Download size={13} aria-hidden="true" />
-                      下載 PDF
-                    </a>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* Complete 24-Song Detailed Timestamp & Seconds Index */}
+      {/* Complete 24-Song Detailed Timestamp & Seconds Index (Placed ABOVE PDF Hub) */}
       {showMasterTable && (
-        <div className="vs-index-drawer" role="region" aria-label="24 首歌曲精確開始秒數總表">
+        <section
+          ref={timelineRef}
+          className="vs-index-drawer"
+          aria-label="24 首歌曲精確開始秒數總表"
+        >
           <div className="vs-index-header">
             <div>
               <h3>
@@ -368,7 +334,7 @@ export default function VietnameseSongsModule({
                   href={SONGS_YOUTUBE_BASE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: 'var(--brand-primary)', fontWeight: 700 }}
+                  className="vs-source-yt-link"
                 >
                   {SONGS_YOUTUBE_BASE_URL}
                 </a>
@@ -377,6 +343,7 @@ export default function VietnameseSongsModule({
             </div>
           </div>
 
+          {/* Desktop / Tablet Structured Table */}
           <div className="vs-table-wrap">
             <table className="vs-timestamp-table">
               <thead>
@@ -473,7 +440,147 @@ export default function VietnameseSongsModule({
               </tbody>
             </table>
           </div>
-        </div>
+
+          {/* Mobile-Optimized Zero-Horizontal-Scroll Timeline Cards (shown <= 768px) */}
+          <div className="vs-mobile-timeline" aria-label="手機版 24 首歌曲時間軸清單">
+            {VIETNAMESE_SONGS.map((song) => {
+              const isSel = song.id === current.id;
+              const no = String(song.no).padStart(2, '0');
+              return (
+                <article key={`mt-${song.id}`} className={`vs-mt-card ${isSel ? 'is-selected' : ''}`}>
+                  <div className="vs-mt-head">
+                    <span className="vs-mt-no">{no}</span>
+                    <div className="vs-mt-titles">
+                      <div className="vs-mt-vi">{song.titleVi}</div>
+                      <div className="vs-mt-zh">{song.titleZh}</div>
+                    </div>
+                    <span className="vs-mt-dur">{formatDuration(song.durationSec)}</span>
+                  </div>
+                  <div className="vs-mt-meta">
+                    <span className="vs-sec-badge">起 {song.startTimestamp} ({song.startSec}s)</span>
+                    <span className="vs-mt-chip">人聲 {formatTimestamp(song.vocalStartSec)}</span>
+                    <span className="vs-mt-artist">{song.coverArtist} · 原唱 {song.originalArtist}</span>
+                  </div>
+                  <div className="vs-mt-actions">
+                    <a
+                      className="vs-mini-yt"
+                      href={songYoutubeUrl(song.startSec)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => {
+                        audioEngine.stop();
+                        handleMarkListened(song.id);
+                      }}
+                    >
+                      <Play size={12} fill="currentColor" aria-hidden="true" />
+                      YT {song.startSec}s
+                    </a>
+                    <button
+                      type="button"
+                      className="vs-mini-lyrics-btn"
+                      onClick={() => selectSong(song.id, true)}
+                    >
+                      歌詞
+                    </button>
+                    <a
+                      className="vs-mini-html"
+                      href={songSheetUrl(`${song.id}.html`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      HTML
+                    </a>
+                    <a
+                      className="vs-mini-pdf"
+                      href={songSheetUrl(`${song.id}.pdf`)}
+                      download={`${song.id}.pdf`}
+                    >
+                      PDF ↓
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* 24-Song Independent Printable HTML & A4 PDF Download Center (Placed BELOW Timestamp Table) */}
+      {showPrintHub && (
+        <section
+          ref={printHubRef}
+          className="vs-print-hub"
+          aria-label="24 首獨立歌詞講義 PDF 下載與列印中心"
+        >
+          <div className="vs-print-hub-head">
+            <div>
+              <h3>
+                <Printer size={18} aria-hidden="true" /> 24 首獨立歌詞講義・PDF 下載與列印專區
+              </h3>
+              <p>
+                每首歌皆獨立排版為專屬 <strong>HTML 列印頁</strong> 與 <strong>A4 精裝 PDF</strong>，
+                除完整越文歌詞與繁體中文整句翻譯外，更逐句標示<strong>「單字／片語」</strong>、
+                <strong>六聲調色點</strong>、<strong>漢越同源字</strong>與<strong>本曲核心詞彙精析</strong>。
+              </p>
+            </div>
+            <a
+              className="vs-print-hub-index-btn"
+              href={songSheetUrl('index.html')}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FileText size={15} aria-hidden="true" />
+              開啟獨立 24 首下載總覽頁
+              <ExternalLink size={13} aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="vs-print-grid">
+            {VIETNAMESE_SONGS.map((song) => {
+              const isSel = song.id === current.id;
+              const no = String(song.no).padStart(2, '0');
+              return (
+                <div key={`pdf-${song.id}`} className={`vs-print-card ${isSel ? 'is-selected' : ''}`}>
+                  <div className="vs-print-card-top">
+                    <span className="vs-print-no">{no}</span>
+                    <div className="vs-print-titles">
+                      <button
+                        type="button"
+                        className="vs-print-title-btn"
+                        onClick={() => selectSong(song.id, true)}
+                        title={`檢視第 ${no} 首《${song.titleVi}》互動歌詞`}
+                      >
+                        <span className="vs-print-vi">{song.titleVi}</span>
+                        <span className="vs-print-zh">{song.titleZh}</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div className="vs-print-actions">
+                    <a
+                      className="vs-sheet-html-btn"
+                      href={songSheetUrl(`${song.id}.html`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`開啟 #${no} ${song.titleVi} 獨立列印頁 (HTML)`}
+                    >
+                      <FileText size={13} aria-hidden="true" />
+                      列印頁 HTML
+                    </a>
+                    <a
+                      className="vs-sheet-pdf-btn"
+                      href={songSheetUrl(`${song.id}.pdf`)}
+                      download={`${song.id}.pdf`}
+                      title={`直接下載 #${no} ${song.titleVi} 獨立 A4 PDF`}
+                    >
+                      <Download size={13} aria-hidden="true" />
+                      下載 PDF
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
       )}
 
       {/* Main Two-Column Workspace */}
@@ -528,7 +635,9 @@ export default function VietnameseSongsModule({
                     role="option"
                     aria-selected={active}
                     className={`vs-track-item ${active ? 'is-active' : ''}`}
-                    onClick={() => selectSong(song.id, false)}
+                    onClick={() =>
+                      selectSong(song.id, typeof window !== 'undefined' && window.innerWidth <= 960)
+                    }
                   >
                     <span className="vs-track-num">{String(song.no).padStart(2, '0')}</span>
                     <span className="vs-track-info">
