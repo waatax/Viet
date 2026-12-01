@@ -10,6 +10,7 @@ import { audioEngine } from '../services/audioEngine';
 import { bookmarkService } from '../services/bookmarkService';
 import { NAV_GROUPS } from '../config/navigation';
 import { APP_VERSION } from '../config/release';
+import { BrandMark } from './BrandMark';
 
 const FONT_SIZES = ['small', 'normal', 'large', 'xlarge', 'xxlarge'];
 const getFontSizeLabel = (size, mode) => {
@@ -141,7 +142,7 @@ export const Navbar = ({
               onClick={() => { audioEngine.playHaptic('tap'); setActiveTab('path'); }}
               aria-label={t('brandName')}
             >
-              <span className="flag-badge" aria-hidden="true"><span>★</span> VIỆT</span>
+              <span className="brand-mark" aria-hidden="true"><BrandMark size={38} /></span>
               <span className="brand-copy">
                 <span className="brand-title-line">
                   <strong>{t('brandName')}</strong>

@@ -5,16 +5,20 @@
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0a0e17",
-  "theme_color": "#0a0e17",
+  "background_color": "#f6f4ef",
+  "theme_color": "#ee7fa6",
   "icons": [
     {
-      "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23da251c%22/><text y=%22.75em%22 x=%2250%25%22 font-size=%2260%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>🇻🇳</text></svg>",
-      "sizes": "192x192 512x512",
+      "src": "./favicon.svg",
+      "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
-  "categories": ["education", "lifestyle", "productivity"],
+  "categories": [
+    "education",
+    "lifestyle",
+    "productivity"
+  ],
   "lang": "zh-TW"
 }

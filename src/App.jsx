@@ -8,6 +8,7 @@ import { gamificationEngine } from './utils/gamificationEngine';
 import { audioEngine } from './services/audioEngine';
 import { MODULE_IDS, ALL_NAV_ITEMS, SPECIAL_TABS } from './config/navigation';
 import { APP_VERSION, BUILD_REVISION } from './config/release';
+import { BrandMark } from './components/BrandMark';
 
 const lazyNamed = (loader, exportName) => lazy(() => loader().then(module => ({ default: module[exportName] })));
 const ListeningStudio = lazy(() => import('./components/ListeningStudio'));
@@ -51,6 +52,15 @@ const writePreference = (key, value) => {
   try { localStorage.setItem(key, value); } catch { /* Learning remains available without storage. */ }
 };
 
+// v2.28 Hanami Lab redesign: fresh light (washi/sakura) is the default.
+// Older builds auto-saved 'dark' for every visitor, so reset once per browser;
+// any choice made after this persists. Runs at module load (not in a
+// useState initializer, which StrictMode would invoke twice).
+if (typeof window !== 'undefined' && readPreference('viet_theme_hanami', '') !== '1') {
+  writePreference('viet_theme', 'light');
+  writePreference('viet_theme_hanami', '1');
+}
+
 const getModuleFromHash = () => {
   const moduleId = window.location.hash.replace(/^#\/?/, '');
   if (SPECIAL_TABS.includes(moduleId)) return moduleId;
@@ -61,10 +71,9 @@ export function App() {
   const { learningMode, t } = useLanguage();
 
   // Theme state: light or dark (two cohesive visual modes)
-  const [theme, setTheme] = useState(() => {
-    const saved = readPreference('viet_theme', 'dark');
-    return saved === 'dark' ? 'dark' : 'light';
-  });
+  const [theme, setTheme] = useState(() => (
+    readPreference('viet_theme', 'light') === 'dark' ? 'dark' : 'light'
+  ));
 
   // Font size state: small, normal, large, xlarge
   const [fontSize, setFontSize] = useState(() => {
@@ -573,7 +582,8 @@ export function App() {
         <div className="footer-content">
           <div className="footer-brand-block">
             <div className="footer-brand-title">
-              <span>🇻🇳 越語學習通 · Chào Việt Nam!</span>
+              <span className="footer-brand-mark" aria-hidden="true"><BrandMark size={24} /></span>
+              <span>越語學習通 · Chào Việt Nam!</span>
               <span className="footer-ver-pill">v{APP_VERSION}</span>
             </div>
             <div className="footer-sub-copy">
