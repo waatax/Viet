@@ -1,0 +1,41 @@
+.rl {
+  max-width: 960px; margin: 0 auto 1rem; color: var(--text-primary);
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: 18px; box-shadow: 0 4px 16px #29213a08; overflow-wrap: anywhere;
+}
+.rl summary,.fs-clue summary {cursor:pointer; padding:.85rem 1rem; font-weight:700}
+.rl summary svg,.rl button svg {vertical-align:middle; margin-right:.4rem}
+.rl summary small {font-weight:500; margin-left:.65rem}
+.rl-body {display:grid; gap:.9rem; padding:1rem clamp(.85rem,4vw,2.2rem) 1.4rem; border-top:1px solid var(--border-color); line-height:1.65}
+.rl-body p {margin:0}
+.rl-bar,.rl form,.fs-repair {display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;justify-content:space-between}
+.rl-bar {font-size:.9rem}
+.rl progress {width:100%;height:.45rem;accent-color:#398677}
+.rl-line {font-size:clamp(1.3rem,4vw,2rem);font-weight:650;padding:.5rem 0;line-height:1.6}
+.rl mark {background:#ffdf95;color:#34270a;border-radius:.3em;padding:0 .16em}
+.rl-tones {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.rl :is(button,select,input),.fs-repair :is(button,input) {font:inherit;color:inherit;background:var(--bg-card);border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:12px;min-height:46px;padding:.5rem .8rem}
+.rl button,.fs-repair button {cursor:pointer;font-weight:650}
+.rl input,.fs-repair label {flex:1 1 13rem;min-width:0}
+.rl button.rl-go,.fs-repair button {background:#42568e;color:white}
+.rl button:disabled,.fs-repair button:disabled {opacity:.6;cursor:default}
+.rl button:hover:not(:disabled),.fs-repair button:hover:not(:disabled) {box-shadow:inset 0 0 0 2px currentColor}
+:is(.rl,.fs-card) :focus-visible {outline:3px solid #798edb;outline-offset:3px}
+.rl-note,.fs-repair,.fs-clue {background:var(--bg-subtle);border-radius:14px;padding:1rem}
+.rl-note p {margin-top:.45rem}
+.fs-card .fs-face {background:linear-gradient(135deg,#ef96ae18,transparent 52%,#57b6a91a),var(--bg-card);border:1px solid var(--border-color);border-radius:20px;padding:clamp(1rem,4vw,2rem);margin:.8rem 0 1rem;overflow-wrap:anywhere}
+.fs-card .fs-word {line-height:1.5;letter-spacing:.01em}
+.fs-card .fs-word-block {min-width:0;max-width:100%}
+.fs-card .fs-option,.fs-card .fs-rate {min-height:52px}
+.fs-clue {margin-bottom:.85rem;padding:.2rem 1rem .6rem;line-height:1.65}
+.fs-clue summary {padding:.55rem 0 .25rem}
+.fs-repair {margin:1rem 0;align-items:end}
+.fs-repair input {display:block;width:100%;margin-top:.4rem}
+.fs-repair span {flex-basis:100%}
+@media(max-width:520px){
+  .rl-tones {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rl summary small {display:block;margin-left:2rem}
+  .fs-card .fs-card-head {flex-wrap:wrap;gap:.35rem}
+  .fs-card .fs-rating {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fs-card kbd {display:none}
+}

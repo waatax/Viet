@@ -77,10 +77,10 @@ export const ModuleMilestoneCard = ({
           <div className="mm-trophy" aria-hidden="true"><Award size={24} strokeWidth={2.2} /></div>
           <div>
             <div className="mm-eyebrow">
-              <Sparkles size={13} /> {learningMode === 'zh' ? '單元學習里程碑達成' : 'Unit Milestone Achieved'}
+              <Sparkles size={13} /> {learningMode === 'zh' ? '今日練習回顧' : 'Daily reflection'}
             </div>
             <h3 className="mm-title">
-              {learningMode === 'zh' ? `恭喜完成「${moduleTitle}」章節學習！` : `Congratulations on completing ${moduleTitle}!`}
+              {learningMode === 'zh' ? `「${moduleTitle}」今天學會了什麼？試著不看提示說一次。` : `What can you recall from ${moduleTitle} without a hint?`}
             </h3>
           </div>
         </div>
@@ -94,7 +94,7 @@ export const ModuleMilestoneCard = ({
           ) : (
             <>
               <Flame size={16} />
-              <span>{learningMode === 'zh' ? `領取通關獎勵 (+${bonusXp} XP)` : `Claim Milestone Reward (+${bonusXp} XP)`}</span>
+              <span>{learningMode === 'zh' ? `我練習過了 (+${bonusXp} XP)` : `Mark practice complete (+${bonusXp} XP)`}</span>
             </>
           )}
         </button>
@@ -102,7 +102,7 @@ export const ModuleMilestoneCard = ({
 
       {summaryHighlights.length > 0 && (
         <div className="mm-takeaways">
-          <strong>💡 {learningMode === 'zh' ? '本章關鍵認知沉澱' : 'Key Knowledge Takeaways'}</strong>
+          <strong>💡 {learningMode === 'zh' ? '本章重點' : 'Key Knowledge Takeaways'}</strong>
           <ul>
             {summaryHighlights.map((highlight, idx) => (
               <li key={idx}>{highlight}</li>
@@ -116,13 +116,13 @@ export const ModuleMilestoneCard = ({
           <div className="mm-next">
             <div>
               <span className="mm-chip mm-chip-accent">
-                <Compass size={12} /> {learningMode === 'zh' ? '認知體系推薦下一步' : 'Recommended Next Step'}
+                <Compass size={12} /> {learningMode === 'zh' ? '接著練習' : 'Recommended Next Step'}
               </span>
               <h4>{nextTitle}</h4>
               <p>
                 {learningMode === 'zh'
-                  ? '將剛才學到的知識立即投入實戰強化，形成永久長期記憶連結。'
-                  : 'Immediately apply what you just learned to lock in long-term memory.'}
+                  ? '挑一個剛學到的詞，換個情境造句。明天再試一次，看看還記得多少。'
+                  : 'Use one new word in a different situation. Try recalling it again tomorrow.'}
               </p>
             </div>
             <button type="button" className="mm-next-btn" onClick={handleGoNext}>

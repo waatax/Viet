@@ -1,4 +1,5 @@
 import HomeLearningHub from './components/HomeLearningHub';
+import RecallLab from './components/RecallLab';
 import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { BookOpen, Gamepad2, Home, ChevronRight, ArrowUp, Settings2, Sparkles, Trophy, Award, X, Target, Activity } from 'lucide-react';
 import { Navbar } from './components/Navbar';
@@ -370,6 +371,7 @@ export function App() {
               <div className="workspace-location"><button onClick={() => setActiveTab('path')}><Home size={17} aria-hidden="true" /> 學習首頁</button><ChevronRight size={15} aria-hidden="true" /><span>{t(ALL_NAV_ITEMS.find(item => item.id === activeTab)?.labelKey || 'tabs.path')}</span></div>
               <div className="workspace-options"><button aria-pressed={moduleView === 'practice'} onClick={() => { audioEngine.stop(); setModuleView('practice'); }}><Gamepad2 size={18} aria-hidden="true" /> 互動練習</button><button aria-pressed={moduleView === 'knowledge'} onClick={() => { audioEngine.stop(); setModuleView('knowledge'); }}><BookOpen size={18} aria-hidden="true" /> 知識圖解・10 點聽說讀闖關</button></div>
             </nav>}
+            <RecallLab unit={activeTab} accent={selectedAccent} />
             {activeTab === 'path' && (
               <HomeLearningHub
                 onNavigate={setActiveTab}

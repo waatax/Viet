@@ -16,6 +16,24 @@ const MODE_PROMPT = {
 
 const toneName = (id) => `${TONES[id].zh}${TONES[id].symbol}`;
 
+function Repair({word}) {
+  const [value,setValue]=useState('');
+  const [message,setMessage]=useState('');
+  return <form className="fs-repair" onSubmit={e=>{
+    e.preventDefault();
+    const cmp=compareVietnamese(value,word);
+    setMessage(cmp.kind==='exact'?'訂正成功！試著把它放回例句念一次。':
+      cmp.kind==='tone' || cmp.kind==='marks'?'再比對聲調和字母符號。':'再對照一次每個音節的拼法。');
+  }}>
+    <label>再寫一次 · 不影響本次評分
+      <input lang="vi" value={value} autoComplete="off" spellCheck={false}
+        onChange={e=>{setValue(e.target.value);setMessage('');}} />
+    </label>
+    <button type="submit" disabled={!value.trim()}>核對訂正</button>
+    <span role="status">{message}</span>
+  </form>;
+}
+
 /** Explains a wrong (or partly wrong) answer in learner terms — the "why", not just the key. */
 export const Diagnosis = ({ answer, chosen, typed, accent, activeKey, learningMode }) => {
   const lines = [];
@@ -32,7 +50,7 @@ export const Diagnosis = ({ answer, chosen, typed, accent, activeKey, learningMo
     } else if (cmp.kind === 'spelling') {
       lines.push(<span key="sp">拼法很接近，差一兩個字母。正確寫法是 <b lang="vi">{answer.viet}</b>，請逐字對照後再念一次。</span>);
     } else {
-      lines.push(<span key="df">和正確答案 <b lang="vi">{answer.viet}</b> 差異較大，代表這個字還沒記牢——這很正常，它會在幾張卡後再出現一次。</span>);
+      lines.push(<span key="df">你寫的是「{typed}」。先把 <b lang="vi">{answer.viet}</b> 分成音節慢讀，再試著拼一次。</span>);
     }
   } else if (chosen) {
     const d = diagnoseConfusion(answer, chosen);
@@ -47,7 +65,7 @@ export const Diagnosis = ({ answer, chosen, typed, accent, activeKey, learningMo
     } else if (d.kind === 'same-pos') {
       lines.push(<span key="sp">兩個都是{d.pos}，容易一起記混：<b lang="vi">{chosen.viet}</b>＝{meaning(chosen)}；<b lang="vi">{answer.viet}</b>＝{meaning(answer)}。用下方例句把正確的字放回情境裡。</span>);
     } else {
-      lines.push(<span key="rt">你選的 <b lang="vi">{chosen.viet}</b> 是「{meaning(chosen)}」。這屬於一時想不起來，先看例句、聽兩次，它稍後會再出現。</span>);
+      lines.push(<span key="rt">你選的 <b lang="vi">{chosen.viet}</b> 是「{meaning(chosen)}」。這題要找的是「{meaning(answer)}」。輪流聽兩個詞，每次聽完都說出意思。</span>);
     }
   }
   return (
@@ -148,6 +166,7 @@ export const StudyCard = ({ card, srs, mode, pool, accent, activeKey, learningMo
 
   useEffect(() => {
     const onKey = (e) => {
+      if (e.target?.closest?.('.rl, .fs-repair') || e.isComposing) return;
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if ((e.code === 'Space' || e.key === 'Enter') && tag === 'BUTTON') return;
@@ -206,6 +225,16 @@ export const StudyCard = ({ card, srs, mode, pool, accent, activeKey, learningMo
       </div>
 
       {/* ── Interaction ── */}
+      {mode === 'flip' && !revealed && (
+        <details className="fs-clue">
+          <summary>想不起來？看一點提示</summary>
+          {card.pos && <span>{card.pos} · </span>}
+          {card.category && <span>{card.category} · </span>}
+          {card.example && card.exampleKind === 'sentence'
+            ? <span lang="vi">{card.example}</span>
+            : <span>意思的第一個字是「{meaning?.trim()[0]}」。先試著說出完整意思。</span>}
+        </details>
+      )}
       {mode === 'flip' && !revealed && (
         <button type="button" className="fs-primary fs-reveal" onClick={reveal}>
           <Eye size={18} aria-hidden="true" /> 顯示答案 <kbd>Space</kbd>
@@ -275,7 +304,7 @@ export const StudyCard = ({ card, srs, mode, pool, accent, activeKey, learningMo
             <p className="fs-verdict ok"><CheckCircle2 size={18} aria-hidden="true" /> 答對了！下次會隔 {intervals.good} 再考你。</p>
           )}
           {typedResult && (typedResult.kind === 'tone' || typedResult.kind === 'marks') && (
-            <p className="fs-verdict partial"><Lightbulb size={18} aria-hidden="true" /> 幾乎對了！字母正確，聲調再加強就完美了。</p>
+            <p className="fs-verdict partial"><Lightbulb size={18} aria-hidden="true" /> 很接近了！再核對字母符號和聲調。</p>
           )}
           {((chosen && !isCorrectChoice) || (typedResult && typedResult.kind !== 'exact')) && (
             <>
@@ -291,7 +320,7 @@ export const StudyCard = ({ card, srs, mode, pool, accent, activeKey, learningMo
                 activeKey={activeKey}
                 learningMode={learningMode}
               />
-              <p className="fs-requeue-note">這張卡會在幾張後再出現一次，趁記憶還新鮮時再提取，效果最好。</p>
+              <Repair word={card.viet} />
             </>
           )}
           <CardDetails card={card} accent={accent} activeKey={activeKey} learningMode={learningMode} />
@@ -303,7 +332,7 @@ export const StudyCard = ({ card, srs, mode, pool, accent, activeKey, learningMo
       {mode === 'flip' && !revealed && card.verified === false && (
         <p className="fs-unverified">此階層釋義來自開放辭典，尚未逐條人工校對，僅供參考。</p>
       )}
-      <span className="sr-only">{`聲調：${[...card.viet.split(/\s+/)].map((s) => TONES[toneOf(s)].zh).join('、')}`}</span>
+      {(answered || mode === 'flip' || mode === 'choice') && <span className="sr-only">{`聲調：${card.viet.split(/\s+/).map((s) => TONES[toneOf(s)].zh).join('、')}`}</span>}
     </article>
   );
 };

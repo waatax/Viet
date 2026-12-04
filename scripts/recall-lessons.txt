@@ -1,0 +1,39 @@
+path|每天進步一點。|Mỗi ngày tiến bộ một [chút].|một chút 是少量，也能用在等一下 đợi một chút。
+path|熟能生巧。|Trăm hay không bằng tay [quen].|tay 是手，quen 是熟悉。把整句連到自己反覆練習的動作。
+quest|我剛搬來這裡。|Tôi mới chuyển đến [đây].|mới 放在動詞前表示剛剛，đây 指這裡，đấy 指那裡。
+topics|我想換靠窗的座位。|Tôi muốn đổi sang chỗ cạnh cửa [sổ].|cửa sổ 是窗，cửa ra vào 是出入口。cạnh 表示旁邊。
+macropol|出口比去年增加。|Xuất khẩu tăng so với năm [ngoái].|so với 引出比較基準。năm ngoái 是去年，năm sau 是明年。
+fasttrack|請在這裡讓我下車。|Cho tôi xuống ở [đây] nhé.|xuống 是下車，lên 是上車。換成 ở kia 就是要在那邊下車。
+business|我們可以延到週五嗎？|Mình dời sang thứ [sáu] được không?|dời sang 引出新時間。星期五是 thứ sáu，星期六是 thứ bảy。
+business|請在中午以前確認。|Vui lòng xác nhận trước buổi [trưa].|trước 是之前，sau 是之後。trưa 是中午，tối 是晚上。
+emergency|我迷路了。|Tôi bị [lạc] đường.|lạc đường 是迷路，hỏi đường 是問路。接著可以出示目的地。
+emergency|請幫我叫救護車。|Gọi xe cấp [cứu] giúp tôi với!|xe 是車，cấp cứu 是急救。把 xe cấp cứu 一口氣說完，再補上 giúp tôi với。
+emergency|我找不到護照。|Tôi không tìm thấy hộ [chiếu].|không tìm thấy 表示找不到。若已確認遺失，可說 Tôi bị mất hộ chiếu。
+emergency|我需要口譯員。|Tôi cần phiên [dịch] viên.|phiên dịch 指口譯，viên 指從事這項工作的人。可接 tiếng Trung 指明需要中文。
+ultra|我想再錄一次。|Tôi muốn ghi [âm] lại.|ghi âm 是錄音。先聽自己的第一遍，再選一處停頓重錄，比較兩次差異。
+alphabet|我想試一下。|Tôi muốn [thử].|thử 是試，thư 是信。ư 是母音，另外加上問聲才是 thử。
+tonegame|這張桌子很小。|Cái [bàn] này nhỏ.|bàn 是桌子，bán 是賣，bạn 是朋友。先慢讀三個音再回到整句。
+pronoun|對年長幾歲的女性說「我謝謝妳」。|Em cảm ơn [chị] ạ.|此處自稱 em，稱對方 chị。對年長幾歲的男性可換成 anh。
+phrases|可以分開結帳嗎？|Tính tiền [riêng] được không?|riêng 表示分開，chung 表示一起。換一個詞就能改成一起結帳。
+conversation|對方說太快，請他再說一次。|Bạn nói [lại] được không?|lại 放在 nói 後表示再說一次。若想請對方慢一點，可說 nói chậm hơn。
+flashcards|我借一本書。|Tôi [mượn] một cuốn sách.|mượn 是借入，cho mượn 是借出。想像書移向自己，再說一次。
+grammar|我還沒吃。|Tôi [chưa] ăn.|chưa 表示到現在還沒做。không ăn 可以表示不吃，沒有「還沒」的時間意思。
+grammar|我正在等車。|Tôi [đang] đợi xe.|đang 把焦點放在進行中。換成 sẽ 就變成接下來會等車。
+grammar|他剛吃完。|Anh ấy vừa ăn [xong].|vừa 表示剛剛，xong 放在動作後表示完成。換成 làm xong 就是做完。
+sentence|雨停了我才走。|Khi nào tạnh mưa tôi [mới] đi.|khi nào… mới… 把條件放前面，mới 在這裡表示才。
+quiz|這杯太甜了。|Ly này ngọt [quá].|形容詞後的 quá 加強程度。換成 nhạt quá 就是太淡。
+quiz|再給我一個。|Cho tôi [thêm] một cái.|thêm 是增加數量，đổi 是更換。再要一杯可以說 thêm một ly。
+quiz|你去過順化嗎？|Bạn đã từng đến [Huế] chưa?|đã từng… chưa 問過往經驗。Huế 的 ê 是母音，銳聲標在 ê 上。
+quiz|只剩兩個。|Chỉ còn [hai] cái.|chỉ còn 表示只剩。hai 是二，hài 可指喜劇，兩者聲調不同。
+shadowing|如果明天下雨，我就待在家。|Nếu mai trời mưa thì tôi ở [nhà].|先在 mưa 後停一下，再連讀 thì tôi ở nhà。nhà 是家，nhả 是鬆開。
+hanviet|我需要確認資訊。|Tôi cần xác nhận thông [tin].|thông tin 對應「通信」，日常常指資訊。tin 也能單獨表示消息。
+shopping|可以算便宜一點嗎？|Bớt một [chút] được không?|bớt 是減少，thêm 是增加。một chút 讓議價幅度聽起來較小。
+shopping|我要小一號的。|Cho tôi cỡ [nhỏ] hơn.|nhỏ hơn 是更小，lớn hơn 是更大。hơn 放在形容詞後面。
+accent|在南部常聽到「一杯冰茶」。|Một ly trà [đá].|ly 和北部常聽到的 cốc 都能指杯子。đá 在飲料裡指冰。
+science|遮住答案後說「我記得了」。|Tôi [nhớ] rồi.|nhớ 是記得，quên 是忘記。蓋住這句，隔兩題再從中文想出動詞。
+science|明天我會再複習。|Ngày mai tôi sẽ ôn [lại].|ôn lại 是複習。明天先試著說整句，再打開答案核對，記下卡住的音節。
+ultra|請直接糾正我的發音。|Bạn sửa cách phát [âm] cho tôi nhé.|phát âm 是發音。請同伴只挑一個音示範，模仿後再錄一次比較。
+ultra|我想自己試試看。|Tôi muốn tự [thử].|tự 表示自己，thử 是試。把 thử 換成 làm，說出「我想自己做」。
+listen|我需要水。|Tôi [cần] nước.|聽 cần 的玄聲。cân 是秤，cần 是需要。再聽一次，試著跟上整句。
+songs|我仍然記得那首歌。|Tôi [vẫn] nhớ bài hát ấy.|vẫn 是仍然，đã 表示已經。唱腔可能拉長音節，試著用說話的速度讀一遍。
+dialogvideo|可以重播這一段嗎？|Cho tôi xem [lại] đoạn này được không?|xem lại 是再看，nghe lại 是再聽。暫停影片，試著換動詞說一次。
