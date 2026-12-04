@@ -7,6 +7,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import './services/offlineAudioService';
 import './index.css';
 import './styles/hanami-theme.css';
+import './styles/hanami-modules.css';
 
 // Register Service Worker for offline audio caching
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {

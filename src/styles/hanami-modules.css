@@ -1,0 +1,916 @@
+/* ==========================================================================
+   Hanami Lab · Module Design System (v2.29)
+   幸福感 × 知識 × 科技感 — one calm visual language for every course page.
+   Loaded after hanami-theme.css. Semantic button families:
+     • Start / main CTA  → 桜 sakura-coral gradient   (--grad-cta)
+     • Play / listen     → 抹茶 matcha gradient        (--grad-matcha)
+     • Selected state    → 藍 ai-indigo gradient        (--grad-indigo)
+     • YouTube           → 紅 refined vermilion          (--grad-yt)
+   ========================================================================== */
+
+:root {
+  --tone-indigo-grad: linear-gradient(140deg, #9db6f5 0%, #5a6fd0 100%);
+  --grad-yt: linear-gradient(135deg, #ef5350 0%, #d2304a 100%);
+  --grad-gold: linear-gradient(135deg, #ffd88a 0%, #f2a33a 100%);
+  --hl-btn-radius: 14px;
+  --hl-glow-cta: 0 10px 22px -10px rgba(201, 74, 119, 0.6);
+  --hl-glow-matcha: 0 10px 22px -10px rgba(42, 125, 120, 0.7);
+  --hl-glow-indigo: 0 8px 18px -8px rgba(74, 111, 165, 0.65);
+  --hl-glow-yt: 0 10px 22px -10px rgba(210, 48, 74, 0.6);
+  --hl-gloss: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* ---------- Universal tactile feedback ---------- */
+html button:not(:disabled):active {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+html button:disabled {
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   1. Navigation icon tiles (navbar strip, catalog, sub-nav)
+   ========================================================================== */
+html .viet-quick-nav-strip .nav-cat-btn {
+  gap: 0.42rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.32rem;
+}
+
+html .viet-quick-nav-strip .nav-catalog-btn {
+  padding-left: 0.85rem;
+}
+
+.nav-cat-ico {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--ico-grad, var(--tone-blue-grad));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 8px -3px var(--ico-glow, rgba(74, 111, 165, 0.6));
+  transition: transform 0.35s var(--hanami-ease), box-shadow 0.25s ease;
+}
+
+.nav-cat-ico::before {
+  content: '';
+  position: absolute;
+  inset: 1px 1px 52% 1px;
+  border-radius: 7px 7px 40% 40%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.nav-cat-ico svg {
+  position: relative;
+  color: #fff;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.16));
+}
+
+.nav-cat-ico.tone-indigo { --ico-grad: var(--tone-indigo-grad); --ico-glow: rgba(90, 111, 208, 0.6); }
+.nav-cat-ico.tone-coral  { --ico-grad: var(--tone-coral-grad);  --ico-glow: rgba(234, 106, 92, 0.6); }
+.nav-cat-ico.tone-rose   { --ico-grad: var(--tone-rose-grad);   --ico-glow: rgba(236, 111, 143, 0.6); }
+.nav-cat-ico.tone-teal   { --ico-grad: var(--tone-teal-grad);   --ico-glow: rgba(47, 158, 148, 0.6); }
+.nav-cat-ico.tone-blue   { --ico-grad: var(--tone-blue-grad);   --ico-glow: rgba(79, 114, 214, 0.6); }
+.nav-cat-ico.tone-amber  { --ico-grad: var(--tone-amber-grad);  --ico-glow: rgba(236, 159, 58, 0.6); }
+.nav-cat-ico.tone-jade   { --ico-grad: var(--tone-jade-grad);   --ico-glow: rgba(63, 143, 110, 0.6); }
+.nav-cat-ico.tone-purple { --ico-grad: var(--tone-purple-grad); --ico-glow: rgba(138, 107, 223, 0.6); }
+
+html .viet-quick-nav-strip .nav-cat-btn:hover .nav-cat-ico {
+  transform: translateY(-1px) rotate(-6deg) scale(1.06);
+}
+
+/* Active pill: soft tinted glass, tile keeps its colour (happier than one flat blue) */
+html .viet-quick-nav-strip .nav-cat-btn.active,
+html[data-theme="dark"] .viet-quick-nav-strip .nav-cat-btn.active {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-highlight);
+  box-shadow: 0 6px 16px -10px rgba(74, 111, 165, 0.55), inset 0 1px 0 var(--hanami-sheen);
+}
+
+html .viet-quick-nav-strip .nav-cat-btn.active .nav-cat-ico {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 0 3px var(--bg-card), 0 0 0 4.5px var(--ico-glow);
+}
+
+html .viet-quick-nav-strip .nav-catalog-btn.active {
+  background: var(--grad-indigo);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* All-courses dropdown */
+html .nav-catalog-dropdown {
+  border-radius: 22px;
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-card) 94%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 30px 60px -24px rgba(40, 30, 60, 0.35), inset 0 1px 0 var(--hanami-sheen);
+}
+
+html .catalog-col-title {
+  color: var(--tint-purple-text);
+  letter-spacing: 0.06em;
+}
+
+html .catalog-item-btn {
+  border-radius: 10px;
+}
+
+html .catalog-item-btn svg {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 8px;
+  background: var(--tint-blue-bg);
+  color: var(--tint-blue-text);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.3s var(--hanami-ease);
+}
+
+html .catalog-item-btn:hover {
+  background: var(--tint-blue-bg);
+  color: var(--tint-blue-text);
+}
+
+html .catalog-item-btn:hover svg {
+  background: var(--tone-blue-grad);
+  color: #fff;
+  transform: rotate(-6deg);
+}
+
+html .catalog-item-btn.active {
+  background: var(--tint-rose-bg);
+  color: var(--tint-rose-text);
+}
+
+html .catalog-item-btn.active svg {
+  background: var(--tone-rose-grad);
+  color: #fff;
+}
+
+/* Contextual sub-module chips */
+html .subnav-modules-bar {
+  background: color-mix(in srgb, var(--bg-card) 70%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+html .subnav-item-chip {
+  box-shadow: inset 0 1px 0 var(--hanami-sheen), var(--shadow-xs);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--hanami-ease);
+}
+
+html .subnav-item-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--tint-blue-border);
+  color: var(--tint-blue-text);
+}
+
+html .subnav-item-chip.active {
+  background: var(--grad-indigo);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: var(--hl-glow-indigo), var(--hl-gloss);
+}
+
+/* ==========================================================================
+   2. Workspace bar & section headings shared by every module
+   ========================================================================== */
+html .module-workspace-nav {
+  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-card) 86%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-xs), inset 0 1px 0 var(--hanami-sheen);
+}
+
+html .workspace-location button:hover {
+  color: var(--brand-accent);
+}
+
+html .workspace-options {
+  background: var(--bg-input);
+  border-color: var(--border-subtle);
+}
+
+html .workspace-options button:hover:not([aria-pressed="true"]) {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--bg-card) 70%, transparent);
+}
+
+html .workspace-options button[aria-pressed="true"],
+html[data-theme="dark"] .workspace-options button[aria-pressed="true"] {
+  background: var(--grad-matcha);
+  color: #fff;
+  box-shadow: var(--hl-glow-matcha), var(--hl-gloss);
+}
+
+/* Module title: the leading icon becomes a jelly knowledge tile */
+html .section-title {
+  letter-spacing: -0.015em;
+}
+
+html .section-title > svg:first-child {
+  flex-shrink: 0;
+  box-sizing: content-box;
+  width: 22px;
+  height: 22px;
+  padding: 9px;
+  border-radius: var(--hanami-radius-tile);
+  color: #fff;
+  stroke: #fff;
+  background: var(--tone-indigo-grad);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -6px 12px rgba(0, 0, 0, 0.08), 0 8px 16px -8px rgba(90, 111, 208, 0.65);
+}
+
+html .section-desc {
+  color: var(--text-secondary);
+}
+
+/* Cards & panels: washi paper with soft sheen */
+html .learning-card,
+html .simulator-box {
+  border-radius: var(--hanami-radius-card);
+  border-color: var(--border-subtle);
+  box-shadow: var(--card-shadow), inset 0 1px 0 var(--hanami-sheen);
+}
+
+html .learning-card:hover {
+  border-color: var(--tint-blue-border);
+}
+
+/* Speaker / audio buttons → matcha glow on hover */
+html .speaker-btn {
+  background: var(--tint-teal-bg);
+  border-color: var(--tint-teal-border);
+  color: var(--tint-teal-text);
+  box-shadow: inset 0 1px 0 var(--hanami-sheen);
+}
+
+html .speaker-btn:hover {
+  background: var(--grad-matcha);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: var(--hl-glow-matcha);
+}
+
+html .speaker-btn.playing {
+  background: var(--grad-cta);
+  color: #fff;
+}
+
+html .control-btn {
+  box-shadow: inset 0 1px 0 var(--hanami-sheen), var(--shadow-xs);
+}
+
+html .control-btn:hover {
+  border-color: var(--tint-blue-border);
+  color: var(--tint-blue-text);
+  background: var(--tint-blue-bg);
+}
+
+/* Progress bars app-wide */
+html progress {
+  accent-color: var(--brand-teal);
+}
+
+/* ==========================================================================
+   3. Button families across modules
+   ========================================================================== */
+
+/* --- Start / main CTA: sakura → coral --- */
+html .fs-primary,
+html .start-btn,
+html .quest-container .quest-btn-primary,
+html .popover-start-btn,
+html .explore-primary-pill {
+  background: var(--grad-cta);
+  color: #fff;
+  border: 0;
+  border-radius: var(--hl-btn-radius);
+  box-shadow: var(--hl-glow-cta), var(--hl-gloss);
+  transition: transform 0.2s var(--hanami-ease), box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+html .fs-primary,
+html .start-btn,
+html .explore-primary-pill {
+  border-radius: 999px;
+}
+
+html .fs-primary:hover:not(:disabled),
+html .start-btn:hover:not(:disabled),
+html .quest-container .quest-btn-primary:hover:not(:disabled),
+html .popover-start-btn:hover:not(:disabled),
+html .explore-primary-pill:hover:not(:disabled) {
+  background: var(--grad-cta);
+  filter: brightness(1.05) saturate(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -12px rgba(201, 74, 119, 0.7), var(--hl-gloss);
+}
+
+html .fs-primary:disabled {
+  background: var(--bg-input);
+  color: var(--text-muted);
+  box-shadow: none;
+}
+
+/* --- Play / listen / continue: matcha --- */
+html .listen-studio .listen-primary,
+html .sprint-primary,
+html .ultra-primary-btn,
+html .ultra-banner-cta,
+html .quick-play-main-btn,
+html .chip-instant-play-btn,
+html .master-play-btn {
+  background: var(--grad-matcha);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: var(--hl-glow-matcha), var(--hl-gloss);
+  transition: transform 0.2s var(--hanami-ease), box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+html .listen-studio .listen-primary:hover:not(:disabled),
+html .sprint-primary:hover:not(:disabled),
+html .ultra-primary-btn:hover:not(:disabled),
+html .ultra-banner-cta:hover:not(:disabled),
+html .quick-play-main-btn:hover:not(:disabled),
+html .chip-instant-play-btn:hover:not(:disabled),
+html .master-play-btn:hover:not(:disabled) {
+  background: var(--grad-matcha);
+  color: #fff;
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+html .chip-instant-play-btn {
+  border-radius: 999px;
+}
+
+html .chip-instant-play-btn.playing {
+  background: var(--grad-cta);
+  box-shadow: var(--hl-glow-cta), var(--hl-gloss);
+}
+
+/* Circular play buttons */
+html .dpb-main-btn,
+html .vba-main-play-btn {
+  background: var(--grad-matcha);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: var(--hl-glow-matcha), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+html .dpb-main-btn:hover:not(:disabled),
+html .vba-main-play-btn:hover:not(:disabled) {
+  background: var(--grad-matcha);
+  filter: brightness(1.08);
+}
+
+/* Shared .primary-action already uses --grad-cta via hanami-theme */
+
+/* --- YouTube: refined vermilion, still recognisably YouTube --- */
+html .vs-yt-main-cta,
+html .pv-primary-yt-btn,
+html .dv-yt-primary-link,
+html .dv-playlist-cta {
+  background: var(--grad-yt);
+  color: #fff;
+  border-color: transparent;
+  border-radius: var(--hl-btn-radius);
+  box-shadow: var(--hl-glow-yt), var(--hl-gloss);
+}
+
+html .vs-yt-main-cta:hover,
+html .pv-primary-yt-btn:hover,
+html .dv-yt-primary-link:hover,
+html .dv-playlist-cta:hover {
+  background: var(--grad-yt);
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+html .dv-yt-play-btn {
+  background: var(--grad-yt);
+  box-shadow: 0 14px 30px -10px rgba(210, 48, 74, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* ==========================================================================
+   4. Module-specific polish
+   ========================================================================== */
+
+/* --- Flashcards --- */
+html .fc-mode {
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 var(--hanami-sheen), var(--shadow-xs);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s var(--hanami-ease);
+}
+
+html .fc-mode:hover {
+  transform: translateY(-2px);
+}
+
+html .fc-mode svg {
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: 11px;
+  background: var(--tint-blue-bg);
+  color: var(--tint-blue-text);
+}
+
+html .fc-mode.is-on {
+  border-color: var(--tint-rose-border);
+  box-shadow: 0 0 0 3px var(--glow-primary), 0 10px 22px -14px rgba(201, 74, 119, 0.55);
+  background: linear-gradient(160deg, var(--tint-rose-bg), var(--bg-card) 70%);
+}
+
+html .fc-mode.is-on svg {
+  background: var(--tone-rose-grad);
+  color: #fff;
+  box-shadow: 0 6px 12px -6px rgba(236, 111, 143, 0.75);
+}
+
+html .fs-tier {
+  border-radius: 16px;
+  transition: transform 0.25s var(--hanami-ease), box-shadow 0.25s ease;
+}
+
+html .fs-tier:hover {
+  transform: translateY(-2px);
+}
+
+html .fs-tier.is-on {
+  box-shadow: 0 0 0 1.5px var(--tier) inset, 0 10px 22px -14px var(--tier);
+  background: linear-gradient(170deg, color-mix(in srgb, var(--tier) 9%, var(--bg-card)), var(--bg-card) 75%);
+}
+
+html .fs-today {
+  border-radius: 24px;
+  border-color: var(--border-subtle);
+  background:
+    radial-gradient(90% 140% at 100% 0%, var(--hanami-bloom-a), transparent 60%),
+    radial-gradient(70% 120% at 0% 100%, var(--hanami-bloom-b), transparent 60%),
+    var(--bg-card);
+  box-shadow: var(--card-shadow), inset 0 1px 0 var(--hanami-sheen);
+}
+
+html .fs-seg button.is-on {
+  box-shadow: 0 2px 8px rgba(84, 62, 40, 0.12), inset 0 1px 0 var(--hanami-sheen);
+}
+
+/* --- Listening studio hero: dark slab → luminous matcha dawn --- */
+html .listen-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(60% 120% at 95% 0%, rgba(255, 216, 138, 0.35), transparent 60%),
+    radial-gradient(70% 140% at 0% 100%, rgba(141, 180, 255, 0.35), transparent 60%),
+    linear-gradient(130deg, #2f8a74 0%, #2a7d78 45%, #3d6fa8 100%);
+  box-shadow: 0 24px 50px -28px rgba(42, 125, 120, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+html .listen-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.16;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.1'%3E%3Cpath d='M0 24a24 24 0 0 1 48 0M8 24a16 16 0 0 1 32 0M16 24a8 8 0 0 1 16 0M-24 12a24 24 0 0 1 48 0M-16 12a16 16 0 0 1 32 0M-8 12a8 8 0 0 1 16 0M24 12a24 24 0 0 1 48 0M32 12a16 16 0 0 1 32 0M40 12a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E") right top / 48px 24px repeat;
+  -webkit-mask: linear-gradient(105deg, transparent 35%, #000 100%);
+  mask: linear-gradient(105deg, transparent 35%, #000 100%);
+  pointer-events: none;
+}
+
+html .listen-hero p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+html .listen-hero .listen-actions .listen-primary {
+  background: #fff;
+  color: #1f6a5c;
+  box-shadow: 0 10px 22px -10px rgba(10, 40, 40, 0.5);
+}
+
+html .listen-hero .listen-actions .listen-primary:hover:not(:disabled) {
+  background: #f4fffb;
+  color: #17564b;
+  filter: none;
+}
+
+html .listen-hero .listen-actions button {
+  border-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+html .listen-progress-card {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+html .listen-progress-card .listen-muted {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+html .listen-progress-card progress {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+html .listen-progress-card progress::-webkit-progress-bar {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+
+html .listen-progress-card progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #ffd88a, #ff9fb2);
+  border-radius: 999px;
+}
+
+html .listen-progress-card progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #ffd88a, #ff9fb2);
+  border-radius: 999px;
+}
+
+html .listen-progress-card button {
+  background: #fff;
+  color: #1f6a5c;
+}
+
+html[data-theme="dark"] .listen-hero {
+  background:
+    radial-gradient(60% 120% at 95% 0%, rgba(242, 196, 107, 0.18), transparent 60%),
+    radial-gradient(70% 140% at 0% 100%, rgba(111, 143, 232, 0.25), transparent 60%),
+    linear-gradient(130deg, #1d4b44 0%, #1d3e4f 55%, #2a2f5a 100%);
+}
+
+html[data-theme="dark"] .listen-hero::after {
+  opacity: 0.09;
+}
+
+/* --- Conversation quick chips --- */
+html .chip-instant-play-btn {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   5. Milestone card (shown at the end of every module)
+   ========================================================================== */
+.mm-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 2.5rem 0 1.5rem;
+  padding: 2rem 1.8rem;
+  border-radius: 28px;
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(60% 90% at 100% 0%, var(--hanami-bloom-a), transparent 65%),
+    radial-gradient(60% 90% at 0% 100%, var(--hanami-bloom-c), transparent 65%),
+    var(--bg-card);
+  box-shadow: var(--card-shadow), inset 0 1px 0 var(--hanami-sheen);
+}
+
+.mm-accent {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, #f7a8c4, #c9b8ff, #8db4ff, #6fd3c3);
+}
+
+.mm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.mm-head-title {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.mm-trophy {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  color: #fff;
+  background: var(--tone-amber-grad);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -6px 12px rgba(0, 0, 0, 0.08), 0 10px 20px -10px rgba(236, 159, 58, 0.85);
+}
+
+.mm-trophy::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 14px;
+  height: 14px;
+  background: #ff9fb2;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: mmTwinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes mmTwinkle {
+  0%, 100% { transform: scale(0.75) rotate(0); opacity: 0.7; }
+  50% { transform: scale(1.1) rotate(25deg); opacity: 1; }
+}
+
+.mm-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--tint-amber-text);
+}
+
+.mm-title {
+  margin: 0.2rem 0 0;
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.mm-claim {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 900;
+  font-size: 0.92rem;
+  color: #5b3a06;
+  background: var(--grad-gold);
+  box-shadow: 0 10px 22px -10px rgba(236, 159, 58, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: transform 0.2s var(--hanami-ease), filter 0.2s ease, box-shadow 0.25s ease;
+}
+
+.mm-claim:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05) saturate(1.05);
+}
+
+.mm-claim.is-claimed {
+  color: var(--tint-jade-text);
+  background: var(--tint-jade-bg);
+  box-shadow: inset 0 0 0 1px var(--tint-jade-border);
+  cursor: default;
+}
+
+.mm-takeaways {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 18px;
+  border: 1px solid var(--tint-amber-border);
+  background: color-mix(in srgb, var(--tint-amber-bg) 70%, var(--bg-card));
+}
+
+.mm-takeaways strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--tint-amber-text);
+}
+
+.mm-takeaways ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.mm-takeaways li::marker {
+  color: #ec9f3a;
+}
+
+.mm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.mm-next,
+.mm-related {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--hanami-sheen);
+}
+
+.mm-next {
+  border-color: var(--tint-blue-border);
+  background: linear-gradient(170deg, var(--tint-blue-bg), var(--bg-card) 65%);
+}
+
+.mm-next h4,
+.mm-related h4 {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.mm-next p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.mm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.6rem;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  background: var(--bg-input);
+}
+
+.mm-chip-accent {
+  color: var(--tint-blue-text);
+  background: var(--bg-card);
+  border: 1px solid var(--tint-blue-border);
+}
+
+.mm-next-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: var(--hl-btn-radius);
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #fff;
+  background: var(--grad-indigo);
+  box-shadow: var(--hl-glow-indigo), var(--hl-gloss);
+  cursor: pointer;
+  transition: transform 0.2s var(--hanami-ease), filter 0.2s ease;
+}
+
+.mm-next-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+}
+
+.mm-next-btn svg {
+  transition: transform 0.25s var(--hanami-ease);
+}
+
+.mm-next-btn:hover svg {
+  transform: translateX(3px);
+}
+
+.mm-related-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.mm-related-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-subtle);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--hanami-ease);
+}
+
+.mm-related-btn:hover {
+  transform: translateX(2px);
+  border-color: var(--tint-blue-border);
+  background: var(--tint-blue-bg);
+}
+
+.mm-related-ico {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  font-size: 1.05rem;
+  background: var(--bg-card);
+  box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-xs);
+}
+
+.mm-related-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.mm-related-text strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.mm-related-text small {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.mm-related-arrow {
+  flex-shrink: 0;
+  color: var(--brand-accent);
+}
+
+/* ==========================================================================
+   6. Form controls
+   ========================================================================== */
+html :where(input[type="search"], input[type="text"], select, textarea):not([class*="range"]) {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+html :where(input[type="search"], input[type="text"], select, textarea):focus {
+  border-color: var(--tint-blue-border);
+  box-shadow: 0 0 0 4px var(--glow-accent);
+}
+
+html input[type="checkbox"],
+html input[type="radio"],
+html input[type="range"] {
+  accent-color: var(--brand-teal);
+}
+
+/* ==========================================================================
+   7. Motion safety & mobile
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html button:not(:disabled):active { transform: none; }
+  .mm-trophy::after { animation: none; }
+  .nav-cat-ico,
+  html .fc-mode,
+  html .fs-tier,
+  .mm-related-btn,
+  .mm-next-btn { transition: none !important; }
+}
+
+@media (max-width: 900px) {
+  html .viet-quick-nav-strip .nav-cat-btn {
+    padding: 0.24rem 0.6rem 0.24rem 0.26rem;
+  }
+  .nav-cat-ico { width: 22px; height: 22px; border-radius: 7px; }
+}
+
+@media (max-width: 640px) {
+  .mm-card { padding: 1.4rem 1.1rem; border-radius: 22px; }
+  .mm-title { font-size: 1.1rem; }
+  .mm-claim { width: 100%; justify-content: center; }
+  html .section-title > svg:first-child { width: 18px; height: 18px; padding: 7px; border-radius: 11px; }
+}
