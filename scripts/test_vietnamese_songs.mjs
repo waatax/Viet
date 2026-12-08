@@ -122,10 +122,15 @@ assert.ok(jsonStr.includes('/Viet/songs/song-01-tung-la.html'), 'Song #1 standal
 assert.ok(jsonStr.includes('/Viet/songs/song-01-tung-la.pdf'), 'Song #1 standalone PDF download link rendered');
 assert.ok(jsonStr.includes('/Viet/songs/song-24-roi-bo.pdf'), 'Song #24 standalone PDF download link rendered');
 
-// Verify Timestamp Table appears ABOVE PDF Download & Print Hub
+// Verify Song Workspace appears FIRST (above overview hero, timestamp table, and PDF hub)
+const workspaceIdx = jsonStr.indexOf('vs-workspace');
+const overviewIdx = jsonStr.indexOf('vs-hero');
 const timelineIdx = jsonStr.indexOf('全部 24 首歌曲開始秒數與 YouTube 直達時間軸總表');
 const printHubIdx = jsonStr.indexOf('24 首獨立歌詞講義・PDF 下載與列印專區');
+assert.ok(workspaceIdx > 0 && overviewIdx > 0, 'Workspace and overview hero rendered');
 assert.ok(timelineIdx > 0 && printHubIdx > 0, 'Both timeline table and PDF hub sections rendered');
+assert.ok(workspaceIdx < overviewIdx, 'Song workspace must appear FIRST above album overview');
+assert.ok(overviewIdx < timelineIdx, 'Album overview must appear above timeline table');
 assert.ok(timelineIdx < printHubIdx, 'Timestamp master table must appear ABOVE the 24-song PDF download & print hub');
 assert.ok(jsonStr.includes('vs-mobile-timeline'), 'Mobile responsive timeline cards rendered');
 

@@ -371,7 +371,7 @@ export function App() {
               <div className="workspace-location"><button onClick={() => setActiveTab('path')}><Home size={17} aria-hidden="true" /> 學習首頁</button><ChevronRight size={15} aria-hidden="true" /><span>{t(ALL_NAV_ITEMS.find(item => item.id === activeTab)?.labelKey || 'tabs.path')}</span></div>
               <div className="workspace-options"><button aria-pressed={moduleView === 'practice'} onClick={() => { audioEngine.stop(); setModuleView('practice'); }}><Gamepad2 size={18} aria-hidden="true" /> 互動練習</button><button aria-pressed={moduleView === 'knowledge'} onClick={() => { audioEngine.stop(); setModuleView('knowledge'); }}><BookOpen size={18} aria-hidden="true" /> 知識圖解・10 點聽說讀闖關</button></div>
             </nav>}
-            <RecallLab unit={activeTab} accent={selectedAccent} />
+            {activeTab !== 'songs' && <RecallLab unit={activeTab} accent={selectedAccent} />}
             {activeTab === 'path' && (
               <HomeLearningHub
                 onNavigate={setActiveTab}
@@ -380,7 +380,14 @@ export function App() {
               />
             )}
             {activeTab === 'dialogvideo' && <DialogueVideos key={searchHit?.id} initialVideoId={searchHit?.destination?.dialogVideo} onNavigate={setActiveTab} />}
-            {activeTab === 'songs' && <VietnameseSongsModule key={searchHit?.id} initialSongId={searchHit?.destination?.songId} selectedAccent={selectedAccent} updateUserStats={updateUserStats} />}
+            {activeTab === 'songs' && (
+              <>
+                <VietnameseSongsModule key={searchHit?.id} initialSongId={searchHit?.destination?.songId} selectedAccent={selectedAccent} updateUserStats={updateUserStats} />
+                <div className="vs-recall-wrap">
+                  <RecallLab unit={activeTab} accent={selectedAccent} />
+                </div>
+              </>
+            )}
             {activeTab === 'listen' && <ListeningStudio key={searchHit?.id} initialLessonId={searchHit?.destination?.capsule} onNavigate={setActiveTab} />}
             {activeTab === 'ultra' && <UltralearningCoach selectedAccent={selectedAccent} onNavigate={setActiveTab} onStartStudy={handleStartStudy} updateUserStats={updateUserStats} />}
             {(moduleView === 'practice' || activeTab === 'path' || activeTab === 'quest') && <>
