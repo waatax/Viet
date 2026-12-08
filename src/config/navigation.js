@@ -1,8 +1,10 @@
 import {
   Map, Languages, AudioLines, ShoppingBag, MessagesSquare, MessageSquareText,
   Layers3, BookOpenText, UsersRound, BadgeCheck, BookMarked, Zap, Brain, LifeBuoy,
-  Music, Music2, Puzzle, Mic, Briefcase, Landmark, Sparkles, Film
+  Music, Music2, Puzzle, Mic, Briefcase, Landmark, Sparkles, Film, Headphones, Library
 } from 'lucide-react';
+import { SCENES_BY_ID } from '../data/conversationJourney.js';
+import { getLifeEpisode } from '../data/vietnameseVideoSeries.js';
 
 export const MODULE_IDS = [
   'path', 'topics', 'macropol', 'fasttrack', 'business', 'emergency', 'alphabet', 'tonegame', 'pronoun',
@@ -11,14 +13,48 @@ export const MODULE_IDS = [
 ];
 
 /** Pages reachable by hash that are not knowledge-guide modules. */
-export const SPECIAL_TABS = ['quest', 'listen', 'dialogvideo', 'songs', 'ultra'];
+const EXTRA_LESSON_TABS = ['quest', 'listen', 'dialogvideo', 'songs', 'ultra'];
+export const SPECIAL_TABS = ['session', 'library', ...EXTRA_LESSON_TABS];
+export const RECALL_TABS = [...MODULE_IDS, ...EXTRA_LESSON_TABS];
+const SESSION_VIEWS = ['practice', 'reading', 'patterns', 'review'];
+
+export function readAppRoute(hash) {
+  const [id, query] = String(hash ?? '').replace(/^#\/?/, '').split('?');
+  const tab = SPECIAL_TABS.includes(id) || MODULE_IDS.includes(id) ? id : 'path';
+  const params = new URLSearchParams(query);
+  const scene = params.get('scene');
+  const view = params.get('view');
+  if (tab === 'dialogvideo') {
+    return { tab, scene: null, view: view === 'archive' ? 'archive' : 'series', episode: getLifeEpisode(params.get('episode'))?.number };
+  }
+  return {
+    tab,
+    scene: tab === 'session' && Object.hasOwn(SCENES_BY_ID, scene) ? scene : null,
+    view: tab === 'session' && SESSION_VIEWS.includes(view) ? view : 'practice',
+  };
+}
+
+export function appRouteHash(tab, { scene, view, episode } = {}) {
+  const route = readAppRoute(tab);
+  const params = new URLSearchParams();
+  if (route.tab === 'session') {
+    if (scene && Object.hasOwn(SCENES_BY_ID, scene)) params.set('scene', scene);
+    if (SESSION_VIEWS.includes(view) && view !== 'practice') params.set('view', view);
+  }
+  if (route.tab === 'dialogvideo') {
+    if (view === 'archive') params.set('view', 'archive');
+    else if (getLifeEpisode(episode)) params.set('episode', String(episode));
+  }
+  return `#/${route.tab}${params.size ? `?${params}` : ''}`;
+}
 
 export const NAV_GROUPS = [
   {
     id: 'dashboard',
     items: [
       { id: 'path', labelKey: 'tabs.path', icon: Map },
-      { id: 'quest', labelKey: 'tabs.quest', icon: Sparkles }
+      { id: 'session', labelKey: 'tabs.session', icon: Mic },
+      { id: 'library', labelKey: 'tabs.library', icon: Library }
     ]
   },
   {
@@ -28,6 +64,7 @@ export const NAV_GROUPS = [
       { id: 'fasttrack', labelKey: 'tabs.fasttrack', icon: Zap },
       { id: 'phrases', labelKey: 'tabs.phrases', icon: MessageSquareText },
       { id: 'conversation', labelKey: 'tabs.conversation', icon: MessagesSquare },
+      { id: 'listen', labelKey: 'tabs.listen', icon: Headphones },
       { id: 'dialogvideo', labelKey: 'tabs.dialogvideo', icon: Film },
       { id: 'songs', labelKey: 'tabs.songs', icon: Music2 },
       { id: 'emergency', labelKey: 'tabs.emergency', icon: LifeBuoy }
@@ -50,7 +87,9 @@ export const NAV_GROUPS = [
       { id: 'grammar', labelKey: 'tabs.grammar', icon: BookOpenText },
       { id: 'shadowing', labelKey: 'tabs.shadowing', icon: Mic },
       { id: 'flashcards', labelKey: 'tabs.flashcards', icon: Layers3 },
-      { id: 'quiz', labelKey: 'tabs.quiz', icon: BadgeCheck }
+      { id: 'quiz', labelKey: 'tabs.quiz', icon: BadgeCheck },
+      { id: 'quest', labelKey: 'tabs.quest', icon: Sparkles },
+      { id: 'ultra', labelKey: 'tabs.ultra', icon: AudioLines }
     ]
   },
   {

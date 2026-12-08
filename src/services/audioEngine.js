@@ -511,7 +511,7 @@ class AudioEngine {
   /**
    * Main speech method with prioritized pre-bundled audio bank fallback
    * @param {string} rawText - Vietnamese text or native translation
-   * @param {object} options - { rate: number, accent: 'north'|'south', key: string, lang: 'vi'|'zh'|'en', onEnd: func, onStart: func }
+   * @param {object} options - { rate, accent, key, lang, localFile, onEnd, onStart }; localFile is relative to public/audio
    */
   speak(rawText, options = {}) {
     if (!rawText) return;
@@ -547,9 +547,9 @@ class AudioEngine {
 
     // 1. Priority 0: Pre-bundled audio bank (Vietnamese with accent awareness, zh-TW narration bank)
     {
-      const manifestFile = lang === 'vi'
+      const manifestFile = options.localFile || (lang === 'vi'
         ? (this.resolveManifestFile(cleanedText, accent) || this.resolveManifestFile(rawText, accent))
-        : this.resolveNativeFile(rawText, lang);
+        : this.resolveNativeFile(rawText, lang));
       // Native-language clips are recorded at natural speed; never slow the translation down
       const fileRate = lang === 'vi' ? rate : (options.rate || 1.0);
 

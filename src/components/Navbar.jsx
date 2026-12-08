@@ -2,14 +2,13 @@ import React, { useEffect, useState, useMemo, useRef } from 'react';
 import {
   Sun, Moon, Type, Flame, Trophy, Globe, Menu, X, Sparkles,
   Map, AudioLines, MessagesSquare, Layers3, Settings2, Star,
-  Zap, ChevronRight, ChevronDown, Search, Headphones, Film, Music2, SlidersHorizontal, Target
+  Zap, ChevronRight, ChevronDown, Search, Headphones, Film, Music2, SlidersHorizontal, Target, Library, Mic
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { gamificationEngine } from '../utils/gamificationEngine';
 import { audioEngine } from '../services/audioEngine';
 import { bookmarkService } from '../services/bookmarkService';
 import { NAV_GROUPS } from '../config/navigation';
-import { APP_VERSION } from '../config/release';
 import { BrandMark } from './BrandMark';
 
 const FONT_SIZES = ['small', 'normal', 'large', 'xlarge', 'xxlarge'];
@@ -29,14 +28,11 @@ const FONT_SIZE_LABELS = {
 };
 
 const PRIMARY_STRIP_ITEMS = [
-  { id: 'path', labelZh: '首頁', labelEn: 'Home', icon: Map, tone: 'indigo' },
-  { id: 'ultra', labelZh: '母語超速特訓', labelEn: 'Ultralearn', icon: Flame, tone: 'coral' },
-  { id: 'songs', labelZh: '聽音樂學', labelEn: 'Songs', icon: Music2, tone: 'rose' },
-  { id: 'listen', labelZh: '越語隨身聽', labelEn: 'Audio Lab', icon: Headphones, tone: 'teal' },
-  { id: 'conversation', labelZh: '情境會話', labelEn: 'Dialogues', icon: MessagesSquare, tone: 'blue' },
-  { id: 'flashcards', labelZh: '單字閃卡', labelEn: 'Flashcards', icon: Layers3, tone: 'amber' },
-  { id: 'dialogvideo', labelZh: '影片課程', labelEn: 'Videos', icon: Film, tone: 'jade' },
-  { id: 'quest', labelZh: '越語闖關', labelEn: 'Quest', icon: Sparkles, tone: 'purple' }
+  { id: 'path', labelZh: '首頁', labelEn: 'Home', icon: Map },
+  { id: 'session', labelZh: '練習室', labelEn: 'Practice', icon: Mic },
+  { id: 'listen', labelZh: '隨身聽', labelEn: 'Listen', icon: Headphones },
+  { id: 'dialogvideo', labelZh: '影片', labelEn: 'Videos', icon: Film },
+  { id: 'library', labelZh: '教材庫', labelEn: 'Library', icon: Library },
 ];
 
 export const Navbar = ({
@@ -146,7 +142,6 @@ export const Navbar = ({
               <span className="brand-copy">
                 <span className="brand-title-line">
                   <strong>{t('brandName')}</strong>
-                  <span className="brand-ver-badge">v{APP_VERSION}</span>
                 </span>
               </span>
             </button>
@@ -248,20 +243,6 @@ export const Navbar = ({
                 {bookmarkCount > 0 && <span className="bookmarks-header-count">{bookmarkCount}</span>}
               </button>
 
-              {/* Compact Learner Progress Pill */}
-              <button
-                className="learner-hub-pill"
-                onClick={onOpenAchievements}
-                title={learningMode === 'zh' ? '查看學習進度、每日任務與勳章' : 'Progress & Achievements'}
-              >
-                <span className="hub-stat-item streak-stat">
-                  <Flame size={13} className="streak-flame-animated" /> {userStats.streak}天
-                </span>
-                <span className="hub-stat-divider">·</span>
-                <span className="hub-stat-item xp-stat">
-                  <Trophy size={13} /> {userStats.xp}
-                </span>
-              </button>
 
               {/* Preferences Popover (Font Size, Speed, Language, Quests, Audio Lab) */}
               <div className="nav-popover-wrap" ref={prefsRef}>
@@ -365,6 +346,11 @@ export const Navbar = ({
 
                     <div className="prefs-pop-divider" />
 
+                    <button type="button" className="prefs-pop-action" onClick={() => { setPrefsOpen(false); onOpenAchievements(); }}>
+                      <Trophy size={15} />
+                      <span>{learningMode === 'zh' ? '成就紀錄' : 'Achievements'}</span>
+                    </button>
+
                     <button
                       type="button"
                       className="prefs-pop-action"
@@ -395,7 +381,7 @@ export const Navbar = ({
       {/* Row 2: Instant Learning Strip (Clean Single Row) */}
       <div className="desktop-categories-nav viet-quick-nav-strip" role="navigation" aria-label={learningMode === 'zh' ? '快速學習導覽' : 'Quick learning navigation'}>
         <div className="desktop-categories-content">
-          {PRIMARY_STRIP_ITEMS.map(({ id, labelZh, labelEn, icon: Icon, tone }) => {
+          {PRIMARY_STRIP_ITEMS.map(({ id, labelZh, labelEn, icon: Icon }) => {
             const isActive = activeTab === id;
             return (
               <button
@@ -405,7 +391,7 @@ export const Navbar = ({
                 onClick={() => { audioEngine.playHaptic('selection'); setActiveTab(id); }}
                 aria-current={isActive ? 'page' : undefined}
               >
-                <span className={`nav-cat-ico tone-${tone}`} aria-hidden="true"><Icon size={14} strokeWidth={2.3} /></span>
+                <Icon size={16} aria-hidden="true" />
                 <span className="nav-cat-label">{learningMode === 'zh' ? labelZh : labelEn}</span>
               </button>
             );
@@ -616,50 +602,13 @@ export const Navbar = ({
       )}
 
       {/* Ergonomic Mobile Bottom Navigation Bar */}
-      <div className="mobile-bottom-nav" role="navigation" aria-label="行動端主要導航">
-        <button
-          className={`bottom-nav-item ${activeTab === 'path' ? 'active' : ''}`}
-          onClick={() => { audioEngine.playHaptic('selection'); setActiveTab('path'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-        >
-          <Map size={20} />
-          <span>首頁</span>
-          {activeTab === 'path' && <span className="bottom-nav-indicator" />}
-        </button>
-
-        <button
-          className={`bottom-nav-item ${activeTab === 'ultra' ? 'active' : ''}`}
-          onClick={() => { audioEngine.playHaptic('selection'); setActiveTab('ultra'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-        >
-          <Flame size={20} />
-          <span>母語特訓</span>
-          {activeTab === 'ultra' && <span className="bottom-nav-indicator" />}
-        </button>
-
-        <button
-          className={`bottom-nav-item ${activeTab === 'songs' ? 'active' : ''}`}
-          onClick={() => { audioEngine.playHaptic('selection'); setActiveTab('songs'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-        >
-          <Music2 size={20} />
-          <span>聽音樂</span>
-          {activeTab === 'songs' && <span className="bottom-nav-indicator" />}
-        </button>
-
-        <button
-          className={`bottom-nav-item ${activeTab === 'listen' ? 'active' : ''}`}
-          onClick={() => { audioEngine.playHaptic('selection'); setActiveTab('listen'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-        >
-          <Headphones size={20} />
-          <span>隨身聽</span>
-          {activeTab === 'listen' && <span className="bottom-nav-indicator" />}
-        </button>
-
-        <button
-          className={`bottom-nav-item ${menuOpen ? 'active' : ''}`}
-          onClick={() => { audioEngine.playHaptic('tap'); setMenuOpen(prev => !prev); }}
-        >
-          <Menu size={20} />
-          <span>全部</span>
-        </button>
+      <div className="mobile-bottom-nav" role="navigation" aria-label={learningMode === 'zh' ? '行動端主要導覽' : 'Mobile navigation'}>
+        {PRIMARY_STRIP_ITEMS.map(({ id, labelZh, labelEn, icon: Icon }) => <button type="button"
+          key={id} className={`bottom-nav-item ${activeTab === id ? 'active' : ''}`} aria-current={activeTab === id ? 'page' : undefined}
+          onClick={() => { audioEngine.playHaptic('selection'); setActiveTab(id); }}>
+          <Icon size={20} aria-hidden="true" /><span>{learningMode === 'zh' ? labelZh : labelEn}</span>
+          {activeTab === id && <span className="bottom-nav-indicator" />}
+        </button>)}
       </div>
     </header>
   );

@@ -1,12 +1,12 @@
 {
-  "name": "越語學習通 | Chào Việt Nam! 專業越南語旗艦平台",
+  "name": "越語學習通｜從日常情境開口",
   "short_name": "越語學習通",
-  "description": "全方位權威越南語學習平台：29字母發音、6大聲調SVG音高分析、南北越口音差異、數字百億貨幣購物模擬、26大實戰情境會話、SM-2間隔記憶閃卡與iVPT檢定測驗。",
+  "description": "越南語情境開口練習、越中對照閱讀、隨身聽與到期複習。",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#f6f4ef",
-  "theme_color": "#ee7fa6",
+  "theme_color": "#245942",
   "icons": [
     {
       "src": "./favicon.svg",

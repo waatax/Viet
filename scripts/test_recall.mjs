@@ -3,11 +3,11 @@ import {readFileSync} from 'node:fs';
 import {build} from 'esbuild';
 import React from 'react';
 import renderer from 'react-test-renderer';
-import {MODULE_IDS,SPECIAL_TABS} from '../src/config/navigation.js';
+import { RECALL_TABS } from '../src/config/navigation.js';
 import {toneOf, removeTones} from '../src/services/flashcardScheduler.js';
 
 const bank=JSON.parse(readFileSync('src/data/recallBank.json'));
-assert.deepEqual(Object.keys(bank).sort(),[...MODULE_IDS,...SPECIAL_TABS].sort());
+assert.deepEqual(Object.keys(bank).sort(), [...RECALL_TABS].sort());
 const unique=new Set();
 for(const row of Object.values(bank).flat()){
   assert.ok(row.zh.trim() && row.why.trim());

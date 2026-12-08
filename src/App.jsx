@@ -1,22 +1,24 @@
-import HomeLearningHub from './components/HomeLearningHub';
-import RecallLab from './components/RecallLab';
-import React, { lazy, Suspense, useState, useEffect } from 'react';
+import React, { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { BookOpen, Gamepad2, Home, ChevronRight, ArrowUp, Settings2, Sparkles, Trophy, Award, X, Target, Activity } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { useLanguage } from './context/LanguageContext';
 import { gamificationEngine } from './utils/gamificationEngine';
 import { audioEngine } from './services/audioEngine';
-import { MODULE_IDS, ALL_NAV_ITEMS, SPECIAL_TABS } from './config/navigation';
+import { ALL_NAV_ITEMS, RECALL_TABS, SPECIAL_TABS, appRouteHash, readAppRoute } from './config/navigation';
 import { APP_VERSION, BUILD_REVISION } from './config/release';
 import { BrandMark } from './components/BrandMark';
+import JourneyHome from './components/JourneyHome';
+import { loadJourneyGoal, saveJourneyGoal } from './services/conversationJourney';
 
 const lazyNamed = (loader, exportName) => lazy(() => loader().then(module => ({ default: module[exportName] })));
 const ListeningStudio = lazy(() => import('./components/ListeningStudio'));
+const JourneyStudio = lazy(() => import('./components/JourneyStudio'));
+const JourneyLibrary = lazy(() => import('./components/JourneyLibrary'));
+const RecallLab = lazy(() => import('./components/RecallLab'));
 const UltralearningCoach = lazy(() => import('./components/UltralearningCoach'));
 // Teaching notes render below each module, so they load after the module itself
 const KnowledgeGuide = lazyNamed(() => import('./components/KnowledgeGuide'), 'KnowledgeGuide');
-const LearningPathModule = lazyNamed(() => import('./components/LearningPathModule'), 'LearningPathModule');
 const QuestModule = lazyNamed(() => import('./components/QuestModule'), 'QuestModule');
 const TopicMasteryModule = lazyNamed(() => import('./components/TopicMasteryModule'), 'TopicMasteryModule');
 const FastTrackModule = lazyNamed(() => import('./components/FastTrackModule'), 'default');
@@ -28,7 +30,7 @@ const AlphabetModule = lazyNamed(() => import('./components/AlphabetModule'), 'A
 const AccentModule = lazyNamed(() => import('./components/AccentModule'), 'AccentModule');
 const ShoppingModule = lazyNamed(() => import('./components/ShoppingModule'), 'ShoppingModule');
 const ConversationModule = lazyNamed(() => import('./components/ConversationModule'), 'ConversationModule');
-const DialogueVideos = lazyNamed(() => import('./components/DialogueVideos'), 'default');
+const VideoCourseHub = lazy(() => import('./components/VideoCourseHub'));
 const VietnameseSongsModule = lazyNamed(() => import('./components/VietnameseSongsModule'), 'default');
 const PhrasesModule = lazyNamed(() => import('./components/PhrasesModule'), 'PhrasesModule');
 const FlashcardModule = lazyNamed(() => import('./components/FlashcardModule'), 'FlashcardModule');
@@ -61,12 +63,6 @@ if (typeof window !== 'undefined' && readPreference('viet_theme_hanami', '') !==
   writePreference('viet_theme', 'light');
   writePreference('viet_theme_hanami', '1');
 }
-
-const getModuleFromHash = () => {
-  const moduleId = window.location.hash.replace(/^#\/?/, '');
-  if (SPECIAL_TABS.includes(moduleId)) return moduleId;
-  return MODULE_IDS.includes(moduleId) ? moduleId : 'path';
-};
 
 export function App() {
   const { learningMode, t } = useLanguage();
@@ -111,9 +107,13 @@ export function App() {
   };
 
   // Active module tab
-  const [activeTab, setActiveTabState] = useState(getModuleFromHash);
+  const [route, setRoute] = useState(() => readAppRoute(window.location.hash));
+  const routeHash = useRef(window.location.hash);
+  const activeTab = route.tab;
   const [moduleView, setModuleView] = useState('practice');
   const [targetPointIndex, setTargetPointIndex] = useState(null);
+  const [goalId, setGoalId] = useState(loadJourneyGoal);
+  const [goalSaved, setGoalSaved] = useState(true);
 
   // Show Back To Top Button
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -121,7 +121,6 @@ export function App() {
   // Modals Open State
   const [isAchievementsModalOpen, setIsAchievementsModalOpen] = useState(false);
   const [isDailyQuestsOpen, setIsDailyQuestsOpen] = useState(false);
-  const [homeQuery, setHomeQuery] = useState('');
   const [initialQuery, setInitialQuery] = useState('');
   const [searchHit, setSearchHit] = useState(null);
   const [isChapterFinderOpen, setIsChapterFinderOpen] = useState(false);
@@ -160,37 +159,27 @@ export function App() {
 
   // Effect: Persist Stats
   useEffect(() => {
-    localStorage.setItem('viet_user_stats', JSON.stringify(userStats));
+    writePreference('viet_user_stats', JSON.stringify(userStats));
   }, [userStats]);
 
-  // Effect: Process Daily Login Streak & Shield Protection
+  // Keep historical achievements available in their own panel.
   useEffect(() => {
     setUserStats(prev => {
-      const { newStreak, newLastLoginDate, streakUpdated, shieldConsumed } = gamificationEngine.processLoginStreak(prev.lastLoginDate, prev.streak);
+      const { newStreak, newLastLoginDate, streakUpdated } = gamificationEngine.processLoginStreak(prev.lastLoginDate, prev.streak);
       const updated = streakUpdated ? { ...prev, streak: newStreak, lastLoginDate: newLastLoginDate } : prev;
-      
-      if (shieldConsumed) {
-        audioEngine.playStreakShieldSound();
-      }
-
-      // Check streak achievements
-      if (streakUpdated) {
-        const newBadges = gamificationEngine.checkAchievements(updated);
-        if (newBadges.length > 0) {
-          setUnlockedBadgeData(newBadges[0]);
-          audioEngine.playBadgeUnlockSound();
-        }
-      }
+      if (streakUpdated) gamificationEngine.checkAchievements(updated);
       return updated;
     });
   }, []);
 
   useEffect(() => {
     const handleHashChange = () => {
-      const id = window.location.hash.replace(/^#\/?/, '');
-      if (SPECIAL_TABS.includes(id) || MODULE_IDS.includes(id)) {
-        setActiveTabState(id);
-      }
+      const hash = window.location.hash;
+      if (routeHash.current === hash) return;
+      routeHash.current = hash;
+      setRoute(readAppRoute(hash));
+      setModuleView('practice');
+      setSearchHit(null);
     };
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
@@ -240,6 +229,15 @@ export function App() {
         handleStartStudy(chapter.moduleId, chapter.destination.point);
         return;
       }
+      if (chapter.moduleId === 'session') {
+        setActiveTab('session', chapter.destination);
+        return;
+      }
+      if (chapter.moduleId === 'dialogvideo') {
+        setActiveTab('dialogvideo', chapter.destination?.dialogVideo ? { view: 'archive' } : chapter.destination);
+        if (chapter.destination?.dialogVideo) setSearchHit(chapter);
+        return;
+      }
       setActiveTab(chapter.moduleId);
       if (chapter.destination) setSearchHit(chapter);
       if (chapter.targetParam) {
@@ -249,27 +247,34 @@ export function App() {
     }
   };
 
-  const setActiveTab = (moduleId) => {
-    const nextModule = (SPECIAL_TABS.includes(moduleId) || MODULE_IDS.includes(moduleId)) ? moduleId : 'path';
+  const setActiveTab = (moduleId, destination) => {
+    const nextHash = appRouteHash(moduleId, destination);
+    const nextRoute = readAppRoute(nextHash);
     setSearchHit(null);
-    setActiveTabState(nextModule);
+    setRoute(nextRoute);
     setModuleView('practice');
-    const nextHash = `#/${nextModule}`;
+    routeHash.current = nextHash;
     if (window.location.hash !== nextHash) window.location.hash = nextHash;
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     // Persist last visited module for Resume Learning feature
-    if (nextModule !== 'path') {
+    if (!['path', 'session', 'library'].includes(nextRoute.tab)) {
       try {
         const now = Date.now();
         localStorage.setItem('viet_last_visited', JSON.stringify({
-          tab: nextModule,
-          moduleId: nextModule,
+          tab: nextRoute.tab,
+          moduleId: nextRoute.tab,
           time: now,
           timestamp: now
         }));
       } catch (e) {}
     }
+  };
+
+  const openSession = (scene, view) => setActiveTab('session', { scene, view });
+  const openSearch = (query = '') => {
+    setInitialQuery(query);
+    setIsChapterFinderOpen(true);
   };
 
   // Effect: Window scroll listener for back-to-top
@@ -336,7 +341,10 @@ export function App() {
 
   return (
     <div className="app-container">
-      <a className="skip-link" href="#main-content">跳至主要內容</a>
+      <a className="skip-link" href="#main-content" onClick={event => {
+        event.preventDefault();
+        document.getElementById('main-content')?.focus();
+      }}>跳至主要內容</a>
 
       {/* Top Navbar Header */}
       <Navbar 
@@ -371,15 +379,27 @@ export function App() {
               <div className="workspace-location"><button onClick={() => setActiveTab('path')}><Home size={17} aria-hidden="true" /> 學習首頁</button><ChevronRight size={15} aria-hidden="true" /><span>{t(ALL_NAV_ITEMS.find(item => item.id === activeTab)?.labelKey || 'tabs.path')}</span></div>
               <div className="workspace-options"><button aria-pressed={moduleView === 'practice'} onClick={() => { audioEngine.stop(); setModuleView('practice'); }}><Gamepad2 size={18} aria-hidden="true" /> 互動練習</button><button aria-pressed={moduleView === 'knowledge'} onClick={() => { audioEngine.stop(); setModuleView('knowledge'); }}><BookOpen size={18} aria-hidden="true" /> 知識圖解・10 點聽說讀闖關</button></div>
             </nav>}
-            {activeTab !== 'songs' && <RecallLab unit={activeTab} accent={selectedAccent} />}
+            {RECALL_TABS.includes(activeTab) && activeTab !== 'path' && activeTab !== 'songs' && <RecallLab unit={activeTab} accent={selectedAccent} />}
             {activeTab === 'path' && (
-              <HomeLearningHub
+              <JourneyHome goalId={goalId} goalSaved={goalSaved} onSelectGoal={id => { setGoalId(id); setGoalSaved(saveJourneyGoal(id)); }} onOpenSession={openSession} onNavigate={setActiveTab} />
+            )}
+            {activeTab === 'session' && (
+              <JourneyStudio goalId={goalId} sceneId={route.scene} view={route.view} selectedAccent={selectedAccent} onOpenSession={openSession} onNavigate={setActiveTab} />
+            )}
+            {activeTab === 'library' && (
+              <JourneyLibrary
                 onNavigate={setActiveTab}
                 onStartStudy={handleStartStudy}
-                onOpenSearch={(q = '') => { setInitialQuery(q); setIsChapterFinderOpen(true); }}
+                onOpenSearch={openSearch}
+                selectedAccent={selectedAccent}
+                setSelectedAccent={setSelectedAccent}
+                updateUserStats={updateUserStats}
+                onOpenChapterFinder={openSearch}
+                onSelectChapter={handleSelectChapter}
+                KnowledgeGuideComponent={KnowledgeGuide}
               />
             )}
-            {activeTab === 'dialogvideo' && <DialogueVideos key={searchHit?.id} initialVideoId={searchHit?.destination?.dialogVideo} onNavigate={setActiveTab} />}
+            {activeTab === 'dialogvideo' && <VideoCourseHub key={searchHit?.id} episode={route.episode} view={route.view} initialVideoId={searchHit?.destination?.dialogVideo} onNavigate={setActiveTab} onOpenSession={openSession} />}
             {activeTab === 'songs' && (
               <>
                 <VietnameseSongsModule key={searchHit?.id} initialSongId={searchHit?.destination?.songId} selectedAccent={selectedAccent} updateUserStats={updateUserStats} />
@@ -390,18 +410,7 @@ export function App() {
             )}
             {activeTab === 'listen' && <ListeningStudio key={searchHit?.id} initialLessonId={searchHit?.destination?.capsule} onNavigate={setActiveTab} />}
             {activeTab === 'ultra' && <UltralearningCoach selectedAccent={selectedAccent} onNavigate={setActiveTab} onStartStudy={handleStartStudy} updateUserStats={updateUserStats} />}
-            {(moduleView === 'practice' || activeTab === 'path' || activeTab === 'quest') && <>
-            {activeTab === 'path' && (
-              <LearningPathModule
-                setActiveTab={setActiveTab}
-                selectedAccent={selectedAccent}
-                setSelectedAccent={setSelectedAccent}
-                updateUserStats={updateUserStats}
-                onOpenChapterFinder={() => setIsChapterFinderOpen(true)}
-                onSelectChapter={handleSelectChapter}
-                KnowledgeGuideComponent={KnowledgeGuide}
-              />
-            )}
+            {moduleView === 'practice' && <>
             {activeTab === 'quest' && (
               <QuestModule
                 selectedAccent={selectedAccent}
@@ -529,21 +538,21 @@ export function App() {
 
       {/* Full Achievements Showcase Modal */}
       <Suspense fallback={null}>
-        <AchievementsModal
+        {isAchievementsModalOpen && <AchievementsModal
           userStats={userStats}
           isOpen={isAchievementsModalOpen}
           onClose={() => setIsAchievementsModalOpen(false)}
-        />
+        />}
       </Suspense>
 
       {/* Daily Quests Modal */}
       <Suspense fallback={null}>
-        <DailyQuestModal
+        {isDailyQuestsOpen && <DailyQuestModal
           userStats={userStats}
           updateUserStats={updateUserStats}
           isOpen={isDailyQuestsOpen}
           onClose={() => setIsDailyQuestsOpen(false)}
-        />
+        />}
       </Suspense>
 
       {/* Global Chapter Finder Modal */}
@@ -557,25 +566,25 @@ export function App() {
 
       {/* Audio Diagnostic Studio Modal */}
       <Suspense fallback={null}>
-        <AudioDiagnosticModal
+        {isAudioDiagOpen && <AudioDiagnosticModal
           isOpen={isAudioDiagOpen}
           onClose={() => setIsAudioDiagOpen(false)}
           selectedAccent={selectedAccent}
-        />
+        />}
       </Suspense>
 
       {/* Personal Word Bank & Bookmarks Modal */}
       <Suspense fallback={null}>
-        <BookmarksModal
+        {isBookmarksOpen && <BookmarksModal
           isOpen={isBookmarksOpen}
           onClose={() => setIsBookmarksOpen(false)}
           selectedAccent={selectedAccent}
           updateUserStats={updateUserStats}
-        />
+        />}
       </Suspense>
 
       {/* Global Hover/Click Vietnamese Word Translator & Pronunciation Popover */}
-      {wordLookupEnabled && (
+      {wordLookupEnabled && activeTab !== 'session' && (
         <Suspense fallback={null}>
           <VietWordLookup
             enabled={wordLookupEnabled}
@@ -597,8 +606,8 @@ export function App() {
             </div>
             <div className="footer-sub-copy">
               {learningMode === 'zh'
-                ? 'See → Do → Feedback 學習引擎 · SM-2 間隔記憶 · 漢越音體系 · 南北越雙口音原音'
-                : 'See → Do → Feedback Engine · SM-2 Retention · Sino-Vietnamese Cognates · North & South Audio'}
+                ? '先試說，再對照。把一句話帶進生活。'
+                : 'Try it, check it, and use it in a new situation.'}
             </div>
             <a className="footer-release-link" href={`${import.meta.env.BASE_URL}release.json`}>
               <span>{learningMode === 'zh' ? '版本紀錄' : 'Release details'}</span>
@@ -641,7 +650,7 @@ export function App() {
               onClick={() => { audioEngine.playHaptic('selection'); setActiveTab('ultra'); }}
             >
               <Sparkles size={14} />
-              <span>{learningMode === 'zh' ? '母語特訓' : 'Ultralearn'}</span>
+              <span>{learningMode === 'zh' ? '交錯練習' : 'Ultralearn'}</span>
             </button>
 
             <div className="footer-accent-group" role="group" aria-label={learningMode === 'zh' ? '預設口音' : 'Default accent'}>

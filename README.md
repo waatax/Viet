@@ -1,13 +1,30 @@
 # 🇻🇳 Viet Learning Hub (越語沉浸式學習中心)
 
-> **現代化、沉浸式、全方位越南語學習 Web 應用程式**  
-> 專為華語學習者打造，結合發音、聲調、情境對話、商業談判、政經脈絡與智能閃卡。
+> 專為台灣華語使用者設計的越南語網站。從日常、旅行與工作情境開口，把練過的句型用在下一次對話裡。
 
 [![Vite](https://img.shields.io/badge/Vite-5.x-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![React](https://img.shields.io/badge/React-18.x-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages-success?logo=github)](https://waatax.github.io/Viet/)
 
 ---
+
+## v2.32.0 越語情境學習
+
+- **學習首頁**提供日常、旅行、工作三種目標，各有四個開口任務與一份可自由調整順序的七天練習。從 `#/path` 開始，也可用 `#/session?scene=coffee` 直達指定情境。
+- **練習室**先請學習者出聲或打字，再給越文示範和具體的語序、稱謂、語氣或資訊核對。遮住示範重說後，換一個真實條件再試一次。口說由學習者自行核對，文字只比對收錄的說法。原始作答不會寫入進度紀錄。
+- **對照閱讀與句型工作台**提供 12 則越中對話，可遮住中文、聽逐句示範並核對理解。50 個句型骨架詞及 20 個核心動詞帶有語塊例子，可從場景直接替換條件來造句。
+- **生活會話影片**將 WL 學習頻道的 20 集 Version 2.0 加入教材庫與全站搜尋，附主題篩選、各集連結和練習任務。從 `#/dialogvideo` 進入，也可用 `#/dialogvideo?episode=6` 直達指定集數。[原始 YouTube 清單](https://www.youtube.com/playlist?list=PLMq2Yn1_aMe8)
+- **複習與教材**按情境保存續練步驟，分開顯示首次自行說出與換條件後自行說出。成功後安排 1／3／7 日複習，提早重練會保留既定到期日。會話、隨身聽、發音、歌曲、閃卡、闖關與知識圖解從 `#/library` 或原本的直接連結進入。
+- **本機驗證**可執行 `npm run test:journey`、`npm run test:knowledge` 和 `npm run build`。提取練習的設計參考外語詞彙學習研究。[Karpicke 與 Roediger](https://pubmed.ncbi.nlm.nih.gov/18276894/)
+
+<details>
+<summary>首頁影像製作</summary>
+
+內建 ImageGen 生成後壓縮為 [hanoi-cafe.webp](public/images/hanoi-cafe.webp)。
+
+> Photorealistic natural editorial photograph for a Vietnamese conversation learning website, landscape 3:2. A Vietnamese woman with dark hair tied back, in a simple cream short-sleeved shirt, seated on a low stool at a small open-air Hanoi neighborhood cafe and ordering from a Vietnamese barista in a dark forest-green apron. Candid eye contact and gestures across a compact wooden table, an iced Vietnamese coffee in a clear glass with condensed milk on the table. Faded deep teal painted shutters, street-facing plants and quietly textured yellowed plaster, subtle warm sunlight under the awning, gentle film grain, ethically observed travel magazine photography, authentic everyday scene, palette of forest green, aged cream, warm wood and subdued gold. Compose the speaking pair near the center and leave the bottom third somewhat darker for a small app overlay. Natural hands. No writing, visible signage, logos, watermarks, borders or graphics.
+
+</details>
 
 ## v2.27.0 隨身聽介面與會話擴充
 
