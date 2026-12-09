@@ -136,4 +136,3 @@ export function renderPattern(pattern, indices) {
   }
   return { vi, zh, blank, transformation, isQuestion: ['price', 'question'].includes(form[0]) };
 }
-

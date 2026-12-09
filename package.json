@@ -24,7 +24,9 @@
     "test:workspace": "node scripts/test_learning_workspace.mjs",
     "test:journey": "node scripts/test_conversation_journey.mjs",
     "test:listening": "node scripts/test_listening_studio.mjs",
-    "test:recall": "node scripts/build_recall.mjs --check && node scripts/test_recall.mjs"
+    "test:recall": "node scripts/build_recall.mjs --check && node scripts/test_recall.mjs",
+    "test:sentences": "node --test scripts/test_sentence_first.mjs",
+    "test:sentences:browser": "node scripts/test_sentence_first_browser.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.344.0",

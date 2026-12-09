@@ -31,4 +31,3 @@ export const coreSource = `
 029|281|時間 + 人 + có rảnh + không|邀約前先問時間；正式約工作會議可問 có tiện … không。|Chiều nay chị có rảnh không~您今天下午有空嗎 / Sáng mai anh có rảnh không~您明早有空嗎 / Tối thứ Bảy chị có rảnh không~您週六晚上有空嗎 / Trưa mai chị có rảnh không~您明天中午有空嗎 / Thứ Hai mình gặp nhau có tiện không~星期一見對您方便嗎
 030|282|Mình + 活動 + nha|這裡 mình 是「咱們」。nha 常見於南部口語；nhé 也通用，尤其常見於北部。|Mình ăn trưa chung nha~我們一起吃午餐吧 / Mình đi dạo nha~我們去散步吧 / Mình gặp nhau ở quán cũ nha~我們在原來那家店見吧 / Mình đi coi phim nha~我們去看電影吧 / Mình gọi thêm món nha~我們再加點一道菜吧
 `.trim();
-

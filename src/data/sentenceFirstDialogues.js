@@ -44,4 +44,3 @@ export const SENTENCE_DIALOGUES = [
   ...scene,
   turns: turns.map(([vi, zh, goal, dailyNumber, cue]) => ({ vi, zh, goal, dailyId: 'DAILY-' + dailyNumber, cue })),
 }));
-

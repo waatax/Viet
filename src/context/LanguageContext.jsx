@@ -31,6 +31,7 @@ export const translations = {
     tabs: {
       path: '學習首頁',
       session: '越語練習室',
+      sentences: '越語短句練習',
       library: '教材庫',
       listen: '越語隨身聽',
       ultra: '交錯練習教練',
@@ -125,6 +126,7 @@ export const translations = {
     zoomOut: 'Decrease Font',
     tabs: {
       path: 'Learning Home',
+      sentences: 'Vietnamese Sentence Practice',
       session: 'Practice Studio',
       library: 'Library',
       listen: 'Audio Studio',

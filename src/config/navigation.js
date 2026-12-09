@@ -14,9 +14,10 @@ export const MODULE_IDS = [
 
 /** Pages reachable by hash that are not knowledge-guide modules. */
 const EXTRA_LESSON_TABS = ['quest', 'listen', 'dialogvideo', 'songs', 'ultra'];
-export const SPECIAL_TABS = ['session', 'library', ...EXTRA_LESSON_TABS];
+export const SPECIAL_TABS = ['session', 'library', 'sentences', ...EXTRA_LESSON_TABS];
 export const RECALL_TABS = [...MODULE_IDS, ...EXTRA_LESSON_TABS];
 const SESSION_VIEWS = ['practice', 'reading', 'patterns', 'review'];
+const SENTENCE_VIEWS = ['today', 'core', 'daily', 'training', 'dialog', 'dashboard'];
 
 export function readAppRoute(hash) {
   const [id, query] = String(hash ?? '').replace(/^#\/?/, '').split('?');
@@ -24,6 +25,11 @@ export function readAppRoute(hash) {
   const params = new URLSearchParams(query);
   const scene = params.get('scene');
   const view = params.get('view');
+  if (tab === 'sentences') {
+    const sentence = params.get('sentence') || '';
+    const valid = view === 'core' ? /^CORE-0(?:0[1-9]|[12][0-9]|30)$/ : /^DAILY-(?:00[1-9]|0[1-9][0-9]|[12][0-9]{2}|300)$/;
+    return { tab, view: SENTENCE_VIEWS.includes(view) ? view : 'today', sentence: ['core', 'daily'].includes(view) && valid.test(sentence) ? sentence : undefined };
+  }
   if (tab === 'dialogvideo') {
     return { tab, scene: null, view: view === 'archive' ? 'archive' : 'series', episode: getLifeEpisode(params.get('episode'))?.number };
   }
@@ -34,7 +40,7 @@ export function readAppRoute(hash) {
   };
 }
 
-export function appRouteHash(tab, { scene, view, episode } = {}) {
+export function appRouteHash(tab, { scene, view, episode, sentence } = {}) {
   const route = readAppRoute(tab);
   const params = new URLSearchParams();
   if (route.tab === 'session') {
@@ -44,6 +50,10 @@ export function appRouteHash(tab, { scene, view, episode } = {}) {
   if (route.tab === 'dialogvideo') {
     if (view === 'archive') params.set('view', 'archive');
     else if (getLifeEpisode(episode)) params.set('episode', String(episode));
+  }
+  if (route.tab === 'sentences') {
+    if (SENTENCE_VIEWS.includes(view) && view !== 'today') params.set('view', view);
+    if (sentence && ['core', 'daily'].includes(view)) params.set('sentence', sentence);
   }
   return `#/${route.tab}${params.size ? `?${params}` : ''}`;
 }
@@ -62,6 +72,7 @@ export const NAV_GROUPS = [
     labelKey: 'tabs.groupDaily',
     items: [
       { id: 'fasttrack', labelKey: 'tabs.fasttrack', icon: Zap },
+      { id: 'sentences', labelKey: 'tabs.sentences', icon: Layers3 },
       { id: 'phrases', labelKey: 'tabs.phrases', icon: MessageSquareText },
       { id: 'conversation', labelKey: 'tabs.conversation', icon: MessagesSquare },
       { id: 'listen', labelKey: 'tabs.listen', icon: Headphones },

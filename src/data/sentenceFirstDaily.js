@@ -316,4 +316,3 @@ export const dailySource = `
 299|Cho em~請幫我 / gửi lời hỏi thăm~轉達問候 / tới gia đình chị~給您的家人|gửi lời … tới ＋收受者用於轉達。
 300|Hôm nay~今天 / nói chuyện~聊天 / vui quá~很開心|省略我／我們仍自然，對方可由語境了解。
 `.trim();
-

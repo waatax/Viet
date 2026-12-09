@@ -14,6 +14,7 @@ import { loadJourneyGoal, saveJourneyGoal } from './services/conversationJourney
 const lazyNamed = (loader, exportName) => lazy(() => loader().then(module => ({ default: module[exportName] })));
 const ListeningStudio = lazy(() => import('./components/ListeningStudio'));
 const JourneyStudio = lazy(() => import('./components/JourneyStudio'));
+const SentenceFirstStudio = lazy(() => import('./components/SentenceFirstStudio'));
 const JourneyLibrary = lazy(() => import('./components/JourneyLibrary'));
 const RecallLab = lazy(() => import('./components/RecallLab'));
 const UltralearningCoach = lazy(() => import('./components/UltralearningCoach'));
@@ -386,6 +387,8 @@ export function App() {
             {activeTab === 'session' && (
               <JourneyStudio goalId={goalId} sceneId={route.scene} view={route.view} selectedAccent={selectedAccent} onOpenSession={openSession} onNavigate={setActiveTab} />
             )}
+            {activeTab === 'sentences' && <SentenceFirstStudio view={route.view} sentenceId={route.sentence}
+              accent={selectedAccent} onNavigate={(view, sentence) => setActiveTab('sentences', { view, sentence })} />}
             {activeTab === 'library' && (
               <JourneyLibrary
                 onNavigate={setActiveTab}

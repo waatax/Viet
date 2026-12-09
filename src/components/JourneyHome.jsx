@@ -69,6 +69,12 @@ export default function JourneyHome({ goalId, onSelectGoal, onOpenSession, onNav
         {goalSaved === false && <p role="status" className="journey-notice">這個瀏覽器目前無法儲存目標，本次仍可練習。</p>}
       </section>
 
+      <section className="journey-video-callout journey-panel" aria-label="越語短句練習">
+        <span className="journey-goal-icon"><BookOpen size={24} aria-hidden="true" /></span>
+        <div><h2>越語短句練習</h2><p>30 個核心句型、300 句生活越語。依每天的時間安排聽、說與複習。</p></div>
+        <button type="button" className="journey-button journey-outline" onClick={() => onNavigate('sentences')}>打開短句課程 <ArrowRight size={17} aria-hidden="true" /></button>
+      </section>
+
       <section className="journey-video-callout journey-panel" aria-label="越文學習 Version 2.0">
         <span className="journey-goal-icon"><Film size={24} aria-hidden="true" /></span>
         <div><h2>越文學習 Version 2.0</h2><p>{LIFE_EPISODES.length} 集生活會話，從接機、點餐到報價與交期。</p></div>
