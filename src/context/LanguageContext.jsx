@@ -30,6 +30,7 @@ export const translations = {
     zoomOut: '縮小字體',
     tabs: {
       path: '學習首頁',
+      mastery: '從零到近母語',
       session: '越語練習室',
       sentences: '越語短句練習',
       library: '教材庫',
@@ -127,6 +128,7 @@ export const translations = {
     tabs: {
       path: 'Learning Home',
       sentences: 'Vietnamese Sentence Practice',
+      mastery: 'Zero to Near-Native',
       session: 'Practice Studio',
       library: 'Library',
       listen: 'Audio Studio',

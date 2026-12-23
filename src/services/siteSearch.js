@@ -10,6 +10,8 @@ import { situationalScenarios } from '../data/situationalScenarios.js';
 import { subjectSparks } from '../data/knowledgeMasteryData.js';
 import { VIETNAMESE_SONGS } from '../data/vietnameseSongs.js';
 import { JOURNEY_SCENES } from '../data/conversationJourney.js';
+import { COURSE_UNITS } from '../data/mastery/course.js';
+import { STAGE_BY_ID } from '../data/mastery/stages.js';
 import { LIFE_EPISODES } from '../data/vietnameseVideoSeries.js';
 
 const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
@@ -23,6 +25,8 @@ const catalog = [
     : chapter),
   ...Object.entries(subjectSparks).map(([id,s]) => entry('module-'+id,id,'practice','學習單元',s.disciplineName,'',s.sparkHook,{})),
   entry('quest-home','quest','practice','遊戲評量','越語闖關挑戰','Duolingo Quest','關卡、遊戲、聽說讀練習',{}),
+  entry('mastery-home', 'mastery', 'practice', '完整課程', '從零到近母語 · 七階段課程', 'Lộ trình tiếng Việt', '學習地圖 程度檢測 聽說讀寫 A1 A2 B1 B2 C1 C2 閱讀 寫作 聽寫', {}, 'Zero to near-native'),
+  ...COURSE_UNITS.map(unit => entry(`mastery-${unit.id}`, 'mastery', 'practice', '完整課程', `${STAGE_BY_ID[unit.stage].name} · ${unit.title}`, unit.viTitle, `${STAGE_BY_ID[unit.stage].cefr} ${unit.focus.title} ${unit.chunks.map(chunk => `${chunk.vi} ${chunk.zh}`).join(' ')}`, { unit: unit.id, view: 'read' })),
   ...JOURNEY_SCENES.map(scene => entry(`journey-${scene.id}`, 'session', 'scenario', '開口練習', scene.title, scene.viTitle, `${scene.context} ${scene.prompt} ${scene.model}`, { scene: scene.id })),
   entry('life-video-series', 'dialogvideo', 'scenario', '生活會話影片', '越文學習 Version 2.0', 'Học tiếng Việt Version 2.0', 'WL 學習頻道 · 20 集生活與工作會話 YouTube 播放清單', {}),
   ...LIFE_EPISODES.map(episode => entry(`life-video-${episode.number}`, 'dialogvideo', 'scenario', '生活會話影片', `第 ${String(episode.number).padStart(2, '0')} 集 · ${episode.title}`, episode.title, `越文學習 Version 2.0 · ${episode.task}`, { episode: episode.number })),

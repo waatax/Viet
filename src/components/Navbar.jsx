@@ -2,7 +2,7 @@ import React, { useEffect, useState, useMemo, useRef } from 'react';
 import {
   Sun, Moon, Type, Flame, Trophy, Globe, Menu, X, Sparkles,
   Map, AudioLines, MessagesSquare, Layers3, Settings2, Star,
-  Zap, ChevronRight, ChevronDown, Search, Headphones, Film, Music2, SlidersHorizontal, Target, Library, Mic
+  Zap, ChevronRight, ChevronDown, Search, Headphones, Film, Music2, SlidersHorizontal, Target, Library, Mic, GraduationCap
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { gamificationEngine } from '../utils/gamificationEngine';
@@ -29,6 +29,7 @@ const FONT_SIZE_LABELS = {
 
 const PRIMARY_STRIP_ITEMS = [
   { id: 'path', labelZh: '首頁', labelEn: 'Home', icon: Map },
+  { id: 'mastery', labelZh: '課程', labelEn: 'Course', icon: GraduationCap },
   { id: 'session', labelZh: '練習室', labelEn: 'Practice', icon: Mic },
   { id: 'listen', labelZh: '隨身聽', labelEn: 'Listen', icon: Headphones },
   { id: 'dialogvideo', labelZh: '影片', labelEn: 'Videos', icon: Film },

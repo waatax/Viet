@@ -15,6 +15,7 @@ const lazyNamed = (loader, exportName) => lazy(() => loader().then(module => ({ 
 const ListeningStudio = lazy(() => import('./components/ListeningStudio'));
 const JourneyStudio = lazy(() => import('./components/JourneyStudio'));
 const SentenceFirstStudio = lazy(() => import('./components/SentenceFirstStudio'));
+const MasteryStudio = lazy(() => import('./components/MasteryStudio'));
 const JourneyLibrary = lazy(() => import('./components/JourneyLibrary'));
 const RecallLab = lazy(() => import('./components/RecallLab'));
 const UltralearningCoach = lazy(() => import('./components/UltralearningCoach'));
@@ -230,8 +231,8 @@ export function App() {
         handleStartStudy(chapter.moduleId, chapter.destination.point);
         return;
       }
-      if (chapter.moduleId === 'session') {
-        setActiveTab('session', chapter.destination);
+      if (['session', 'mastery'].includes(chapter.moduleId)) {
+        setActiveTab(chapter.moduleId, chapter.destination);
         return;
       }
       if (chapter.moduleId === 'dialogvideo') {
@@ -387,6 +388,8 @@ export function App() {
             {activeTab === 'session' && (
               <JourneyStudio goalId={goalId} sceneId={route.scene} view={route.view} selectedAccent={selectedAccent} onOpenSession={openSession} onNavigate={setActiveTab} />
             )}
+            {activeTab === 'mastery' && <MasteryStudio view={route.view} unitId={route.unit} accent={selectedAccent}
+              onNavigate={setActiveTab} onOpen={destination => setActiveTab('mastery', destination)} />}
             {activeTab === 'sentences' && <SentenceFirstStudio view={route.view} sentenceId={route.sentence}
               accent={selectedAccent} onNavigate={(view, sentence) => setActiveTab('sentences', { view, sentence })} />}
             {activeTab === 'library' && (

@@ -3,6 +3,8 @@ import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Briefcase, Coffee, Compa
 import { LEARNING_GOALS } from '../data/conversationJourney';
 import { LIFE_EPISODES } from '../data/vietnameseVideoSeries';
 import { formatJourneyDue, loadJourneyPlan } from '../services/conversationJourney';
+import { SKILL_NAMES } from '../data/mastery/stages';
+import { loadMastery, masteryOverview } from '../services/masteryEngine';
 import '../styles/conversation-journey.css';
 
 const goalIcons = { daily: Coffee, travel: Compass, work: Briefcase };
@@ -14,6 +16,7 @@ export default function JourneyHome({ goalId, onSelectGoal, onOpenSession, onNav
   const { goal, scenes, next, nextKind, transferred, firstTry, due } = loadJourneyPlan(goalId);
   const openNext = () => onOpenSession(next?.scene.id, next ? 'practice' : 'review');
   const [first, second, third, fourth] = scenes.map(item => item.scene);
+  const course = masteryOverview(loadMastery());
   const plan = [
     [first.title, first.id, 'practice'],
     [second.title, second.id, 'practice'],
@@ -50,6 +53,23 @@ export default function JourneyHome({ goalId, onSelectGoal, onOpenSession, onNav
             <span>您想喝什麼？</span>
           </figcaption>
         </figure>
+      </section>
+
+      <section className="journey-section journey-panel journey-roadmap" aria-labelledby="journey-roadmap-title">
+        <div className="journey-section-header"><div>
+          <h2 id="journey-roadmap-title">從零到近母語，一條路走到底</h2>
+          <p>七個階段、28 個單元，每單元聽、讀、說、寫各練一次，到期再回來複習。</p>
+        </div></div>
+        <ol>{course.stages.map(({ stage, done, complete }) => <li key={stage.id} aria-current={stage.id === course.current.id ? 'step' : undefined}>
+          <strong>{stage.name}</strong><span>{stage.cefr}</span><small>{complete ? '已達成' : `${done} / 4 單元`}</small>
+        </li>)}</ol>
+        <div className="journey-actions">
+          {course.unit && <button type="button" className="journey-button journey-primary" onClick={() => onNavigate('mastery', { unit: course.unit.id, view: course.skill })}>
+            {course.started ? `繼續：${course.unit.title}・${SKILL_NAMES[course.skill]}` : '從零開始'} <ArrowRight size={18} aria-hidden="true" /></button>}
+          {!course.started && <button type="button" className="journey-button journey-outline" onClick={() => onNavigate('mastery', { view: 'placement' })}>我學過，先檢測程度</button>}
+          {course.due.length > 0 && <button type="button" className="journey-button journey-outline" onClick={() => onNavigate('mastery', { unit: course.due[0].id, view: 'review' })}>複習到期 {course.due.length} 單元</button>}
+          <button type="button" className="journey-text-link" onClick={() => onNavigate('mastery')}>看完整學習地圖 <ArrowUpRight size={16} aria-hidden="true" /></button>
+        </div>
       </section>
 
       <section id="journey-goals" className="journey-section" aria-labelledby="journey-goals-title" tabIndex={-1}>
