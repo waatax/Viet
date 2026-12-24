@@ -58,17 +58,21 @@ export default function JourneyHome({ goalId, onSelectGoal, onOpenSession, onNav
       <section className="journey-section journey-panel journey-roadmap" aria-labelledby="journey-roadmap-title">
         <div className="journey-section-header"><div>
           <h2 id="journey-roadmap-title">從零到近母語，一條路走到底</h2>
-          <p>七個階段、28 個單元，每單元聽、讀、說、寫各練一次，到期再回來複習。</p>
+          <p>七個階段、28 個聽說讀寫主線單元，搭配台灣華語者專屬學習資料方案、漢越假朋友避坑與個人化週課表。</p>
         </div></div>
         <ol>{course.stages.map(({ stage, done, complete }) => <li key={stage.id} aria-current={stage.id === course.current.id ? 'step' : undefined}>
-          <strong>{stage.name}</strong><span>{stage.cefr}</span><small>{complete ? '已達成' : `${done} / 4 單元`}</small>
+          <button type="button" className="journey-stage-btn" onClick={() => onNavigate('mastery', { unit: stage.units[0].id, view: 'listen' })}>
+            <strong>{stage.name}</strong><span>{stage.cefr}</span><small>{complete ? '已達成' : `${done} / 4 單元`}</small>
+          </button>
         </li>)}</ol>
         <div className="journey-actions">
           {course.unit && <button type="button" className="journey-button journey-primary" onClick={() => onNavigate('mastery', { unit: course.unit.id, view: course.skill })}>
             {course.started ? `繼續：${course.unit.title}・${SKILL_NAMES[course.skill]}` : '從零開始'} <ArrowRight size={18} aria-hidden="true" /></button>}
+          <button type="button" className="journey-button journey-outline" onClick={() => onNavigate('mastery', { view: 'materials' })}>學習資料方案</button>
+          <button type="button" className="journey-button journey-outline" onClick={() => onNavigate('mastery', { view: 'planner' })}>個人化母語計畫</button>
           {!course.started && <button type="button" className="journey-button journey-outline" onClick={() => onNavigate('mastery', { view: 'placement' })}>我學過，先檢測程度</button>}
           {course.due.length > 0 && <button type="button" className="journey-button journey-outline" onClick={() => onNavigate('mastery', { unit: course.due[0].id, view: 'review' })}>複習到期 {course.due.length} 單元</button>}
-          <button type="button" className="journey-text-link" onClick={() => onNavigate('mastery')}>看完整學習地圖 <ArrowUpRight size={16} aria-hidden="true" /></button>
+          <button type="button" className="journey-text-link" onClick={() => onNavigate('mastery', { view: 'playbook' })}>台灣華語母語攻略 <ArrowUpRight size={16} aria-hidden="true" /></button>
         </div>
       </section>
 

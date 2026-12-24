@@ -19,6 +19,7 @@ export const SPECIAL_TABS = ['mastery', 'session', 'library', 'sentences', ...EX
 export const RECALL_TABS = [...MODULE_IDS, ...EXTRA_LESSON_TABS];
 const SESSION_VIEWS = ['practice', 'reading', 'patterns', 'review'];
 const UNIT_VIEWS = ['listen', 'read', 'speak', 'write', 'review'];
+const MASTERY_VIEWS = ['placement', 'materials', 'playbook', 'planner'];
 const SENTENCE_VIEWS = ['today', 'core', 'daily', 'training', 'dialog', 'dashboard'];
 
 export function readAppRoute(hash) {
@@ -35,7 +36,7 @@ export function readAppRoute(hash) {
   if (tab === 'mastery') {
     const unit = params.get('unit');
     if (Object.hasOwn(UNIT_META, unit)) return { tab, unit, view: UNIT_VIEWS.includes(view) ? view : 'listen' };
-    return { tab, unit: undefined, view: view === 'placement' ? view : undefined };
+    return { tab, unit: undefined, view: MASTERY_VIEWS.includes(view) ? view : undefined };
   }
   if (tab === 'dialogvideo') {
     return { tab, scene: null, view: view === 'archive' ? 'archive' : 'series', episode: getLifeEpisode(params.get('episode'))?.number };
@@ -58,7 +59,7 @@ export function appRouteHash(tab, { scene, view, episode, sentence, unit } = {})
     if (Object.hasOwn(UNIT_META, unit)) {
       params.set('unit', unit);
       if (UNIT_VIEWS.includes(view)) params.set('view', view);
-    } else if (view === 'placement') params.set('view', view);
+    } else if (MASTERY_VIEWS.includes(view)) params.set('view', view);
   }
   if (route.tab === 'dialogvideo') {
     if (view === 'archive') params.set('view', 'archive');

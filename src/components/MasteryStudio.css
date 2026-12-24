@@ -23,10 +23,12 @@
 .mastery .ms-options .ms-miss:disabled { opacity: 1; text-decoration: line-through; }
 .ms-player { display: grid; gap: .3rem; }
 .mastery .ms-text { list-style: none; padding: 0; display: grid; gap: .35rem; }
-.ms-text li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-items: start; }
+.ms-text li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-items: start; padding: .35rem .5rem; border-radius: .6rem; transition: background .15s; }
+.ms-text li.ms-line-active { background: var(--sf-wash); }
 .ms-text p { margin: .3rem 0 0; font-size: 1.08rem; line-height: 1.75; }
 .ms-text .sf-note { font-size: .92rem; margin: 0; }
-.mastery .ms-text li > button, .mastery .ms-chunks dt button { inline-size: 44px; padding: 0; }
+.mastery .ms-text li > button, .mastery .ms-chunk-btns button { inline-size: 44px; padding: 0; }
+.ms-chunk-btns { display: inline-flex; align-items: center; gap: .3rem; flex-shrink: 0; }
 .ms-chunks { display: grid; gap: .55rem; margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 .ms-chunks > div { background: var(--sf-wash); border-radius: .65rem; padding: .6rem .75rem; }
 .ms-chunks dt { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-weight: 700; min-block-size: 44px; }
@@ -35,16 +37,35 @@
 .ms-cue { display: inline-block; background: var(--sf-surface); border: 1px solid var(--sf-border); border-radius: .5rem; padding: .1rem .5rem; margin: .15rem; }
 .ms-check { display: flex; gap: .65rem; align-items: center; min-block-size: 44px; line-height: 1.5; cursor: pointer; }
 .mastery .ms-check input { inline-size: 1.25rem; min-block-size: 1.25rem; block-size: 1.25rem; flex-shrink: 0; accent-color: var(--sf-accent); }
-.mastery .ms-takes { list-style: none; padding: 0; display: grid; gap: .5rem; }
-.ms-takes audio { display: block; inline-size: 100%; max-inline-size: 28rem; }
+.mastery .ms-takes { list-style: none; padding: 0; display: grid; gap: .6rem; }
+.ms-takes li { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .75rem; }
+.ms-takes audio { display: block; flex: 1 1 16rem; max-inline-size: 28rem; }
+.ms-download-link, .ms-ext-link {
+  display: inline-flex; align-items: center; gap: .35rem; min-block-size: 40px; padding: .35rem .75rem;
+  border: 1px solid var(--sf-control-border); border-radius: .65rem; text-decoration: none; font-weight: 650; font-size: .9rem;
+  background: var(--sf-surface); color: var(--sf-ink);
+}
+.ms-download-link:hover, .ms-ext-link:hover { border-color: var(--sf-accent); background: var(--sf-wash); }
 .mastery .ms-diff ul, .mastery .ms-marks { display: grid; gap: .25rem; }
 .ms-diff p { font-size: 1.1rem; }
 .ms-diff :is(.ms-tone, .ms-mark, .ms-wrong, .ms-missing) { font-weight: 750; text-decoration: underline wavy; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .ms-diff .ms-extra { text-decoration: line-through; color: var(--sf-muted); }
+.ms-error-strip { display: block; margin-block-start: .45rem; font-size: .88rem; color: var(--sf-muted); }
 .ms-tag { font-weight: 700; color: var(--sf-muted); font-size: .85rem; }
+
+/* Built-in Telex Helper Bar */
+.ms-telex-bar { display: grid; gap: .45rem; inline-size: 100%; }
+.ms-telex-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; }
+.mastery .ms-chip-btn { min-block-size: 36px; padding: .3rem .7rem; font-size: .85rem; border-radius: .55rem; }
+.ms-telex-pad { display: grid; gap: .4rem; padding: .55rem .7rem; border: 1px solid var(--sf-border); border-radius: .65rem; background: var(--sf-wash); }
+.ms-telex-row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.mastery .ms-key-btn { min-block-size: 36px; min-inline-size: 38px; padding: .25rem .55rem; font-size: .92rem; border-radius: .5rem; }
+
+/* Daily Plan & Stage Map */
 .mastery .ms-plan { list-style: none; padding: 0; display: grid; gap: .5rem; }
 .mastery .ms-plan button { inline-size: 100%; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto auto; text-align: start; }
 .ms-plan button > span { font-variant-numeric: tabular-nums; }
+.ms-diagnosis { display: grid; gap: .5rem; }
 .ms-stages { display: grid; }
 .ms-stages details { border-block-start: 1px solid var(--sf-border); padding-block: .35rem; }
 .ms-stages details[open] { padding-block-end: 1.2rem; }
@@ -54,13 +75,67 @@
 .ms-stages summary > .sf-note { margin-inline-start: auto; }
 .ms-stages summary::before { content: '›'; font-size: 1.3rem; transition: transform .15s; }
 .ms-stages details[open] > summary::before { transform: rotate(90deg); }
-.ms-level { font-size: .85rem; font-weight: 700; background: var(--sf-wash); padding: .2rem .6rem; border-radius: .45rem; }
+.ms-level { display: inline-block; font-size: .82rem; font-weight: 700; background: var(--sf-wash); color: var(--sf-accent); padding: .18rem .55rem; border-radius: .45rem; }
 .ms-units { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 .mastery .ms-units button { inline-size: 100%; justify-content: space-between; text-align: start; }
 .ms-units button span { display: flex; gap: .35rem; align-items: center; }
 .ms-units small { white-space: nowrap; }
 .ms-upload { position: relative; display: inline-flex; align-items: center; gap: .4rem; min-block-size: 44px; padding: .55rem .85rem; border: 1px solid var(--sf-control-border); border-radius: .7rem; font-weight: 650; cursor: pointer; }
 .mastery .ms-upload input { position: absolute; inset: 0; opacity: 0; min-block-size: 0; cursor: pointer; }
+
+/* Learning Materials Blueprint, Playbook & Planner */
+.ms-accent-grid { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.mastery .ms-accent-card {
+  display: grid; gap: .25rem; justify-items: start; text-align: start; align-content: start;
+  padding: .85rem .95rem; border-radius: .85rem;
+}
+.ms-accent-card small { color: var(--sf-muted); line-height: 1.5; }
+.ms-filter-row { display: flex; flex-wrap: wrap; gap: .45rem; }
+.ms-stage-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: .8rem; }
+.ms-stage-banner h2 { margin-block-start: .25rem; }
+.ms-ratio-bar {
+  display: flex; overflow: hidden; border-radius: .65rem; border: 1px solid var(--sf-border);
+  min-block-size: 2.3rem; font-size: .82rem; font-weight: 700;
+}
+.ms-ratio-bar span { display: flex; align-items: center; justify-content: center; padding-inline: .35rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-seg-listen { background: var(--sf-accent); color: var(--sf-on-accent); }
+.ms-seg-speak { background: color-mix(in srgb, var(--sf-accent) 72%, var(--sf-surface)); color: var(--sf-on-accent); }
+.ms-seg-read { background: var(--sf-wash); color: var(--sf-ink); }
+.ms-seg-write { background: var(--sf-warn); color: var(--sf-ink); }
+
+.ms-card-grid, .ms-toolkit-grid, .ms-weekly-grid, .ms-playbook-list {
+  display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+}
+.ms-playbook-list { grid-template-columns: 1fr; }
+.ms-resource-card {
+  border: 1px solid var(--sf-border); border-radius: .85rem; padding: .9rem 1rem;
+  background: var(--sf-surface); display: grid; gap: .5rem; align-content: start; justify-items: start;
+}
+.ms-resource-card p { margin: 0; font-size: .92rem; }
+.ms-resource-head { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; inline-size: 100%; }
+.ms-resource-head .ms-chunk-btns { margin-inline-start: auto; }
+.ms-skill-pill {
+  display: inline-grid; place-items: center; min-inline-size: 1.7rem; block-size: 1.7rem;
+  border-radius: .45rem; background: var(--sf-accent); color: var(--sf-on-accent); font-size: .82rem; font-weight: 800; flex-shrink: 0;
+}
+.ms-dosage { color: var(--sf-accent); font-weight: 650; font-size: .84rem; }
+.ms-meta-tags { display: flex; flex-wrap: wrap; gap: .35rem; font-size: .78rem; color: var(--sf-muted); }
+.ms-meta-tags span { background: var(--sf-wash); padding: .15rem .5rem; border-radius: .4rem; }
+.ms-pitfalls { border-top: 1px solid var(--sf-border); padding-top: .35rem; }
+.ms-pitfalls summary { font-weight: 700; color: var(--sf-accent); }
+.ms-tool-list { display: grid; gap: .7rem; inline-size: 100%; }
+.ms-tool-list li { display: flex; justify-content: space-between; align-items: flex-start; gap: .6rem; border-top: 1px solid var(--sf-border); padding-top: .6rem; }
+.ms-tool-list li:first-child { border-top: 0; padding-top: 0; }
+.ms-tool-list a { display: inline-flex; align-items: center; gap: .25rem; white-space: nowrap; font-weight: 650; }
+.ms-ff-word { font-size: 1.18rem; color: var(--sf-accent); }
+.ms-ff-trap { color: var(--sf-muted); font-size: .88rem; }
+
+.ms-table-wrap { overflow-x: auto; inline-size: 100%; border: 1px solid var(--sf-border); border-radius: .75rem; }
+.ms-table { border-collapse: collapse; inline-size: 100%; min-inline-size: 40rem; font-size: .9rem; }
+.ms-table th, .ms-table td { padding: .6rem .7rem; text-align: start; border-bottom: 1px solid var(--sf-border); vertical-align: top; }
+.ms-table th { background: var(--sf-wash); font-weight: 750; white-space: nowrap; }
+.ms-table tr:last-child td { border-bottom: 0; }
+
 @media (prefers-reduced-motion: reduce) { .ms-stages summary::before { transition: none; } }
 @media (max-width: 30rem) {
   .mastery .ms-plan button { grid-template-columns: 3rem minmax(0, 1fr) auto; }

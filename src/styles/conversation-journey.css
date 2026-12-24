@@ -85,8 +85,13 @@ html .viet-header-v2 .bottom-nav-indicator { background: var(--journey-accent); 
 
 .journey-section { margin-top: clamp(2.3rem, 5vw, 4.2rem); scroll-margin-top: 8.25rem; }
 .journey-roadmap ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1.1rem; }
-.journey-roadmap li { display: grid; gap: 0.15rem; align-content: start; padding: 0.7rem 0.75rem; border-radius: 0.65rem; background: var(--journey-wash); border: 1px solid transparent; }
+.journey-roadmap li { display: flex; border-radius: 0.65rem; background: var(--journey-wash); border: 1px solid transparent; }
 .journey-roadmap li[aria-current] { border-color: var(--journey-accent); background: var(--journey-surface); }
+.journey-stage-btn {
+  display: grid; gap: 0.15rem; align-content: start; width: 100%; padding: 0.7rem 0.75rem;
+  background: none; border: 0; border-radius: 0.65rem; color: inherit; font: inherit; text-align: start; cursor: pointer;
+}
+.journey-stage-btn:hover { background: color-mix(in srgb, var(--journey-accent) 8%, transparent); }
 .journey-roadmap li :is(span, small) { color: var(--journey-muted); font-size: 0.8rem; }
 @media (max-width: 60rem) { .journey-roadmap ol { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); } }
 .journey-section-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.1rem; }
