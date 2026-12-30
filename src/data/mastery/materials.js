@@ -33,8 +33,9 @@ export const STAGE_MATERIALS = {
     sitePrescriptions: [
       { tab: 'alphabet', label: '字母與聲調解碼', skill: 'listen', dosage: '每日 10 分鐘・前 2 週必做', howToUse: '逐一對照 12 個母音嘴形（特別是 ă/â/ơ/ư）與 6 聲調音高曲線，拿鏡子核對圓唇與展唇。' },
       { tab: 'tonegame', label: '聲調聽力特訓', skill: 'listen', dosage: '每日 5 分鐘・目標連對 90%', howToUse: '先練平／玄／銳，再專攻問聲（hỏi）與跌聲（ngã）、重聲（nặng）的喉頭收緊感。' },
-      { tab: 'sentences', label: '越語短句練習（核心 30）', skill: 'speak', dosage: '每週 5–8 句・先聽再跟讀', howToUse: '先開「聽力＋跟讀」建立語感，不急著硬背文法名詞，把問候、自我介紹與點飲料練成反射。' },
+      { tab: 'sentences', label: '越語短句練習（核心 30）', skill: 'speak', dosage: '每週 5–8 句・先聽再跟讀', howToUse: '先開「聽力＋跟讀」建立語感，不急著硬背文法名詞，把問候、時間、自我介紹與點飲料練成反射。' },
       { tab: 'dialogvideo', label: '生活會話與發音影片', skill: 'read', dosage: '每週 2–3 集', howToUse: '跟著台灣華語解說確認發音要領，重點是把拼音和真實嘴形連起來。' },
+      { tab: 'fasttrack', label: '7 天生活速成破冰', skill: 'speak', dosage: '第一週每日 1 天', howToUse: '快速建立「今天學、今天就能講」的正回饋，避免只練枯燥音標而失去動機。' },
     ],
     externalResources: [
       {
@@ -62,8 +63,16 @@ export const STAGE_MATERIALS = {
         howToUse: '查單字時同時聽河內與胡志明母語者真人錄音，驗證自己對合成音的聽感。',
       },
       {
+        skill: 'read',
+        title: 'Wiktionary 越南語基礎音標與詞源條目',
+        url: 'https://en.wiktionary.org/wiki/Category:Vietnamese_lemmas',
+        accent: '南北雙 IPA',
+        cost: '免費',
+        howToUse: '遇到拿不準的字，立刻查河內與胡志明兩套 IPA 標音，搞懂為什麼同一個字母南北念法不同。',
+      },
+      {
         skill: 'write',
-        title: 'Telex 鍵盤練習與系統輸入法設定',
+        title: 'Telex 鍵盤練習與 EVKey 輸入法',
         url: 'https://evkeyvn.com/',
         accent: '通用',
         cost: '免費',
@@ -80,6 +89,7 @@ export const STAGE_MATERIALS = {
       '用中文諧音標註越文（會永久破壞母音與韻尾聽辨）。',
       '寫字省掉聲調符號，想著「以後再補」——沒有聲調等於寫錯字。',
       '還沒分清楚六聲調就狂背幾百個孤立單字。',
+      '把越語星期數字直接照中文翻（例如把 thứ tư 誤當星期四，其實是星期三）。',
     ],
   },
   a1: {
@@ -90,6 +100,7 @@ export const STAGE_MATERIALS = {
       { tab: 'pronoun', label: '稱謂推算器與社交階層', skill: 'speak', dosage: '前 2 週熟記核心 8 組稱謂', howToUse: '把 anh/chị/em、cô/chú/bác/con 配對練到直覺反射，出門點餐買水果立刻改口。' },
       { tab: 'listen', label: '越語隨身聽微課', skill: 'listen', dosage: '通勤每日 15 分鐘', howToUse: '第一遍用「越＋中」聽懂，第二遍切換「純越文遮字」盲聽，第三遍開停頓跟讀。' },
       { tab: 'flashcards', label: 'Top 1,000 校對高頻詞閃卡', skill: 'read', dosage: '每日 15–20 張新卡＋到期複習', howToUse: '開啟「聽音選義」與「聽寫拼字」，整句連例句一起聽，不背孤立詞義。' },
+      { tab: 'shopping', label: '數字、越盾千進位與議價實戰', skill: 'listen', dosage: '每週 2 次金額聽辨', howToUse: '把 15k、35k、120k、500k 聽覺換算練到 2 秒內反應，買水果與結帳不再手忙腳亂。' },
     ],
     externalResources: [
       {
@@ -117,6 +128,14 @@ export const STAGE_MATERIALS = {
         howToUse: '每課結構清楚、附聽寫與練習題，適合喜歡傳統課本節奏的學習者搭配使用。',
       },
       {
+        skill: 'listen',
+        title: 'VTV4 — Learn Vietnamese（越南國家電視台基礎情境短片）',
+        url: 'https://www.youtube.com/results?search_query=VTV4+Learn+Vietnamese',
+        accent: '北越標準音',
+        cost: '免費',
+        howToUse: '每集 5–10 分鐘實景拍攝（餐廳、市場、交通），適合從合成音過渡到真實語音語調。',
+      },
+      {
         skill: 'speak',
         title: 'iTalki 越南語 1 對 1 真人試上課',
         url: 'https://www.italki.com/en/teachers/vietnamese',
@@ -135,16 +154,18 @@ export const STAGE_MATERIALS = {
       '把中文詞序直接翻成越文（例如把 người Đài Loan 說成 Đài Loan người、把 xoài này 說成 này xoài）。',
       '只看雙語字幕覺得自己「聽懂了」，從未關掉中文測盲聽。',
       '死背 Top 10,000 詞表，卻連點餐與問路都說不出口。',
+      '把喝湯或吃河粉直譯成 uống phở / uống canh（越語一律用 ăn 或 dùng）。',
     ],
   },
   a2: {
-    bottleneck: '能說單句，但一遇到「講一段完整故事、看醫生、租屋、臨時改約」就語無倫次。關鍵在於連接詞骨架（định… nhưng… nên…）與影子跟讀流暢度。',
+    bottleneck: '能說單句，但一遇到「講一段完整故事、看醫生、接外送電話、租屋、臨時改約」就語無倫次。關鍵在於連接詞骨架（định… nhưng… nên…）與影子跟讀流暢度。',
     ratio: { listen: 30, speak: 30, read: 25, write: 15 },
     sitePrescriptions: [
-      { tab: 'conversation', label: '64 大實戰情境會話', skill: 'listen', dosage: '每週精練 2 個情境', howToUse: '鎖定診所看病、租屋物業、交通改約與生活對話，先盲聽兩遍再做角色扮演。' },
+      { tab: 'conversation', label: '64 大實戰情境會話', skill: 'listen', dosage: '每週精練 2 個情境', howToUse: '鎖定診所看病、租屋物業、叫車外送與生活對話，先盲聽兩遍再做角色扮演。' },
       { tab: 'grammar', label: '核心語法與修飾語序', skill: 'write', dosage: '每週 2 條規則＋當場造 3 句', howToUse: '重點攻克 bị / được 好壞標記、動詞＋được（能否）vs không được＋動詞（不准）、時間地點順序。' },
       { tab: 'shadowing', label: '影子跟讀特訓', skill: 'speak', dosage: '每日 10 分鐘', howToUse: '延遲半秒同步模仿語調、停頓與句尾語氣詞（ạ / nhé / nha / rồi），消除一字一頓的機械感。' },
       { tab: 'songs', label: '24 首雙語越南歌曲', skill: 'listen', dosage: '每週 1 首・休閒輸入', howToUse: '先讀懂歌詞語塊與語氣，再不看翻譯跟唱，訓練連音與自然節奏感。' },
+      { tab: 'sentence', label: '句子重組特訓', skill: 'write', dosage: '每週 3 次・每次 10 句', howToUse: '強迫大腦內化越語長句語序（時間→主語→時貌→動詞→賓語→方式／地點），不再逐字直譯。' },
     ],
     externalResources: [
       {
@@ -162,6 +183,14 @@ export const STAGE_MATERIALS = {
         accent: '南越／標準書面',
         cost: '付費教材',
         howToUse: '胡志明市國家大學人文社科院經典分級教材（A1–C1），篇章長度與真實語境銜接極佳。',
+      },
+      {
+        skill: 'read',
+        title: 'Tuổi Trẻ — Nhịp sống trẻ（生活短訊與輕報導）',
+        url: 'https://tuoitre.vn/nhip-song-tre.htm',
+        accent: '標準書面',
+        cost: '免費',
+        howToUse: 'A2 末期每週挑 2 則短新聞，只讀標題與第一段（導言），訓練抓取「誰、何時、發生什麼事」。',
       },
       {
         skill: 'read',
@@ -190,6 +219,7 @@ export const STAGE_MATERIALS = {
       '講過去的事每句都硬塞 đã（時間清楚時母語者常省略）。',
       '把「我沒辦法去」說成 không được đi（不准去）而不是 không đi được。',
       '一直停留在選擇題與閃卡，從不錄下 60 秒以上的連續口說或寫 50 字短文。',
+      '接外送或叫車電話時因緊張直接掛掉或切英文，錯失最好的真實聽力場景。',
     ],
   },
   b1: {
@@ -198,8 +228,9 @@ export const STAGE_MATERIALS = {
     sitePrescriptions: [
       { tab: 'hanviet', label: '漢越音詞根系統解碼', skill: 'read', dosage: '每週 5–8 個高頻字根', howToUse: '用台灣華語優勢一次打通數百個抽象詞彙，同時特別背熟「漢越假朋友」避免誤用。' },
       { tab: 'flashcards', label: 'Top 3,000 校對核心詞庫', skill: 'read', dosage: '每日 20 張＋錯題即時複習', howToUse: 'B1 需要約 3,000 詞覆蓋 90% 日常媒體；把不熟的語塊順手加入生詞本。' },
-      { tab: 'topics', label: '7 大情境深造與緊急應變', skill: 'speak', dosage: '每週 1 大主題', howToUse: '練習處理客訴、突發問題、文化介紹，並用本站主線的 4/3/2 計時口說講滿 2 分鐘。' },
+      { tab: 'topics', label: '7 大情境深造與緊急應變', skill: 'speak', dosage: '每週 1 大主題', howToUse: '練習處理客訴、突發問題、文化與工作介紹，並用本站主線的 4/3/2 計時口說講滿 2 分鐘。' },
       { tab: 'ultra', label: '交錯練習教練（15 分鐘深潛）', skill: 'listen', dosage: '每週 3 次', howToUse: '刻意混合不同主題與語速進行無提示提取，打破「單一單元很熟、換場景就忘」的假象。' },
+      { tab: 'emergency', label: '生活急救與突發應變話術', skill: 'speak', dosage: '每兩週演練 3 組突發狀況', howToUse: '把遺失護照、看急診、客訴退款等高壓場景練到不慌不亂、條理清楚。' },
     ],
     externalResources: [
       {
@@ -216,11 +247,19 @@ export const STAGE_MATERIALS = {
         url: 'https://vnexpress.net/doi-song',
         accent: '標準書面',
         cost: '免費',
-        howToUse: '採用「狹窄閱讀法」：連續一週只讀同一主題（如飲食、通勤、家庭）5 篇短文，每篇寫 3 句越文摘要。',
+        howToUse: '採用「狹窄閱讀法」：連續一週只讀同一主題（如飲食、通勤、職場）5 篇短文，每篇寫 3 句越文摘要。',
       },
       {
         skill: 'read',
-        title: '阮日映（Nguyễn Nhật Ánh）青少年橋樑小說《Tôi thấy hoa vàng trên cỏ xanh》',
+        title: 'Thanh Niên — Đời sống（生活與社會專題對讀）',
+        url: 'https://thanhnien.vn/doi-song.htm',
+        accent: '標準書面',
+        cost: '免費',
+        howToUse: '挑一則與 VnExpress 相同主題的報導對照閱讀，觀察不同記者如何替換同義動詞與銜接詞。',
+      },
+      {
+        skill: 'read',
+        title: '阮日映（Nguyễn Nhật Ánh）橋樑小說《Tôi thấy hoa vàng trên cỏ xanh》',
         url: 'https://vi.wikipedia.org/wiki/T%C3%B4i_th%E1%BA%A5y_hoa_v%C3%A0ng_tr%C3%AAn_c%E1%BB%8F_xanh',
         accent: '中南越溫潤敘事',
         cost: '書籍／電子書',
@@ -228,7 +267,7 @@ export const STAGE_MATERIALS = {
       },
       {
         skill: 'listen',
-        title: 'Giang Ơi（YouTube・北越自然生活分享）與 Khoai Lang Thang（南越旅遊美食）',
+        title: 'Khoai Lang Thang（南越旅遊美食）與 Giang Ơi（北越生活分享）',
         url: 'https://www.youtube.com/@KhoaiLangThang',
         accent: '北＋南對照',
         cost: '免費',
@@ -253,6 +292,7 @@ export const STAGE_MATERIALS = {
       '陷入「中級高原期」：只待在舒適的 A2 教材裡重複看，遲遲不敢打開真實越語新聞與 YouTube。',
       '閱讀時每個生字都停下來查字典，10 分鐘只讀 1 段，讀完就放棄。',
       '寫正式信件時誤用口語語尾（nhé / nha / bạn），導致語域失禮。',
+      '把一般上班（làm việc / đi làm）誤說成漢越詞 công tác（出差、公務派遣）。',
     ],
   },
   b2: {
@@ -263,6 +303,7 @@ export const STAGE_MATERIALS = {
       { tab: 'macropol', label: '越南政經與宏觀專題', skill: 'read', dosage: '每週 1 篇深度專題', howToUse: '累積經濟、法律、產業與社會評論詞彙，練習先找長句核心動詞再拆修飾成分。' },
       { tab: 'accent', label: '南北方言音變與用詞對照', skill: 'listen', dosage: '每週 20 分鐘對照聽辨', howToUse: '徹底攻克北越 d/gi/r 與南越 v/d/gi、-n/-ng、-t/-c 聽辨差異，消除聽覺盲區。' },
       { tab: 'flashcards', label: 'Top 5,000 校對報章商務詞', skill: 'read', dosage: '每日 20 張＋聽寫維持', howToUse: '強化書面動詞（khiến、nhận định、cân nhắc、đề xuất）與正式固定搭配。' },
+      { tab: 'quiz', label: 'iVPT 綜合模擬檢定', skill: 'write', dosage: '每兩週 1 回限時測驗', howToUse: '在計時壓力下檢驗語法精準度、語境推論與商務選詞，把錯題加入個人復盤清單。' },
     ],
     externalResources: [
       {
@@ -290,6 +331,14 @@ export const STAGE_MATERIALS = {
         howToUse: '每篇約 800–1,200 字，極適合練議論文架構（承認對方 → 重新定義問題 không… mà… → 讓步 → 保留結論）。同時比較兩家媒體對同一新聞的用字立場。',
       },
       {
+        skill: 'read',
+        title: 'VnEconomy（越南財經與產業趨勢新聞）',
+        url: 'https://vneconomy.vn/',
+        accent: '商務財經書面',
+        cost: '免費',
+        howToUse: '對赴越工作、經商或投資者尤其關鍵；每週挑 1 篇供應鏈或市場分析，抓出數據動詞與因果句構。',
+      },
+      {
         skill: 'write',
         title: '雙向回譯法（Bidirectional Translation）＋母語老師精修',
         url: 'https://www.italki.com/en/teachers/vietnamese',
@@ -301,23 +350,25 @@ export const STAGE_MATERIALS = {
     speakRubric: [
       '能先公平轉述反方最強理由，再用 không… mà… 或 có điều 收回主張',
       '聽得出委婉拒絕與保留語氣（để em xem đã / có lẽ），自己也能得體婉拒',
-      '能在 3 分鐘談判或討論中自然使用數據、條件與過渡語',
+      '能在 3 分鐘談判或檢討中自然使用數據、流程改進與過渡語',
       '發音在加快語速時仍維持聲調辨識度，無須對方頻繁確認',
     ],
     pitfalls: [
       '用大量困難的漢越詞堆砌句子，反而出現「假朋友誤用」或聽起來像機器翻譯。',
       '只在網路上閱讀，卻從不練「即時聽懂＋當場反駁／澄清」的真實對話壓力。',
-      '忽視職場與文化潛規則（面子 mất mặt、稱謂升級、婉轉否定）。',
+      '忽視職場與文化潛規則（面子 mất mặt、公開檢討對流程不對人、婉轉否定）。',
+      '寫議論文時習慣套用絕對語氣（luôn luôn / tất cả），缺少母語高手的克制副詞（có lẽ / phần lớn / nhìn chung）。',
     ],
   },
   c1: {
-    bottleneck: '你已經很流利，但母語者一聽還是覺得「有點外國腔或不夠精準」。C1 要練的是「語域精準切換（聊天／商務／公文／評論）」、「複雜長句拆解」與「說出細微語感差別」。',
+    bottleneck: '你已經很流利，但母語者一聽還是覺得「有點外國腔或不夠精準」。C1 要練的是「語域精準切換（聊天／商務／合約公文／評論）」、「複雜長句拆解」與「說出細微語感差別」。',
     ratio: { listen: 25, speak: 25, read: 25, write: 25 },
     sitePrescriptions: [
-      { tab: 'mastery', label: 'C1 專業與精準四單元精練', skill: 'write', dosage: '每單元寫作改寫 2 輪', howToUse: '把同一件事分別改寫成「LINE/Zalo 訊息」「公司公文公告」「評論短文」三個語域版本。' },
+      { tab: 'mastery', label: 'C1 專業與精準五單元精練', skill: 'write', dosage: '每單元寫作改寫 2 輪', howToUse: '把同一件事分別改寫成「LINE/Zalo 訊息」「公司公文或合約摘要」「評論短文」三個語域版本。' },
       { tab: 'macropol', label: '政經法規與產經檔案', skill: 'read', dosage: '每週 2 篇長文精析', howToUse: '拆解名詞化結構（sự / việc）、法規生效條款與數據趨勢精確動詞（tăng vs tăng lên）。' },
       { tab: 'hanviet', label: '漢越詞網與純越詞語感對照', skill: 'write', dosage: '每週整理 10 組近義語域詞', howToUse: '對照 chết / mất / qua đời、giúp / hỗ trợ、dùng / sử dụng 等三階語域，建立母語級選詞直覺。' },
       { tab: 'flashcards', label: 'Top 10,000 進階詞庫（搭配自建生詞本）', skill: 'read', dosage: '以閱讀捕獲為主、閃卡鞏固為輔', howToUse: '這個階段不再靠死背詞表，而是把真實書刊與演講中遇到的精妙搭配收進生詞本與 Anki。' },
+      { tab: 'grammar', label: '高階複句與書面銜接複核', skill: 'write', dosage: '每週檢查 1 篇自己寫的長文', howToUse: '確認 song / tuy nhiên / bởi vậy / không hẳn là… mà là 與名詞化長句的銜接嚴密且自然。' },
     ],
     externalResources: [
       {
@@ -330,11 +381,19 @@ export const STAGE_MATERIALS = {
       },
       {
         skill: 'read',
-        title: 'Tia Sáng（科學與文化評論）與 BBC News Tiếng Việt',
+        title: 'Tia Sáng（科學、政策與文化深度評論）',
         url: 'https://tiasang.com.vn/',
-        accent: '高階評論與新聞',
+        accent: '高階評論與學術散文',
         cost: '免費',
         howToUse: '訓練閱讀 2,000 字以上的嚴謹評論文章，每週精讀一篇並用越語錄 3 分鐘無稿評述。',
+      },
+      {
+        skill: 'read',
+        title: 'BBC News Tiếng Việt（國際新聞與跨視角報導）',
+        url: 'https://www.bbc.com/vietnamese',
+        accent: '國際新聞書面',
+        cost: '免費',
+        howToUse: '與越南本地媒體對讀同一則國際或區域經濟新聞，磨練辨識敘事框架與精細用詞的能力。',
       },
       {
         skill: 'read',
@@ -342,11 +401,11 @@ export const STAGE_MATERIALS = {
         url: 'https://thuvienphapluat.vn/',
         accent: '正式公文與法律語域',
         cost: '免費閱讀基礎條文',
-        howToUse: '對照勞動法、商業通知與標準公文格式（Căn cứ… / Đề nghị… / Có hiệu lực kể từ…），練到看懂真實職場文件關鍵條款。',
+        howToUse: '對照勞動法、商業合約與標準公文格式（Căn cứ… / Đề nghị… / Có hiệu lực kể từ…），練到看懂真實職場文件關鍵條款。',
       },
       {
         skill: 'listen',
-        title: 'The Present Writer / Trạm Đọc（深度書評與長演講 YouTube）',
+        title: 'The Present Writer（深度書評、思考與長演講 YouTube）',
         url: 'https://www.youtube.com/@ThePresentWriter',
         accent: '自然知識型口語',
         cost: '免費',
@@ -362,8 +421,8 @@ export const STAGE_MATERIALS = {
       },
     ],
     speakRubric: [
-      '能不靠逐字稿完成 3–4 分鐘專業簡報，條理清晰並主動點出數據限制',
-      '能依對象瞬間切換語域（把生硬公文口語化說給長輩聽，或把聊天內容升級為簡報）',
+      '能不靠逐字稿完成 3–4 分鐘專業簡報，條理清晰並主動點出數據或條款限制',
+      '能依對象瞬間切換語域（把生硬公文合約口語化說給同事聽，或把聊天內容升級為簡報）',
       '能用精細副詞控制論斷強度（không hẳn / phần nào / chưa thể kết luận）',
       '面對尖銳追問能冷靜承接、承認限制並提出可驗證的下一步',
     ],
@@ -371,16 +430,18 @@ export const STAGE_MATERIALS = {
       '把「說很多難詞」誤當成高階能力——真正的高手是在對的場合選對語域的詞。',
       '缺少專業母語審稿人，導致小幅度的搭配詞失自然長期固化（fossilization）。',
       '只做輸入（看書聽 Podcast）而省略高強度產出（長篇寫作與即席簡報）。',
+      '看合約與公告只看懂大意，卻漏掉時間窗（trong vòng 72 giờ）或免責但書（trừ trường hợp…）。',
     ],
   },
   c2: {
-    bottleneck: '最後一哩路不是背更多文法，而是「文化底蘊、聲音節奏、疊字與俗語、反諷幽默、跨區方言與個人表達風格」。此階段以真實生活與創作取代課程。',
+    bottleneck: '最後一哩路不是背更多文法，而是「文化底蘊、聲音節奏、疊字與俗語、反諷幽默、即時雙向思辨、跨區方言與個人表達風格」。此階段以真實生活、對談與創作取代課程。',
     ratio: { listen: 25, speak: 25, read: 25, write: 25 },
     sitePrescriptions: [
-      { tab: 'mastery', label: 'C2 散文、南越口語、反諷與演說', skill: 'write', dosage: '每單元精讀＋公開發表級打磨', howToUse: '深入剖析疊字（từ láy）、三疊修辭、反諷張力與南部合音系統，寫出有個人聲音的作品。' },
+      { tab: 'mastery', label: 'C2 散文、南越口語、反諷、對談與演說', skill: 'write', dosage: '每單元精讀＋公開發表級打磨', howToUse: '深入剖析疊字（từ láy）、三疊修辭、反諷張力、思辨澄清與南部合音系統，寫出有個人聲音的作品。' },
       { tab: 'songs', label: '越南歌詞修辭與詩意語感', skill: 'read', dosage: '賞析比喻與留白', howToUse: '觀察現代越南詞人如何運用疊字、自然意象與口語縮寫營造情感層次。' },
       { tab: 'shadowing', label: '原速與 1.2× 節奏微調', skill: 'speak', dosage: '每週 2 次節奏朗讀', howToUse: '不只模仿單字，更模仿演說與散文的停頓、重音、反諷語調與語速張力。' },
       { tab: 'accent', label: '跨區方言聽辨總複習', skill: 'listen', dosage: '北・中・南真實語料對照', howToUse: '將北部標準音、中部（順化）與南部（西貢／湄公河）的關鍵詞彙與合音整合成系統心智圖。' },
+      { tab: 'macropol', label: '深度社會與政策論述演練', skill: 'speak', dosage: '每週選 1 題錄 4 分鐘即席評述', howToUse: '用「同理前提 → 拆解混淆概念（đánh đồng）→ 平衡收斂」架構進行高階思辨輸出。' },
     ],
     externalResources: [
       {
@@ -398,6 +459,14 @@ export const STAGE_MATERIALS = {
         accent: '北越經典＋南越湄公河方言',
         cost: '原版書籍',
         howToUse: '讀 Thạch Lam 學極簡留白散文、讀 Nam Cao 學心理諷刺、讀阮玉思（Nguyễn Ngọc Tư）沉浸南部水鄉口語文學。',
+      },
+      {
+        skill: 'read',
+        title: 'Báo Văn Nghệ（越南作家協會文藝報・散文與文化評論）',
+        url: 'https://baovannghe.vn/',
+        accent: '文學與評論高階書面',
+        cost: '免費',
+        howToUse: '每週精讀一篇短散文或書評，專門標記疊字（từ láy）、隱喻轉折與留白收尾技法。',
       },
       {
         skill: 'read',
@@ -419,13 +488,14 @@ export const STAGE_MATERIALS = {
     speakRubric: [
       '能聽懂並自然運用反諷、俗語、停頓與留白，不刻意背誦或說教',
       '能在南越親切口語與北越正式演說之間自覺控制語域，不混亂失禮',
-      '能做 4 分鐘即席演說並流暢回應三個反方提問，主動修補誤會',
+      '能做 4 分鐘即席演說或深度對談，即時澄清誤解並回應反方追問',
       '具備個人表達節奏與觀點，讓聽者專注在內容而非你的外國人身分',
     ],
     pitfalls: [
       '執著於「完全消除外國口音」而陷入完美主義焦慮——母語級的核心是「精準理解、得體表達、修補誤會與承擔語意」，不是偽裝出身。',
       '在不熟的長輩或正式場合亂丟南部粗口語或反諷俗語，造成社交反效果。',
       '長期不輸出長文與演講，導致能力停留在「聽讀 C2、說寫 B2」的不平衡狀態。',
+      '辯論或深度討論時急著直接反駁（Sai rồi），缺少母語高階「先承接、再區分概念（đánh đồng）」的緩衝語言。',
     ],
   },
 };
@@ -447,6 +517,37 @@ export const HANVIET_FALSE_FRIENDS = [
   { vi: 'tâm sự', han: '心事', trap: '只當成名詞「心事」', actual: '常用作動詞「談心、傾訴」', rightEx: 'Tối nay đi cà phê tâm sự nhé.（今晚去喝咖啡聊聊心事吧。）' },
   { vi: 'tiện thể', han: '便體', trap: '不知其意', actual: '順便、順道（極實用的口語轉折）', rightEx: 'Tiện thể mua giúp em chai nước nhé.（順便幫我買瓶水喔。）' },
   { vi: 'tự nhiên', han: '自然', trap: '只當成「大自然」', actual: '除了自然，口語常表「突然、莫名其妙」或「別客氣」', rightEx: 'Tự nhiên trời đổ mưa.（突然就下起雨來了。）／Cứ tự nhiên nhé!（別客氣！）' },
+  { vi: 'dễ thương', han: '易傷', trap: '看字面誤當成「容易受傷、脆弱」', actual: '可愛、親切、討人喜歡（超高頻稱讚詞！）', rightEx: 'Em bé này dễ thương quá!（這個小孩好可愛！南部也常誇人親切。）' },
+  { vi: 'tự ái', han: '自愛', trap: '誤當成正面的「愛護自己、潔身自愛」', actual: '玻璃心、愛面子易怒、容易傷自尊（帶負面）', rightEx: 'Anh ấy hơi hay tự ái, nói khéo một chút nhé.（他有點容易傷自尊，講婉轉一點喔。）' },
+  { vi: 'tâm lý', han: '心理', trap: '只當成名詞「心理學」', actual: '形容人「體貼、細心、懂對方心思」（高度讚美）', rightEx: 'Bạn trai chị rất tâm lý.（妳男朋友真體貼。）' },
+  { vi: 'chủ quan', han: '主觀', trap: '只當成「主觀意見」', actual: '高頻實義為「掉以輕心、輕敵、自身可歸責疏失」', rightEx: 'Đừng chủ quan khi lái xe trời mưa!（雨天騎車別掉以輕心！）' },
+  { vi: 'tương đối', han: '相對', trap: '誤當成兩者比較的「相對而言」', actual: '口語與新聞常表「頗為、相當、還算」', rightEx: 'Giá ở quán này tương đối rẻ.（這家店的價錢相當便宜。）' },
+  { vi: 'thông cảm', han: '通感', trap: '看不懂或誤當「感同身受的心電感應」', actual: '體諒、見諒、包涵（道歉與公文必備！）', rightEx: 'Rất mong quý khách thông cảm vì sự bất tiện này.（造成不便，敬請各位見諒。）' },
+  { vi: 'quá đáng', han: '過當', trap: '只當成法律術語「防衛過當」', actual: '口語高頻「太過分了、太超過了」', rightEx: 'Nói như vậy là quá đáng rồi đấy!（你這樣講真的太過分了！）' },
+  { vi: 'bức xúc', han: '逼促', trap: '誤當成「時間緊迫催促」', actual: '憤慨、不滿、氣憤委屈（新聞與職場高頻）', rightEx: 'Nhiều cư dân bức xúc vì thang máy hỏng liên tục.（許多住戶因電梯屢次故障而感到不滿。）' },
+];
+
+export const NORTH_SOUTH_ESSENTIALS = [
+  { id: 'ns-expensive', category: '生活與動作', north: 'đắt', south: 'mắc', zh: '貴', note: '市場與購物超高頻：Đắt quá（北）／Mắc quá（南）。' },
+  { id: 'ns-turn', category: '生活與動作', north: 'rẽ trái', south: 'quẹo trái', zh: '左轉', note: '問路與跟司機報路必分清：rẽ（北）／quẹo（南）。' },
+  { id: 'ns-alley', category: '生活與動作', north: 'ngõ', south: 'hẻm', zh: '巷子', note: '河內門牌寫 Ngõ，胡志明市門牌寫 Hẻm。' },
+  { id: 'ns-call', category: '生活與動作', north: 'gọi món', south: 'kêu món', zh: '點餐／叫人', note: '南部點菜或叫人常用 kêu，如 kêu nước（點飲料）。' },
+  { id: 'ns-tell', category: '生活與動作', north: 'bảo', south: 'biểu', zh: '叫（某人做）、告訴', note: '南部口語常見 Ảnh biểu tụi mình ăn trước（他叫我們先吃）。' },
+  { id: 'ns-late', category: '生活與動作', north: 'muộn', south: 'trễ', zh: '晚、遲到', note: '河內說 đến muộn，西貢說 tới trễ。' },
+  { id: 'ns-arrive', category: '生活與動作', north: 'đến', south: 'tới', zh: '到達', note: '南部幾乎一律用 tới（Sắp tới rồi 快到了）。' },
+  { id: 'ns-fat', category: '生活與動作', north: 'béo / gầy', south: 'mập / ốm', zh: '胖／瘦', note: '陷阱！北部 ốm 是「生病」，南部 ốm 是「瘦」（南部生病說 bệnh）。' },
+  { id: 'ns-dad', category: '生活與動作', north: 'bố / mẹ', south: 'ba / má', zh: '爸爸／媽媽', note: '北部稱 bố mẹ，南部親切稱 ba má。' },
+  { id: 'ns-bowl', category: '飲食與蔬果', north: 'bát', south: 'chén / tô', zh: '飯碗／大湯碗', note: '南部小飯碗叫 chén，大碗河粉叫 tô；北部統稱 bát。' },
+  { id: 'ns-spoon', category: '飲食與蔬果', north: 'thìa', south: 'muỗng', zh: '湯匙', note: '餐廳要湯匙時，河內說 thìa，胡志明說 muỗng。' },
+  { id: 'ns-cup', category: '飲食與蔬果', north: 'cốc', south: 'ly', zh: '杯子', note: '一杯咖啡：một cốc cà phê（北）／một ly cà phê（南）。' },
+  { id: 'ns-fruit', category: '飲食與蔬果', north: 'hoa quả', south: 'trái cây', zh: '水果', note: '買水果與果汁攤招牌：hoa quả（北）／trái cây（南）。' },
+  { id: 'ns-pork', category: '飲食與蔬果', north: 'thịt lợn', south: 'thịt heo', zh: '豬肉', note: '看菜單必認！bánh mì thịt heo（南）＝豬肉法國麵包。' },
+  { id: 'ns-corn', category: '飲食與蔬果', north: 'ngô', south: 'bắp', zh: '玉米', note: '炒玉米／玉米奶：sữa ngô（北）／sữa bắp（南）。' },
+  { id: 'ns-pineapple', category: '飲食與蔬果', north: 'dứa', south: 'thơm / khóm', zh: '鳳梨', note: '南部果汁攤寫 nước ép thơm 就是鳳梨汁！' },
+  { id: 'ns-today', category: '口語語尾與合音', north: 'hôm nay / lúc nãy', south: 'bữa nay / hồi nãy', zh: '今天／剛才', note: '南越聊天超高頻時間詞，聽 Podcast 必備。' },
+  { id: 'ns-no', category: '口語語尾與合音', north: 'không', south: 'hổng / hông', zh: '不／嗎', note: '南部口語常說 hổng biết（不知道）、ăn hông?（吃嗎？）。' },
+  { id: 'ns-contraction', category: '口語語尾與合音', north: 'anh ấy / chị ấy', south: 'ảnh / chỉ', zh: '他／她（合音）', note: '稱謂改讀問聲即含 ấy：ông ấy→ổng、bà ấy→bả、cô ấy→cổ。' },
+  { id: 'ns-particle', category: '口語語尾與合音', north: 'nhé / thế', south: 'nha / nghen / vậy', zh: '喔／那樣（語尾）', note: '北部常用 nhé / thế à，南部親切尾音常用 nha / nghen / vậy hả。' },
 ];
 
 export const TAIWAN_PLAYBOOK = [
@@ -464,11 +565,11 @@ export const TAIWAN_PLAYBOOK = [
   {
     id: 'hanviet-leverage',
     step: '破局 02',
-    title: '漢越詞 60% 紅利：B1→C1 彎道超車，同時避開 16 大假朋友',
+    title: '漢越詞 60% 紅利：B1→C1 彎道超車，同時避開 24 大假朋友',
     summary: '英語母語者要花 1,100 小時跨過 B2 詞彙牆，台灣華語學習者善用漢越音規律可大幅縮短閱讀與抽象詞彙門檻。',
     points: [
       '掌握系統對應：如 中文「國→quốc」「學→học」「經→kinh」「濟→tế」「合→hợp」「同→đồng」，看到新聞長詞先拆漢越詞根。',
-      '嚴守兩條安全線：① 單純猜意思只能當第一步，一定要看例句確認「語域」和「語感」；② 紅燈區的假朋友（見下方對照表）整組背例句。',
+      '嚴守兩條安全線：① 單純猜意思只能當第一步，一定要看例句確認「語域」和「語感」；② 紅燈區的假朋友（見下方 24 組對照與自測）整組背例句。',
       '永遠區分「純越詞（口語親切）」與「漢越詞（書面正式）」：跟朋友聊天說 mất / giúp / tiện，寫公文才用 qua đời / hỗ trợ / thuận tiện。',
     ],
   },
@@ -492,7 +593,7 @@ export const TAIWAN_PLAYBOOK = [
     points: [
       'P0–A2 鎖定一腔輸出：避免初學就把北越的 d=[z] 與南越的 d=[j] 混在一起，先把一種口音說乾淨。',
       'B1 起強制開啟「20% 另一腔聽力」：北越路線每週聽南越 Vlog／Podcast；南越路線每週聽 VTV 新聞。',
-      '高頻南北詞彙成對記：đắt / mắc（貴）、rẽ / quẹo（轉彎）、ngõ / hẻm（巷子）、thìa / muỗng（湯匙）、bát / chén（碗）、hôm nay / bữa nay（今天）、không / hổng（不）、anh ấy / ảnh（他）。',
+      '高頻南北詞彙成對記：下方已整理 20 組最高頻詞彙與合音（如 đắt/mắc、bát/chén、béo/mập、ốm 的雙義陷阱與 ảnh/chỉ/hổng）。',
     ],
   },
   {
@@ -505,6 +606,29 @@ export const TAIWAN_PLAYBOOK = [
       '4/3/2 流暢壓縮法（本站口說步驟內建）：同一內容在 100% → 75% → 50% 時間內說三輪，把「想文法」壓成「直接提取語塊」。',
       '雙向回譯法（Bidirectional Translation）：把一段地道越文短評翻成中文，隔天只看中文再翻回越文，與原文逐句比對，專治「文法對但母語者不會這樣講」。',
       '刻意回饋迴圈（Deliberate Feedback）：每月至少找母語老師或專業人士批改 2 篇寫作＋聽 1 段 3 分鐘錄音（本站已內建錄音下載與批改提示詞）。',
+    ],
+  },
+  {
+    id: 'native-speed-listening',
+    step: '破局 06',
+    title: '跨越「教材慢速 → 真人原速」的聽力斷層：四段精聽＋連音解碼法',
+    summary: '為什麼背了 3,000 個字還是聽不懂越南人聊天？因為你用「眼睛認單字」而非用「耳朵辨節奏與省音」。',
+    points: [
+      '四段精聽循環（每週選 2 分鐘真實音檔）：① 無字幕盲聽抓大意 → ② 0.75× 逐句聽寫卡關處 → ③ 對照原文圈出省音與弱讀（如 không→hông、một chút→chút xíu、vậy à→zậy hả）→ ④ 1.15×／1.25× 加速盲聽收尾。',
+      '先聽「動詞與轉折詞」再補細節：長句裡只要先抓到 đã / chưa / nhưng / tuy nhiên / mà / nên，即使漏掉兩個修飾詞也不會聽反意思。',
+      '善用本站各單元內建的「跟讀停頓」模式：耳朵聽完立刻用嘴巴重演，口部肌肉跟得上原速，大腦解碼速度才會同步升級。',
+    ],
+  },
+  {
+    id: 'native-writing-polish',
+    step: '破局 07',
+    title: '寫作脫胎換骨五層修訂法：把「中式翻譯腔」改造成母語級段落',
+    summary: '母語級寫作不是一次寫出華麗句子，而是寫完初稿後依序用這五層濾網自我精修。',
+    points: [
+      '第 1 層【去負遷移】：掃描有無形容詞誤加 là、時間順序顛倒、bị/được 好壞寫反，或誤用漢越假朋友（本站寫作區已內建 24 條即時偵測）。',
+      '第 2 層【統一語域】：檢查稱謂與語氣詞是否一致——對朋友可用 mình/bạn + nhé/nha；正式信件、公告與合約一律改用 tôi/quý công ty/đề nghị/trân trọng。',
+      '第 3 層【升級動詞與銜接】：把重複的 làm / nói / nghĩ / nhưng 替換為精準語塊（phụ trách / đề xuất / nhận định / song / bởi vậy / không hẳn là… mà là）。',
+      '第 4–5 層【大聲朗讀＋雙版批改】：把自己的作文唸出來，唸起來卡頓的句子通常是語序太像中文；再複製「母語批改提示詞」對照順暢版與進階母語版，背下三個最道地的替換語塊。',
     ],
   },
 ];
@@ -551,11 +675,11 @@ export const TOOLKIT_GROUPS = [
 ];
 
 export const EXAM_BENCHMARKS = [
-  { stageId: 'p0', cefr: '入門前', nltv: '預備級', ivpt: '入門準備', hoursZh: '20–30 小時', hoursFsi: '30–40 小時', vocab: '100 詞', milestone: '六聲調辨識 90%+、Telex 完整打字、開口點餐與問候' },
-  { stageId: 'a1', cefr: 'A1', nltv: '第 1 級', ivpt: 'A1 基礎級', hoursZh: '90–120 小時', hoursFsi: '120–150 小時', vocab: '800–1,000 詞', milestone: '獨立點餐、購物、問路、自我介紹與簡單訊息往來' },
-  { stageId: 'a2', cefr: 'A2', nltv: '第 2 級', ivpt: 'A2 初級', hoursZh: '220–280 小時', hoursFsi: '280–350 小時', vocab: '1,500–2,000 詞', milestone: '看診、租屋、改約、講述過去經歷與基本電話溝通' },
-  { stageId: 'b1', cefr: 'B1', nltv: '第 3 級', ivpt: 'B1 中級', hoursZh: '420–550 小時', hoursFsi: '550–700 小時', vocab: '3,000–3,500 詞', milestone: '聽懂熟悉主題正常語速、處理客訴、讀懂生活新聞與寫百字文' },
-  { stageId: 'b2', cefr: 'B2', nltv: '第 4 級', ivpt: 'B2 中高級', hoursZh: '750–1,000 小時', hoursFsi: '1,100 小時（FSI 專業工作線）', vocab: '5,000–6,000 詞', milestone: '全越語開會談判、聽懂委婉拒絕與新聞立場、寫 250 字論說文' },
-  { stageId: 'c1', cefr: 'C1', nltv: '第 5 級', ivpt: 'C1 高級', hoursZh: '1,300–1,700 小時', hoursFsi: '1,700–2,200 小時', vocab: '8,000–10,000 詞', milestone: '無稿專業簡報、看懂公文合約條款、依對象精準切換語域' },
-  { stageId: 'c2', cefr: 'C2+', nltv: '第 6 級', ivpt: 'C2 專業母語近階', hoursZh: '2,200–2,800+ 小時', hoursFsi: '3,000+ 小時', vocab: '12,000+ 詞', milestone: '南北方言無礙、聽懂反諷笑點、賞析文學並寫出個人風格' },
+  { stageId: 'p0', cefr: '入門前', nltv: '預備級', ivpt: '入門準備', hoursZh: '20–30 小時', hoursFsi: '30–40 小時', vocab: '120 詞', milestone: '六聲調辨識 90%+、Telex 完整打字、問時間點飲料與問候' },
+  { stageId: 'a1', cefr: 'A1', nltv: '第 1 級', ivpt: 'A1 基礎級', hoursZh: '90–120 小時', hoursFsi: '120–150 小時', vocab: '800–1,000 詞', milestone: '獨立餐廳點餐結帳、購物、問路、自我介紹與簡單訊息往來' },
+  { stageId: 'a2', cefr: 'A2', nltv: '第 2 級', ivpt: 'A2 初級', hoursZh: '220–280 小時', hoursFsi: '280–350 小時', vocab: '1,500–2,000 詞', milestone: '看診、租屋、接外送叫車電話、改約與講述過去經歷' },
+  { stageId: 'b1', cefr: 'B1', nltv: '第 3 級', ivpt: 'B1 中級', hoursZh: '420–550 小時', hoursFsi: '550–700 小時', vocab: '3,000–3,500 詞', milestone: '聽懂正常語速、介紹工作與計畫、處理客訴、讀生活新聞與寫百字文' },
+  { stageId: 'b2', cefr: 'B2', nltv: '第 4 級', ivpt: 'B2 中高級', hoursZh: '750–1,000 小時', hoursFsi: '1,100 小時（FSI 專業工作線）', vocab: '5,000–6,000 詞', milestone: '全越語開會檢討與談判、聽懂委婉拒絕與新聞立場、寫 250 字論說文' },
+  { stageId: 'c1', cefr: 'C1', nltv: '第 5 級', ivpt: 'C1 高級', hoursZh: '1,300–1,700 小時', hoursFsi: '1,700–2,200 小時', vocab: '8,000–10,000 詞', milestone: '無稿專業簡報、看懂公文與商業合約風險、依對象精準切換語域' },
+  { stageId: 'c2', cefr: 'C2+', nltv: '第 6 級', ivpt: 'C2 專業母語近階', hoursZh: '2,200–2,800+ 小時', hoursFsi: '3,000+ 小時', vocab: '12,000+ 詞', milestone: '南北方言無礙、聽懂反諷笑點、深度對談修補誤會並寫出個人風格' },
 ];

@@ -3,13 +3,14 @@ import {
   ArrowRight, BookOpen, CalendarClock, Check, ChevronLeft, Compass, Download, GraduationCap, Map, RotateCcw, Sparkles, Upload,
 } from 'lucide-react';
 import { COURSE_BY_ID } from '../data/mastery/course.js';
-import { ACCENT_TRACKS, STAGE_MATERIALS } from '../data/mastery/materials.js';
+import { ACCENT_TRACKS } from '../data/mastery/materials.js';
 import { PLACEMENT } from '../data/mastery/placement.js';
 import { SKILL_NAMES, STAGE_BY_ID, STRANDS } from '../data/mastery/stages.js';
 import {
   DAILY_MINUTES, errorProfile, exportProgress, isUnitDone, loadMastery, MASTERY_STORAGE,
   masteryOverview, readBackup, SKILL_ORDER, skillProgress, todayPlan, updateMastery,
 } from '../services/masteryEngine.js';
+import { collectSiteLearningState } from '../services/unifiedLearningHub.js';
 import { audioEngine } from '../services/audioEngine';
 import { ListenStep, PlacementStep, ReadStep, ReviewStep, SpeakStep, WriteStep } from './MasteryActivities';
 import { MaterialsBlueprint, StudyRoadmapPlanner, TaiwanPlaybook } from './MasteryBlueprint';
@@ -26,7 +27,7 @@ const HUB_TABS = [
   { id: 'placement', label: '程度檢測', icon: GraduationCap },
 ];
 
-function Backup() {
+function BackupControls() {
   const [status, setStatus] = useState('');
   const save = () => {
     const url = URL.createObjectURL(new Blob([exportProgress(localStorage)], { type: 'application/json' }));
@@ -46,12 +47,15 @@ function Backup() {
       window.location.reload();
     } catch { setStatus('無法還原，請選擇由本站下載的備份檔。'); }
   };
-  return <section className="sf-content"><h2>備份學習紀錄</h2>
-    <p>紀錄只存在這個瀏覽器。這是一段很長的路，建議每月備份一次，換裝置時也能帶走。</p>
-    <div className="sf-actions"><button type="button" onClick={save}><Download size={17} aria-hidden="true" />下載備份</button>
-      <label className="ms-upload"><Upload size={17} aria-hidden="true" />還原備份<input type="file" accept="application/json,.json" onChange={restore} /></label></div>
-    <p className="sf-note" role="status">{status}</p>
-  </section>;
+  return <div className="ms-backup-box">
+    <h3>備份與換裝置還原</h3>
+    <p className="sf-note">進度僅存於本機瀏覽器，建議每月備份一次。</p>
+    <div className="sf-actions">
+      <button type="button" onClick={save}><Download size={17} aria-hidden="true" />下載備份</button>
+      <label className="ms-upload"><Upload size={17} aria-hidden="true" />還原備份<input type="file" accept="application/json,.json" onChange={restore} /></label>
+    </div>
+    {status && <p className="sf-note" role="status">{status}</p>}
+  </div>;
 }
 
 export default function MasteryStudio({ view, unitId, accent, onNavigate, onOpen }) {
@@ -64,6 +68,7 @@ export default function MasteryStudio({ view, unitId, accent, onNavigate, onOpen
   const overview = masteryOverview(state);
   const skills = skillProgress(state);
   const diagnosis = errorProfile(state);
+  const siteState = collectSiteLearningState();
   const unit = COURSE_BY_ID[unitId];
   // Reads storage first so a second tab does not lose the other tab's progress.
   const latest = useRef(state);
@@ -110,7 +115,7 @@ export default function MasteryStudio({ view, unitId, accent, onNavigate, onOpen
         {record?.due && <button type="button" aria-current={skill === 'review' ? 'page' : undefined} onClick={() => onOpen({ unit: unit.id, view: 'review' })}>複習</button>}
       </nav>
       <section className="sf-content ms-step" key={`${unit.id}${skill}${attempt}`}>
-        {skill === 'review' ? <ReviewStep unit={unit} step={record?.step} accent={accent} onResult={score => commit({ type: 'review', unit: unit.id, score })} />
+        {skill === 'review' ? <ReviewStep unit={unit} step={record?.step} accent={accent} onResult={(score, errors) => commit({ type: 'review', unit: unit.id, score, errors })} />
           : <Step unit={unit} accent={accent} onResult={(score, passed, errors) => commit({ type: 'skill', unit: unit.id, skill, score, passed, errors })} />}
       </section>
       <div className="sf-actions">
@@ -128,11 +133,11 @@ export default function MasteryStudio({ view, unitId, accent, onNavigate, onOpen
   return <div className="sentence-first mastery">
     <header className="sf-hero"><div>
       <h1 ref={heading} tabIndex={-1}>從零到近母語</h1>
-      <p>七個階段、28 個聽說讀寫主線單元，加上台灣華語者專屬的學習資料方案、漢越假朋友避坑與個人化週課表。</p>
+      <p>七階段 {overview.total} 個聽說讀寫主線單元，串聯全站教材、台灣華語母語攻略與個人化週課表。</p>
       <div className="sf-actions">
         {overview.unit && <button type="button" className="sf-primary" onClick={() => onOpen({ unit: overview.unit.id, view: overview.skill })}>{overview.started ? '繼續主線學習' : '從零開始'}<ArrowRight size={18} aria-hidden="true" /></button>}
         <button type="button" onClick={() => onOpen({ view: 'materials' })}>看學習資料方案</button>
-        <button type="button" onClick={() => onOpen({ view: 'placement' })}>先檢測程度</button>
+        <button type="button" onClick={() => onOpen({ view: 'placement' })}>三軸程度檢測</button>
       </div>
     </div><figure><img alt="" src={import.meta.env.BASE_URL + 'images/scenarios/market.jpg'} width="600" height="415" /></figure></header>
 
@@ -145,17 +150,21 @@ export default function MasteryStudio({ view, unitId, accent, onNavigate, onOpen
     {warning}
 
     {activeHub === 'placement' && <section className="sf-content">
-      <h2>程度檢測</h2>
-      {result ? <div className="sf-reference"><h3>建議從「{STAGE_BY_ID[result].name}（{STAGE_BY_ID[result].cefr}）」開始</h3>
-        <p>{STAGE_BY_ID[result].promise}</p>
-        <p className="sf-note">檢測只涵蓋聽力與閱讀。如果開口或寫作較弱，從前一階段開始會更穩。也可以接著到「資料方案」查看該階段的精選書影音。</p>
+      <h2>三軸程度檢測（聽力・閱讀・語法語用）</h2>
+      {result ? <div className="sf-reference ms-placement-report"><h3>建議從「{STAGE_BY_ID[result.stage].name}（{STAGE_BY_ID[result.stage].cefr}）」開始</h3>
+        <p>{STAGE_BY_ID[result.stage].promise}</p>
+        <dl className="sf-skill-grid">{result.axes.map(axis => <div key={axis.key}>
+          <dt>{axis.label}</dt>
+          <dd><strong>{axis.correct} / {axis.total}</strong>（{axis.total ? `${Math.round(axis.rate * 100)}%` : '—'}）</dd>
+        </div>)}</dl>
+        {result.weakest && <p className="sf-note">優先補強軸向：<strong>{result.weakest.label}</strong>。檢測涵蓋聽、讀與語法語用；若開口或長篇寫作較生疏，從前一階段開始會更穩。</p>}
         <div className="sf-actions"><button type="button" className="sf-primary" onClick={() => {
-          commit({ type: 'start', stage: result });
+          commit({ type: 'start', stage: result.stage });
           setResult(null);
-          onOpen({ unit: STAGE_BY_ID[result].units[0].id, view: 'listen' });
+          onOpen({ unit: STAGE_BY_ID[result.stage].units[0].id, view: 'listen' });
         }}>從這裡開始<ArrowRight size={17} aria-hidden="true" /></button>
         <button type="button" onClick={() => {
-          commit({ type: 'start', stage: result });
+          commit({ type: 'start', stage: result.stage });
           setResult(null);
           onOpen({ view: 'planner' });
         }}>產生個人化學習計畫</button>
@@ -186,24 +195,44 @@ export default function MasteryStudio({ view, unitId, accent, onNavigate, onOpen
     />}
 
     {activeHub === 'map' && <>
-      <section className="sf-content"><h2>今天的安排</h2>
-        <div className="sf-filters">
-          <label className="sf-field">可用時間<select value={state.minutes} onChange={event => commit({ type: 'minutes', value: Number(event.target.value) })}>
-            {DAILY_MINUTES.map(minutes => <option key={minutes} value={minutes}>{minutes} 分鐘</option>)}</select></label>
-          <label className="sf-field">口音策略<select value={state.accentTrack} onChange={event => commit({ type: 'accent', value: event.target.value })}>
-            {ACCENT_TRACKS.map(track => <option key={track.id} value={track.id}>{track.short}</option>)}</select></label>
+      {/* Unified Daily Cockpit: merges Today's Plan + Cross-Site Due Queue + 4-Skill Bars + Error Diagnosis */}
+      <section className="sf-content">
+        <div className="ms-stage-banner">
+          <div>
+            <h2>今日完整學習控制台</h2>
+            <p className="sf-note">目前口音策略（{accentInfo.short}）：{accentInfo.strategy}</p>
+          </div>
+          <div className="ms-cockpit-controls">
+            <label className="ms-inline-select">時間
+              <select value={state.minutes} onChange={event => commit({ type: 'minutes', value: Number(event.target.value) })}>
+                {DAILY_MINUTES.map(minutes => <option key={minutes} value={minutes}>{minutes} 分</option>)}
+              </select>
+            </label>
+            <label className="ms-inline-select">口音
+              <select value={state.accentTrack} onChange={event => commit({ type: 'accent', value: event.target.value })}>
+                {ACCENT_TRACKS.map(track => <option key={track.id} value={track.id}>{track.short}</option>)}
+              </select>
+            </label>
+          </div>
         </div>
-        <p className="sf-note">目前口音策略（{accentInfo.short}）：{accentInfo.strategy}</p>
+
         <ol className="ms-plan">{plan.map((item, index) => <li key={index}><button type="button" onClick={() => (item.kind === 'support' ? onNavigate(item.tab)
           : onOpen({ unit: item.unit.id, view: item.kind === 'review' ? 'review' : item.skill }))}>
           <span>{item.minutes} 分</span>
           <strong>{item.kind === 'review' ? `複習・${item.unit.title}` : item.kind === 'unit' ? `${item.unit.title}・${SKILL_NAMES[item.skill]}` : item.label}</strong>
           <small>{item.kind === 'review' ? '到期' : item.kind === 'unit' ? '主線' : STRANDS[item.strand]}</small><ArrowRight size={16} aria-hidden="true" />
         </button></li>)}</ol>
-      </section>
 
-      <section className="sf-content"><h2>聽・說・讀・寫四維能力儀表板</h2>
-        <p>累計完成 <strong>{skills.totalStepsDone} / {skills.totalStepsPossible}</strong> 個四技能關卡（共 {overview.done} / {overview.total} 個完整單元）。</p>
+        {siteState.dueQueue.length > 0 && <div className="ms-due-banner">
+          <strong>全站其他教材到期複習（共 {siteState.totalDue} 項）</strong>
+          <div className="sf-actions">
+            {siteState.dueQueue.map(entry => <button type="button" key={entry.id} className="ms-chip-btn"
+              onClick={() => onNavigate(entry.tab, entry.destination)}>
+              {entry.label}（{entry.count} {entry.unitText}）<ArrowRight size={14} aria-hidden="true" />
+            </button>)}
+          </div>
+        </div>}
+
         <dl className="sf-skill-grid">
           {SKILL_ORDER.map(skill => {
             const stat = skills.bySkill[skill];
@@ -211,62 +240,59 @@ export default function MasteryStudio({ view, unitId, accent, onNavigate, onOpen
               <dt>{SKILL_NAMES[skill]}（{stat.passed} / {stat.total}）</dt>
               <dd>
                 <progress max={stat.total} value={stat.passed} aria-label={`${SKILL_NAMES[skill]}完成度`} />
-                <small>{stat.attempted ? `已練 ${stat.attempted} 單元・平均最高 ${Math.round(stat.avgBest * 100)}%` : '尚未開始'}</small>
+                <small>{stat.attempted ? `平均最高 ${Math.round(stat.avgBest * 100)}%` : '尚未開始'}</small>
               </dd>
             </div>;
           })}
         </dl>
-        {diagnosis.total > 0 ? <div className="sf-reference ms-diagnosis">
-          <strong>弱項錯因即時診斷（累計 {diagnosis.total} 處聽寫差異）</strong>
+
+        {diagnosis.total > 0 && <div className="sf-reference ms-diagnosis">
+          <strong>聽寫錯因診斷（累計 {diagnosis.total} 處）</strong>
           <p>{diagnosis.advice}</p>
-          <p className="sf-note">聲調 {diagnosis.counts.tone}・母音／đ {diagnosis.counts.mark}・用字 {diagnosis.counts.wrong}・漏字 {diagnosis.counts.missing}・多字 {diagnosis.counts.extra}</p>
           <div className="sf-actions">
             <button type="button" className="sf-primary" onClick={() => onNavigate(diagnosis.drillTab)}>{diagnosis.drillLabel}<ArrowRight size={16} aria-hidden="true" /></button>
-            <button type="button" onClick={() => commit({ type: 'resetErrors' })}>歸零錯因統計</button>
+            <button type="button" className="ms-chip-btn" onClick={() => commit({ type: 'resetErrors' })}>歸零統計</button>
           </div>
-        </div> : <p className="sf-note">完成任一單元「聽」步驟後，這裡會自動分析你的聲調、母音／đ 與用字錯因，並推薦對應特訓模組。</p>}
+        </div>}
       </section>
 
       <section className="sf-content"><h2>七階段學習地圖</h2>
-        <p>已完成 {overview.done} / {overview.total} 單元。單元不上鎖，可以依需要跳著學。</p>
+        <p>已完成 {overview.done} / {overview.total} 單元（{skills.totalStepsDone} / {skills.totalStepsPossible} 個聽說讀寫關卡）。單元不上鎖，可自由跳級或補強。</p>
         <progress max={overview.total} value={overview.done} aria-label="單元完成度" />
-        <div className="ms-stages">{overview.stages.map(({ stage, done, exits, skipped, complete }) => {
-          const mat = STAGE_MATERIALS[stage.id];
-          return <details key={stage.id} open={stage.id === overview.current.id}>
-            <summary><span className="ms-level">{stage.cefr}</span><strong>{stage.name}</strong>
-              <span className="sf-note">{complete ? '已達成' : skipped ? '依檢測略過' : `單元 ${done} / 4・驗收 ${exits} / 4`}</span></summary>
-            <p>{stage.promise}</p>
-            <p className="sf-note"><strong>本階段破局重點：</strong>{mat.bottleneck}</p>
-            <ul className="ms-units">{stage.units.map(item => <li key={item.id}><button type="button" onClick={() => onOpen({ unit: item.id, view: SKILL_ORDER.find(name => !state.units[item.id]?.skills?.[name]?.passed) || 'read' })}>
-              <span>{isUnitDone(state.units[item.id]) && <Check size={16} aria-label="已完成" />}{item.title}</span>
-              <small>{SKILL_ORDER.map(name => `${SKILL_NAMES[name]}${state.units[item.id]?.skills?.[name]?.passed ? '✓' : '·'}`).join(' ')}</small>
-            </button></li>)}</ul>
-            <dl className="sf-skill-grid">{SKILL_ORDER.map(name => <div key={name}><dt>{SKILL_NAMES[name]}</dt><dd>{stage.can[name]}</dd></div>)}</dl>
-            <h3>搭配教材與外部書影音</h3>
-            <div className="sf-actions">
-              {stage.support.map(item => <button type="button" key={item.tab + item.strand} onClick={() => onNavigate(item.tab)}>{item.label}<small>{STRANDS[item.strand]}</small></button>)}
-              <button type="button" onClick={() => onOpen({ view: 'materials' })}><Compass size={15} aria-hidden="true" />查看本階段完整書影音清單</button>
-            </div>
-            <fieldset className="ms-item"><legend>走進真實世界，做到再打勾</legend>
-              {stage.exit.map((task, index) => <label className="ms-check" key={task}><input type="checkbox" checked={Boolean(state.exits[stage.id]?.[index])} onChange={() => commit({ type: 'exit', stage: stage.id, index })} />{task}</label>)}</fieldset>
-            <p className="sf-note">累計約 {stage.hours.toLocaleString()} 小時、認得約 {stage.words.toLocaleString()} 詞（本站規劃估算）</p>
-          </details>;
-        })}</div>
+        <div className="ms-stages">{overview.stages.map(({ stage, done, exits, skipped, complete }) => <details key={stage.id} open={stage.id === overview.current.id}>
+          <summary><span className="ms-level">{stage.cefr}</span><strong>{stage.name}</strong>
+            <span className="sf-note">{complete ? '已達成' : skipped ? '依檢測略過' : `單元 ${done} / ${stage.units.length}・驗收 ${exits} / ${stage.exit.length}`}</span></summary>
+          <p>{stage.promise}</p>
+          <ul className="ms-units">{stage.units.map(item => <li key={item.id}><button type="button" onClick={() => onOpen({ unit: item.id, view: SKILL_ORDER.find(name => !state.units[item.id]?.skills?.[name]?.passed) || 'read' })}>
+            <span>{isUnitDone(state.units[item.id]) && <Check size={16} aria-label="已完成" />}{item.title}</span>
+            <small>{SKILL_ORDER.map(name => `${SKILL_NAMES[name]}${state.units[item.id]?.skills?.[name]?.passed ? '✓' : '·'}`).join(' ')}</small>
+          </button></li>)}</ul>
+          <dl className="sf-skill-grid">{SKILL_ORDER.map(name => <div key={name}><dt>{SKILL_NAMES[name]}</dt><dd>{stage.can[name]}</dd></div>)}</dl>
+          <h3>搭配教材與外部書影音</h3>
+          <div className="sf-actions">
+            {stage.support.map(item => <button type="button" key={item.tab + item.strand} onClick={() => onNavigate(item.tab)}>{item.label}<small>{STRANDS[item.strand]}</small></button>)}
+            <button type="button" onClick={() => onOpen({ view: 'materials' })}><Compass size={15} aria-hidden="true" />本階段完整書影音</button>
+          </div>
+          <fieldset className="ms-item"><legend>走進真實世界，做到再打勾</legend>
+            {stage.exit.map((task, index) => <label className="ms-check" key={task}><input type="checkbox" checked={Boolean(state.exits[stage.id]?.[index])} onChange={() => commit({ type: 'exit', stage: stage.id, index })} />{task}</label>)}</fieldset>
+          <p className="sf-note">累計約 {stage.hours.toLocaleString()} 小時、認得約 {stage.words.toLocaleString()} 詞（本站規劃估算）</p>
+        </details>)}</div>
       </section>
 
-      <section className="sf-content"><h2>這套課程怎麼練（Paul Nation 四股理論 × 台灣華語優勢）</h2>
-        <ul className="ms-points">
-          <li><b>時間分四份。</b>理解內容、表達想法、學形式、練流暢，長期大致各佔四分之一。只背單字或只看影片都會偏掉。</li>
-          <li><b>先聽再看，先寫再對。</b>先靠自己回想，錯在哪裡才看得清楚；聽寫與寫作框皆內建 Telex 鍵盤，免額外安裝就能練完整聲調。</li>
-          <li><b>間隔複習。</b>單元完成後隔 1、3、7、21、60 天回來。忘了就從一天重新開始。</li>
-          <li><b>B1 以後以真實材料為主。</b>站內課文負責示範方法，數量要靠「資料方案」裡的真實新聞、書刊、Podcast、會議和母語朋友補足。</li>
-        </ul>
-        <h3>關於「母語等級」</h3>
-        <p>網站無法單獨把人帶到近母語，也無法認證程度。常被引用的美國外交學院（FSI）估計是：英語母語者約需 1,100 個課堂小時，才能達到專業工作能力（B2–C1），近母語還需要多年真實使用。台灣華語使用者因漢越詞與台語入聲韻尾具先天優勢，閱讀與詞彙可明顯提速，但聲調精準度、南北口音切換與語用仍需靠真人回饋。</p>
-        <p className="sf-note">課文由 AI 撰寫，尚未經越南語母語者逐篇校閱，發現不自然的句子請以母語者說法為準。新聞、公司與數據皆為虛構。音檔是合成語音，南部腔請搭配「資料方案」中的南越真人影片。階段參照
-          <a href="https://thuvienphapluat.vn/van-ban/Giao-duc/Thong-tu-17-2015-TT-BGDDT-ban-hanh-Khung-nang-luc-tieng-Viet-dung-cho-nguoi-nuoc-ngoai-289134.aspx" target="_blank" rel="noreferrer">越南教育部外國人越語能力六級架構</a>，課程對應由本站自行編排。</p>
+      {/* Consolidated Methodology, Honest Limits & Backup Disclosure (eliminates redundant bottom essay walls) */}
+      <section className="sf-content">
+        <details className="ms-meta-disclosure">
+          <summary>課程設計原則、限制說明與學習紀錄備份／還原</summary>
+          <div className="ms-meta-body">
+            <ul className="ms-points">
+              <li><b>時間四股平衡：</b>理解輸入、表達輸出、精準形式、流暢訓練長期各約四分之一；B1 起務必搭配「資料方案」真實書影音與真人回饋。</li>
+              <li><b>誠實界線：</b>本站不認證官方程度。FSI 估計英語母語者達專業工作能力（B2–C1）約需 1,100 課堂小時；華語使用者具漢越詞優勢，但聲調與語用仍需長期母語回饋。</li>
+              <li><b>教材來源：</b>課文由 AI 編寫並經格式檢查，音檔為合成語音；南部腔請搭配「資料方案」真人影音。階段參照<a href="https://thuvienphapluat.vn/van-ban/Giao-duc/Thong-tu-17-2015-TT-BGDDT-ban-hanh-Khung-nang-luc-tieng-Viet-dung-cho-nguoi-nuoc-ngoai-289134.aspx" target="_blank" rel="noreferrer">越南教育部外國人越語能力六級架構</a>。</li>
+            </ul>
+            <BackupControls />
+          </div>
+        </details>
       </section>
-      <Backup />
     </>}
   </div>;
 }

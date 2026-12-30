@@ -1,11 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Bookmark, Check, Copy, Download, Keyboard, Mic, Play, Square, Volume2, X } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Bookmark, Check, Copy, Download, Eye, EyeOff, HelpCircle, Keyboard, Mic, Pause, Play, Square, Volume2, X,
+} from 'lucide-react';
 import modelAudio from '../data/mastery/audio.json';
 import { isPlainChunk } from '../data/mastery/course.js';
 import { STAGE_MATERIALS } from '../data/mastery/materials.js';
 import { STAGE_BY_ID } from '../data/mastery/stages.js';
 import {
-  compareText, feedbackPrompt, PASS, reviewWriting, speakingFeedbackPrompt, summarizeDiff,
+  buildPlacementReport, compareText, feedbackPrompt, PASS, reviewWriting,
+  speakingFeedbackPrompt, summarizeDiff, words,
 } from '../services/masteryEngine.js';
 import { audioEngine } from '../services/audioEngine';
 import { bookmarkService } from '../services/bookmarkService';
@@ -17,6 +20,7 @@ const DRAFTS = 'viet_mastery_drafts';
 const TELEX_PREF = 'viet_telex_enabled';
 const percent = value => `${Math.round(value * 100)}%`;
 const KIND_TEXT = { ok: '正確', tone: '聲調不同', mark: '母音或 đ 不同', wrong: '用字不同', missing: '漏掉', extra: '多出來' };
+const PLACEMENT_KIND_LABEL = { listen: '聽力辨識', read: '閱讀理解', usage: '語法與語用' };
 
 function readTelexPref() {
   try { return localStorage.getItem(TELEX_PREF) !== 'false'; } catch { return true; }
@@ -34,7 +38,38 @@ function extensionForMime(mimeType) {
   return 'webm';
 }
 
-/** Inline Vietnamese Telex helper toolbar for dictation and writing inputs. */
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Builds a masked first-letter outline hint (e.g. "Ch__ a__.") so stuck beginners keep going. */
+export function buildDictationHint(model) {
+  return String(model || '').replace(/[\p{L}\p{M}]+/gu, token => {
+    const chars = [...token.normalize('NFC')];
+    if (chars.length <= 1) return '_';
+    return chars[0] + '_'.repeat(Math.min(4, chars.length - 1));
+  });
+}
+
+/** Splits a Vietnamese sentence into normal text and matched plain-chunk slots for Cloze practice. */
+export function buildClozeSegments(lineText, plainChunks) {
+  const terms = [...new Set(plainChunks.map(item => item.vi.trim()).filter(term => term.length >= 2))]
+    .sort((a, b) => b.length - a.length);
+  if (!terms.length) return [{ type: 'text', value: lineText }];
+  const pattern = new RegExp(`(?<!\\p{L})(${terms.map(escapeRegex).join('|')})(?!\\p{L})`, 'giu');
+  const out = [];
+  let cursor = 0;
+  for (const match of lineText.matchAll(pattern)) {
+    const start = match.index;
+    if (start > cursor) out.push({ type: 'text', value: lineText.slice(cursor, start) });
+    out.push({ type: 'blank', value: match[0] });
+    cursor = start + match[0].length;
+  }
+  if (cursor < lineText.length) out.push({ type: 'text', value: lineText.slice(cursor) });
+  return out;
+}
+
+/** Single shared Vietnamese Telex toolbar per step (eliminates duplicate per-question bars). */
 export function VietTelexBar({ enabled, onToggle, onInsertChar, onApplyTone, compact = false }) {
   const [showHelper, setShowHelper] = useState(false);
   return <div className="ms-telex-bar">
@@ -44,7 +79,7 @@ export function VietTelexBar({ enabled, onToggle, onInsertChar, onApplyTone, com
         {enabled ? '內建 Telex：開啟' : '內建 Telex：關閉'}
       </button>
       <button type="button" className="ms-chip-btn" aria-expanded={showHelper} onClick={() => setShowHelper(open => !open)}>
-        {showHelper ? '收起母音／聲調快捷鍵' : '母音／聲調快捷鍵'}
+        {showHelper ? '收起母音／聲調鍵盤' : '母音／聲調鍵盤'}
       </button>
       {enabled && !compact && <span className="sf-note">aa→â・aw→ă・ee→ê・oo→ô・ow→ơ・uw→ư・dd→đ｜聲調 sˊ fˋ r̉ x˜ j. z清</span>}
     </div>
@@ -52,29 +87,44 @@ export function VietTelexBar({ enabled, onToggle, onInsertChar, onApplyTone, com
       <div className="ms-telex-row">
         <span className="ms-tag">母音／đ</span>
         {VIET_QUICK_CHARS.map(item => <button type="button" key={item.char} className="ms-key-btn" title={`${item.char}（Telex: ${item.key}）`}
-          onClick={() => onInsertChar(item.char)}>{item.label}</button>)}
+          onMouseDown={event => event.preventDefault()} onClick={() => onInsertChar(item.char)}>{item.label}</button>)}
       </div>
       <div className="ms-telex-row">
         <span className="ms-tag">前字加調</span>
         {VIET_QUICK_TONES.map(item => <button type="button" key={item.key} className="ms-key-btn" title={item.name}
-          onClick={() => onApplyTone(item.key)}>{item.label}</button>)}
+          onMouseDown={event => event.preventDefault()} onClick={() => onApplyTone(item.key)}>{item.label}</button>)}
       </div>
     </div>}
   </div>;
 }
 
-/** Plays one or many lines with multi-speed support. Only the active player shows progress. */
-export function LinePlayer({ lines, accent, label = '播放', speeds = [1, 0.75], onLineChange, children }) {
+/** Plays one or many lines with multi-speed and optional shadowing-pause support. */
+export function LinePlayer({ lines, accent, label = '播放', speeds = [1, 0.75], allowShadowPause = false, onLineChange, children }) {
   const [at, setAt] = useState(-1);
   const [activeRate, setActiveRate] = useState(1);
+  const [shadowPause, setShadowPause] = useState(false);
+  const [pauseSeconds, setPauseSeconds] = useState(0);
   const [failed, setFailed] = useState(false);
   const run = useRef(0);
   const active = useRef(false);
+  const shadowRef = useRef(shadowPause);
+  shadowRef.current = shadowPause;
+  const pauseTimer = useRef(null);
+  const tickTimer = useRef(null);
   const key = React.useId();
   const reportLine = useRef(onLineChange);
   reportLine.current = onLineChange;
 
+  const clearTimers = () => {
+    clearTimeout(pauseTimer.current);
+    clearInterval(tickTimer.current);
+    pauseTimer.current = null;
+    tickTimer.current = null;
+    setPauseSeconds(0);
+  };
+
   const halt = () => {
+    clearTimers();
     run.current += 1;
     active.current = false;
     setAt(-1);
@@ -83,10 +133,11 @@ export function LinePlayer({ lines, accent, label = '播放', speeds = [1, 0.75]
   useEffect(() => {
     const offStop = audioEngine.onStop(halt);
     const off = audioEngine.subscribe(state => { if (state.isPlaying && !String(state.activeKey).startsWith(key)) halt(); });
-    return () => { offStop(); off(); if (active.current) audioEngine.stop(); };
+    return () => { offStop(); off(); clearTimers(); if (active.current) audioEngine.stop(); };
   }, [key]);
 
   const start = rate => {
+    clearTimers();
     audioEngine.stop();
     setFailed(false);
     setActiveRate(rate);
@@ -95,6 +146,7 @@ export function LinePlayer({ lines, accent, label = '播放', speeds = [1, 0.75]
     const step = index => {
       if (run.current !== token) return;
       if (index >= lines.length) {
+        clearTimers();
         active.current = false;
         setAt(-1);
         reportLine.current?.(-1);
@@ -104,9 +156,29 @@ export function LinePlayer({ lines, accent, label = '播放', speeds = [1, 0.75]
       reportLine.current?.(index);
       audioEngine.speak(lines[index], {
         key: `${key}${index}`, accent, rate, localFile: modelAudio[lines[index]],
-        onEnd: () => step(index + 1),
+        onEnd: () => {
+          if (run.current !== token) return;
+          if (allowShadowPause && shadowRef.current && index < lines.length) {
+            const count = Math.max(4, words(lines[index]).length);
+            const gapMs = Math.min(5500, Math.max(2200, Math.round((count * 320) / rate)));
+            const deadline = Date.now() + gapMs;
+            setPauseSeconds(Math.ceil(gapMs / 1000));
+            tickTimer.current = setInterval(() => {
+              if (run.current !== token) { clearTimers(); return; }
+              const remain = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+              setPauseSeconds(remain);
+            }, 250);
+            pauseTimer.current = setTimeout(() => {
+              clearTimers();
+              step(index + 1);
+            }, gapMs);
+          } else {
+            step(index + 1);
+          }
+        },
         onError: () => {
           if (run.current === token) {
+            clearTimers();
             active.current = false;
             setFailed(true);
             setAt(-1);
@@ -124,10 +196,17 @@ export function LinePlayer({ lines, accent, label = '播放', speeds = [1, 0.75]
       {speeds.map(rate => <button type="button" key={rate} aria-pressed={playing && activeRate === rate} onClick={() => start(rate)}>
         {rate === 1 && <Volume2 size={17} aria-hidden="true" />}{rateLabel(rate)}
       </button>)}
+      {allowShadowPause && lines.length > 1 && <button type="button" aria-pressed={shadowPause} onClick={() => setShadowPause(on => !on)}>
+        <Pause size={15} aria-hidden="true" />{shadowPause ? '跟讀停頓：開' : '跟讀停頓'}
+      </button>}
       {playing && <button type="button" onClick={() => { audioEngine.stop(); halt(); }}><Square size={14} aria-hidden="true" />停止</button>}
       {children}
     </div>
-    <span role="status" className="sf-note">{failed ? '這段音檔目前無法播放，請確認網路後再試。' : playing && lines.length > 1 ? `第 ${at + 1} / ${lines.length} 句（${activeRate}×）` : ''}</span>
+    <span role="status" className="sf-note">
+      {failed ? '這段音檔目前無法播放，請確認網路後再試。'
+        : pauseSeconds > 0 ? `第 ${at + 1} / ${lines.length} 句・輪到你大聲跟讀（剩 ${pauseSeconds} 秒）…`
+          : playing && lines.length > 1 ? `第 ${at + 1} / ${lines.length} 句（${activeRate}×）` : ''}
+    </span>
   </div>;
 }
 
@@ -141,24 +220,22 @@ export function Diff({ result }) {
   </div>;
 }
 
-function TypedItem({ label, model, onScore, telexEnabled, onToggleTelex, children }) {
+function TypedItem({ label, model, onScore, telexEnabled, allowHint = false, onRegisterActive, children }) {
   const [value, setValue] = useState('');
   const [result, setResult] = useState(null);
+  const [showHint, setShowHint] = useState(false);
   const inputRef = useRef(null);
+
+  const registerMe = () => {
+    onRegisterActive?.({
+      insert: ch => { setValue(prev => prev + ch); inputRef.current?.focus(); },
+      tone: key => { setValue(prev => applyToneToEnd(prev, key)); inputRef.current?.focus(); },
+    });
+  };
 
   const handleChange = event => {
     const raw = event.target.value;
     setValue(prev => (telexEnabled ? applyTelexInput(prev, raw) : raw));
-  };
-
-  const insertChar = ch => {
-    setValue(prev => prev + ch);
-    inputRef.current?.focus();
-  };
-
-  const applyTone = key => {
-    setValue(prev => applyToneToEnd(prev, key));
-    inputRef.current?.focus();
   };
 
   const submit = event => {
@@ -171,11 +248,17 @@ function TypedItem({ label, model, onScore, telexEnabled, onToggleTelex, childre
   return <form className="ms-item" onSubmit={submit}>
     {children}
     <label className="sf-field">{label}
-      <input ref={inputRef} lang="vi" value={value} autoComplete="off" autoCapitalize="none" spellCheck={false} onChange={handleChange} />
+      <input ref={inputRef} lang="vi" value={value} autoComplete="off" autoCapitalize="none" spellCheck={false}
+        onFocus={registerMe} onChange={handleChange} />
     </label>
-    <VietTelexBar enabled={telexEnabled} onToggle={onToggleTelex} onInsertChar={insertChar} onApplyTone={applyTone} compact />
-    <button type="submit" disabled={!value.trim()}>{result ? '再對一次' : '對答案'}</button>
-    {result && <div aria-live="polite"><strong>{percent(result.score)} 相符</strong><Diff result={result} /></div>}
+    {showHint && !result && <p className="sf-note" lang="vi">輪廓提示：{buildDictationHint(model)}</p>}
+    <div className="sf-actions">
+      <button type="submit" disabled={!value.trim()}>{result ? '再對一次' : '對答案'}</button>
+      {allowHint && !result && !showHint && <button type="button" className="ms-chip-btn" onClick={() => setShowHint(true)}>
+        <HelpCircle size={14} aria-hidden="true" />提示首字輪廓
+      </button>}
+    </div>
+    {result && <div aria-live="polite"><strong>{percent(result.score)} 相符{showHint ? '（已看輪廓提示）' : ''}</strong><Diff result={result} /></div>}
   </form>;
 }
 
@@ -205,6 +288,7 @@ export function ListenStep({ unit, accent, onResult }) {
   const [score, setScore] = useState(null);
   const [diffSummary, setDiffSummary] = useState(null);
   const diffs = useRef({});
+  const activeField = useRef(null);
   const toggleTelex = next => { setTelexEnabled(next); writeTelexPref(next); };
   const [count, add] = useScores(lines.length, value => {
     const summary = summarizeDiff(Object.values(diffs.current));
@@ -213,10 +297,14 @@ export function ListenStep({ unit, accent, onResult }) {
     onResult(value, value >= PASS, summary);
   });
   return <>
-    <p>先不看文字聽兩遍（可用 0.75× 精聽或 1.15×／1.25× 挑戰原生語速），抓「誰、在哪、發生什麼」。再做聽寫，連聲調一起寫——沒裝越語輸入法也能用內建 Telex。</p>
-    <LinePlayer lines={unit.lines.map(line => line.vi)} accent={accent} label="1× 聽全文" speeds={[0.75, 1, 1.15, 1.25]} />
+    <p>先盲聽全文兩遍（支援 0.75×–1.25× 語速與跟讀停頓），再完成 {lines.length} 句聽寫。下方已啟用共用 Telex 輸入，點選任一輸入框即可直接打字或按快捷鍵。</p>
+    <LinePlayer lines={unit.lines.map(line => line.vi)} accent={accent} label="1× 聽全文" speeds={[0.75, 1, 1.15, 1.25]} allowShadowPause />
+    <VietTelexBar enabled={telexEnabled} onToggle={toggleTelex}
+      onInsertChar={ch => activeField.current?.insert(ch)}
+      onApplyTone={key => activeField.current?.tone(key)} />
     <ol className="ms-list">{lines.map((line, index) => <li key={line.vi}>
-      <TypedItem label={`聽寫 ${index + 1}`} model={line.vi} telexEnabled={telexEnabled} onToggleTelex={toggleTelex}
+      <TypedItem label={`聽寫 ${index + 1}`} model={line.vi} telexEnabled={telexEnabled} allowHint
+        onRegisterActive={api => { activeField.current = api; }}
         onScore={res => { diffs.current[index] = res; add(index, res.score); }}>
         <LinePlayer lines={[line.vi]} accent={accent} speeds={[1, 0.75, 1.15]} />
       </TypedItem>
@@ -244,14 +332,26 @@ export function Choice({ item, onAnswer }) {
 
 export function ReadStep({ unit, accent, onResult }) {
   const [zh, setZh] = useState(false);
+  const [cloze, setCloze] = useState(false);
+  const [revealed, setRevealed] = useState({});
   const [score, setScore] = useState(null);
   const [playingLine, setPlayingLine] = useState(-1);
   const [savedChunks, setSavedChunks] = useState(() => Object.fromEntries(
     unit.chunks.map(chunk => [chunk.vi, bookmarkService.isBookmarked(chunk.vi)]),
   ));
+  const plainChunks = useMemo(() => unit.chunks.filter(isPlainChunk), [unit.chunks]);
+  const lineSegments = useMemo(
+    () => unit.lines.map(line => buildClozeSegments(line.vi, plainChunks)),
+    [unit.lines, plainChunks],
+  );
   const total = unit.questions.length;
   const pass = value => value >= 0.65;
   const [, add] = useScores(total, value => { setScore(value); onResult(value, pass(value)); });
+
+  const toggleCloze = () => {
+    setCloze(on => !on);
+    setRevealed({});
+  };
 
   const toggleChunkBookmark = chunk => {
     const stage = STAGE_BY_ID[unit.stage];
@@ -268,13 +368,31 @@ export function ReadStep({ unit, accent, onResult }) {
   };
 
   return <>
-    <p>先不看翻譯讀一遍，做完理解題，再打開中文核對。不熟的語塊可直接收進生詞本複習。</p>
-    <LinePlayer lines={unit.lines.map(line => line.vi)} accent={accent} label="1× 聽全文" speeds={[0.75, 1, 1.15, 1.25]} onLineChange={setPlayingLine}>
+    <p>先不看翻譯讀一遍，做完理解題，再打開中文核對。也可開啟「語塊挖空自測」遮住重點搭配主動回想，或開「跟讀停頓」逐句朗讀。</p>
+    <LinePlayer lines={unit.lines.map(line => line.vi)} accent={accent} label="1× 聽全文" speeds={[0.75, 1, 1.15, 1.25]} allowShadowPause onLineChange={setPlayingLine}>
       <button type="button" aria-pressed={zh} onClick={() => setZh(!zh)}>{zh ? '隱藏中文' : '顯示中文'}</button>
+      <button type="button" aria-pressed={cloze} onClick={toggleCloze}>
+        {cloze ? <Eye size={15} aria-hidden="true" /> : <EyeOff size={15} aria-hidden="true" />}
+        {cloze ? '關閉挖空' : '語塊挖空自測'}
+      </button>
     </LinePlayer>
-    <ol className="ms-text">{unit.lines.map((line, index) => <li key={line.vi} className={playingLine === index ? 'ms-line-active' : undefined}>
+    <ol className="ms-text">{unit.lines.map((line, lineIdx) => <li key={line.vi} className={playingLine === lineIdx ? 'ms-line-active' : undefined}>
       <button type="button" aria-label="播放這句" onClick={() => audioEngine.speak(line.vi, { accent, localFile: modelAudio[line.vi] })}><Volume2 size={16} aria-hidden="true" /></button>
-      <div><p lang="vi">{line.speaker && <b>{line.speaker}：</b>}{line.vi}</p>{zh && <p className="sf-note">{line.zh}</p>}</div>
+      <div>
+        <p lang="vi">
+          {line.speaker && <b>{line.speaker}：</b>}
+          {!cloze ? line.vi : lineSegments[lineIdx].map((seg, segIdx) => {
+            if (seg.type === 'text') return <React.Fragment key={segIdx}>{seg.value}</React.Fragment>;
+            const slotKey = `${lineIdx}-${segIdx}`;
+            const isOpen = Boolean(revealed[slotKey]);
+            return <button type="button" key={slotKey} className={isOpen ? 'ms-cloze-revealed' : 'ms-cloze-blank'}
+              onClick={() => setRevealed(prev => ({ ...prev, [slotKey]: !prev[slotKey] }))}>
+              {isOpen ? seg.value : '［回想語塊］'}
+            </button>;
+          })}
+        </p>
+        {zh && <p className="sf-note">{line.zh}</p>}
+      </div>
     </li>)}</ol>
     <h3>理解檢查</h3>
     {unit.questions.map((item, index) => <Choice key={item.prompt} item={item} onAnswer={ok => add(index, Number(ok))} />)}
@@ -378,10 +496,10 @@ export function SpeakStep({ unit, accent, onResult }) {
 
   const running = left !== null;
   return <>
-    <p>採用 4/3/2 流暢壓縮法：同一個內容說三輪，時間一輪比一輪短（100% → 75% → 50%）。第一輪求完整，第三輪逼出自然語塊提取。</p>
+    <p>採用 4/3/2 流暢壓縮法：同一個內容說三輪，時間一輪比一輪短（100% → 75% → 50%）。先用「跟讀停頓」暖身，第一輪求完整，第三輪逼出自然語塊提取。</p>
     <section className="sf-reference"><h3>{unit.speak.task}</h3>
       <p>可以用上：{unit.speak.cues.map(cue => <span className="ms-cue" lang="vi" key={cue}>{cue}</span>)}</p></section>
-    <LinePlayer lines={unit.lines.map(line => line.vi)} accent={accent} label="先聽示範節奏" speeds={[0.75, 1, 1.15]} />
+    <LinePlayer lines={unit.lines.map(line => line.vi)} accent={accent} label="先聽示範節奏" speeds={[0.75, 1, 1.15]} allowShadowPause />
     <div className="sf-actions">
       {running ? <button type="button" className="sf-primary" onClick={finish} disabled={session.current.timer === -1}><Square size={15} aria-hidden="true" />說完了（剩 {left} 秒）</button>
         : <button type="button" className="sf-primary" onClick={start} disabled={takes.length >= 9}><Mic size={17} aria-hidden="true" />{takes.length < 3 ? `第 ${takes.length + 1} 輪・${Math.round(seconds * ROUNDS[round])} 秒` : '再錄一輪'}</button>}
@@ -417,12 +535,19 @@ export function WriteStep({ unit, accent, onResult }) {
   const [copied, setCopied] = useState('');
   const [showModel, setShowModel] = useState(false);
   const areaRef = useRef(null);
+  const activeField = useRef(null);
 
   const toggleTelex = next => { setTelexEnabled(next); writeTelexPref(next); };
   const saveRaw = value => {
     setText(value);
     setReview(null);
     try { localStorage.setItem(DRAFTS, JSON.stringify({ ...readDrafts(), [unit.id]: value })); } catch { /* Writing still works. */ }
+  };
+  const registerTextarea = () => {
+    activeField.current = {
+      insert: ch => { saveRaw(text + ch); areaRef.current?.focus(); },
+      tone: key => { saveRaw(applyToneToEnd(text, key)); areaRef.current?.focus(); },
+    };
   };
   const handleTextarea = event => {
     const raw = event.target.value;
@@ -442,24 +567,29 @@ export function WriteStep({ unit, accent, onResult }) {
     } catch { setCopied('瀏覽器不允許複製，請手動選取作文內容。'); }
   };
   return <>
+    <VietTelexBar enabled={telexEnabled} onToggle={toggleTelex}
+      onInsertChar={ch => (activeField.current ? activeField.current.insert(ch) : saveRaw(text + ch))}
+      onApplyTone={key => (activeField.current ? activeField.current.tone(key) : saveRaw(applyToneToEnd(text, key)))} />
     <h3>先改兩個華語學習者高頻錯誤</h3>
-    {unit.fixes.map((fix, index) => <TypedItem key={fix.wrong} label="改成正確的句子" model={fix.right} telexEnabled={telexEnabled} onToggleTelex={toggleTelex} onScore={() => {}}>
+    {unit.fixes.map((fix, index) => <TypedItem key={fix.wrong} label="改成正確的句子" model={fix.right} telexEnabled={telexEnabled}
+      onRegisterActive={api => { activeField.current = api; }} onScore={() => {}}>
       <p><span className="ms-tag">改錯 {index + 1}</span> <span lang="vi">{fix.wrong}</span></p>
       <details><summary>看提示</summary><p>{fix.why}</p></details>
     </TypedItem>)}
     <h3>寫作任務</h3>
     <p>{unit.write.task}</p>
-    <VietTelexBar enabled={telexEnabled} onToggle={toggleTelex}
-      onInsertChar={ch => { saveRaw(text + ch); areaRef.current?.focus(); }}
-      onApplyTone={key => { saveRaw(applyToneToEnd(text, key)); areaRef.current?.focus(); }} />
-    <label className="sf-field">
-      <span>你的文章（目標至少 {unit.write.minWords} 個音節・目前 {liveStats.count} 音節・符號覆蓋 {percent(liveStats.accentRatio)}）</span>
-      <textarea ref={areaRef} lang="vi" rows={8} value={text} spellCheck={false} onChange={handleTextarea} />
+    <div className="ms-live-checks" aria-label="即時結構要求">
+      <span className={liveStats.enough ? 'ms-pill-ok' : 'ms-pill-todo'}>篇幅 {liveStats.count}/{unit.write.minWords}</span>
+      <span className={liveStats.accented ? 'ms-pill-ok' : 'ms-pill-todo'}>聲調 {percent(liveStats.accentRatio)}</span>
+      {liveStats.checks.map(item => <span key={item.label} className={item.ok ? 'ms-pill-ok' : 'ms-pill-todo'}>{item.ok ? '✓ ' : ''}{item.label}</span>)}
+    </div>
+    <label className="sf-field">你的文章（可直接用內建 Telex 輸入）
+      <textarea ref={areaRef} lang="vi" rows={8} value={text} spellCheck={false} onFocus={registerTextarea} onChange={handleTextarea} />
     </label>
     <div className="sf-actions">
       <button type="button" className="sf-primary" disabled={!text.trim()} onClick={submit}>檢查文章</button>
       <button type="button" disabled={!text.trim()} onClick={copy}><Copy size={16} aria-hidden="true" />複製母語批改提示詞</button>
-      <button type="button" aria-expanded={showModel} onClick={() => setShowModel(!showModel)}>{showModel ? '收起範文' : '寫完後看範文'}</button>
+      <button type="button" aria-expanded={showModel} onClick={() => setShowModel(!showModel)}>{showModel ? '收起並列範文' : '寫完後與範文並列對照'}</button>
     </div>
     <p className="sf-note" role="status">{copied || '草稿只存在這個瀏覽器。'}</p>
     {review && <div className="sf-reference" aria-live="polite">
@@ -471,10 +601,23 @@ export function WriteStep({ unit, accent, onResult }) {
       </ul>
       {review.copied && <p>這篇和範文幾乎相同。換成你自己的經驗再寫一次。</p>}
       {review.hints.map(hint => <p key={hint}>華語負遷移提醒：{hint}</p>)}
-      <p className="sf-note">程式只檢查篇幅、聲調符號、目標句構與 18 項常見華語負遷移；語意自然度請用上方的「複製母語批改提示詞」或請母語老師審閱。</p>
+      <p className="sf-note">程式只檢查篇幅、聲調符號、目標句構與 24 項常見華語負遷移；語意自然度請用上方的「複製母語批改提示詞」或請母語老師審閱。</p>
     </div>}
-    {showModel && <section className="sf-reference"><h3>參考範文</h3><p lang="vi">{unit.write.model}</p><p className="sf-note">{unit.write.modelZh}</p>
-      <LinePlayer lines={[unit.write.model]} accent={accent} speeds={[0.75, 1, 1.15]} /></section>}
+    {showModel && <section className="sf-reference ms-noticing-compare">
+      <h3>我的草稿 vs. 參考範文（Noticing 差距比對）</h3>
+      <div className="ms-compare-grid">
+        <div>
+          <span className="ms-tag">你的版本（{liveStats.count} 音節）</span>
+          <p lang="vi">{text.trim() || '尚未輸入內容。先寫完初稿再看範文，記憶效果最好。'}</p>
+        </div>
+        <div>
+          <span className="ms-tag">參考範文</span>
+          <p lang="vi">{unit.write.model}</p>
+          <p className="sf-note">{unit.write.modelZh}</p>
+        </div>
+      </div>
+      <LinePlayer lines={[unit.write.model]} accent={accent} speeds={[0.75, 1, 1.15]} />
+    </section>}
   </>;
 }
 
@@ -482,6 +625,8 @@ export function ReviewStep({ unit, step = 0, accent, onResult }) {
   const [telexEnabled, setTelexEnabled] = useState(readTelexPref);
   const toggleTelex = next => { setTelexEnabled(next); writeTelexPref(next); };
   const [score, setScore] = useState(null);
+  const diffs = useRef({});
+  const activeField = useRef(null);
   const [items] = useState(() => {
     const turn = list => [0, 1].map(offset => list[(step * 2 + offset) % list.length]);
     return [
@@ -490,10 +635,19 @@ export function ReviewStep({ unit, step = 0, accent, onResult }) {
       ...unit.fixes.map(fix => ({ type: 'fix', model: fix.right, prompt: fix.wrong, label: '改成正確的句子' })),
     ];
   });
-  const [count, add] = useScores(items.length, value => { setScore(value); onResult(value); });
+  const [count, add] = useScores(items.length, value => {
+    const summary = summarizeDiff(Object.values(diffs.current));
+    setScore(value);
+    onResult(value, summary);
+  });
   return <>
     <p>不看課文，直接回想。平均 {percent(PASS)} 以上，下一次複習會隔得更久（1 → 3 → 7 → 21 → 60 天）。</p>
-    {items.map((item, index) => <TypedItem key={index} label={item.label} model={item.model} telexEnabled={telexEnabled} onToggleTelex={toggleTelex} onScore={res => add(index, res.score)}>
+    <VietTelexBar enabled={telexEnabled} onToggle={toggleTelex}
+      onInsertChar={ch => activeField.current?.insert(ch)}
+      onApplyTone={key => activeField.current?.tone(key)} />
+    {items.map((item, index) => <TypedItem key={index} label={item.label} model={item.model} telexEnabled={telexEnabled}
+      onRegisterActive={api => { activeField.current = api; }}
+      onScore={res => { diffs.current[index] = res; add(index, res.score); }}>
       {item.type === 'listen' ? <LinePlayer lines={[item.model]} accent={accent} /> : <p lang={item.type === 'fix' ? 'vi' : undefined}><strong>{item.prompt}</strong></p>}
     </TypedItem>)}
     {score === null ? <p className="sf-note">已完成 {count} / {items.length} 題</p>
@@ -503,26 +657,36 @@ export function ReviewStep({ unit, step = 0, accent, onResult }) {
 
 export function PlacementStep({ items, accent, onDone }) {
   const [index, setIndex] = useState(0);
-  const [missed, setMissed] = useState(false);
+  const [stageMisses, setStageMisses] = useState(0);
   const [answered, setAnswered] = useState(false);
+  const history = useRef([]);
   const item = items[index];
   const last = index === items.length - 1;
   const stageEnd = last || items[index + 1].stage !== item.stage;
   const options = [...item.options.slice(index % 3), ...item.options.slice(0, index % 3), '不確定'];
+  const stopHere = stageEnd && stageMisses >= 2;
   const next = () => {
-    if (stageEnd && missed) onDone(item.stage);
-    else if (last) onDone('c2');
-    else { setIndex(index + 1); setAnswered(false); if (stageEnd) setMissed(false); }
+    if (stopHere) onDone(buildPlacementReport(item.stage, history.current));
+    else if (last) onDone(buildPlacementReport('c2', history.current));
+    else {
+      setIndex(index + 1);
+      setAnswered(false);
+      if (stageEnd) setStageMisses(0);
+    }
   };
   return <>
-    <p>最多 {items.length} 題，由淺入深（入門前 → C2）。不會就選「不確定」，遇到不穩的階段就停。</p>
-    <p className="sf-note">目前題目階段：{STAGE_BY_ID[item.stage].cefr}・{STAGE_BY_ID[item.stage].name}（第 {index + 1} / {items.length} 題）</p>
+    <p>最多 {items.length} 題（每階段涵蓋聽力、閱讀、語法語用 3 題）。不會就選「不確定」；單一階段答對 2 題以上即晉級，遇到不穩的階段會自動定位起點並產生三軸能力報告。</p>
+    <p className="sf-note">目前題目：{STAGE_BY_ID[item.stage].cefr}・{STAGE_BY_ID[item.stage].name}・{PLACEMENT_KIND_LABEL[item.kind] || '綜合'}（第 {index + 1} / {items.length} 題）</p>
     <progress max={items.length} value={index} aria-label="檢測進度" />
     <div key={index}>
       {item.kind === 'listen' && <LinePlayer lines={[item.vi]} accent={accent} />}
-      <Choice item={{ ...item, options, answer: item.options[0] }} onAnswer={ok => { setAnswered(true); if (!ok) setMissed(true); }} />
+      <Choice item={{ ...item, options, answer: item.options[0] }} onAnswer={ok => {
+        history.current.push({ stage: item.stage, kind: item.kind, ok });
+        setAnswered(true);
+        if (!ok) setStageMisses(count => count + 1);
+      }} />
       {answered && item.kind === 'listen' && <p lang="vi">{item.vi}</p>}
     </div>
-    {answered && <button type="button" className="sf-primary" onClick={next}><Play size={16} aria-hidden="true" />{stageEnd && missed || last ? '看結果' : '下一題'}</button>}
+    {answered && <button type="button" className="sf-primary" onClick={next}><Play size={16} aria-hidden="true" />{stopHere || last ? '看檢測報告' : '下一題'}</button>}
   </>;
 }

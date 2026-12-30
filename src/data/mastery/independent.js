@@ -61,6 +61,37 @@ x Đến khi đi học xa, tôi hiểu mới. | Mãi đến khi đi học xa, t�
 x Theo tôi nghĩ, xe buýt là an toàn. | Theo tôi, xe buýt an toàn. | theo tôi 與 tôi nghĩ 擇一；形容詞不加 là。
 x Xe buýt vừa rẻ và an toàn. | Xe buýt vừa rẻ vừa an toàn. | vừa … vừa … 成對使用。
 
+# b1-work|談談我的工作與計畫|Công việc và kế hoạch|m
+= Hiện nay, tôi làm việc tại một công ty sản xuất linh kiện điện tử ở Đài Loan. | 目前我在台灣一家電子零組件製造公司工作。
+=* Tôi phụ trách quản lý đơn hàng và phối hợp tiến độ với các đối tác tại Việt Nam. | 我負責訂單管理，並與越南的合作夥伴協調進度。
+= Công việc này đòi hỏi sự cẩn thận, vì chỉ một sai sót nhỏ cũng có thể làm chậm cả lô hàng. | 這份工作需要細心，因為只要一個小疏漏，就可能拖慢整批貨。
+=* Điều tôi thích nhất là mỗi tuần đều được trao đổi trực tiếp với đồng nghiệp ở nhiều bộ phận. | 我最喜歡的是每週都能直接與不同部門的同事交流。
+= Tuy nhiên, khó khăn lớn nhất trước đây là rào cản ngôn ngữ khi bàn về chi tiết kỹ thuật. | 不過過去最大的困難，是在討論技術細節時的語言隔閡。
+= Nhờ kiên trì học tiếng Việt mỗi tối, bây giờ tôi đã hiểu được phần lớn nội dung cuộc họp. | 靠著每晚持續學越南語，現在我已經能聽懂會議的大部分內容。
+=* Trong năm tới, mục tiêu của tôi là có thể tự chủ trì buổi họp ngắn bằng tiếng Việt. | 未來一年，我的目標是能親自用越南語主持簡短會議。
+= Tôi tin rằng đầu tư vào ngôn ngữ luôn mang lại cơ hội lâu dài. | 我相信投資在語言上，永遠會帶來長遠的機會。
++ phụ trách | 負責（某業務或職務） | 漢越詞「負責」，職場自我介紹核心動詞
++ phối hợp tiến độ | 協調進度 | phối hợp（配合協調）極常用於跨部門溝通
++ đòi hỏi | 要求、需要（某種條件或特質） | 比 cần 更具職場正式感
++ rào cản ngôn ngữ | 語言隔閡／障礙 | rào cản 原指柵欄、障礙
++ chủ trì buổi họp | 主持會議 | chủ trì（主持）
+! 職場自我介紹的 B1 四段骨架
+- 現職與職責（hiện nay … phụ trách …）→ 成就感與挑戰（điều tôi thích nhất … tuy nhiên khó khăn lớn nhất …）→ 克服做法（nhờ … bây giờ …）→ 未來目標（trong năm tới, mục tiêu của tôi là …）。
+- 區分 công việc（工作內容／職業）、làm việc（動詞：上班工作）與 công tác（正式出差或公務派遣），不要把漢越詞 công tác 誤當成日常上班。
+- dùng nhờ ＋原因 表示「多虧、靠著（正面結果）」，與 vì（中性原因）和 do（常帶負面原因）做出語感區隔。
+? Tác giả phụ trách công việc gì? | Quản lý đơn hàng và phối hợp tiến độ với đối tác | Thiết kế trang web cho khách hàng | Dạy tiếng Việt cho nhân viên mới | phụ trách quản lý đơn hàng và phối hợp tiến độ。
+? Vì sao tác giả dùng từ “nhờ” trong câu thứ sáu? | Vì việc học tiếng Việt đem lại kết quả tích cực | Vì tác giả muốn phàn nàn | Vì đó là giả định chưa xảy ra | nhờ 用來引出帶來正面成果的原因。
+? Mục tiêu trong năm tới của tác giả là gì? | Tự chủ trì buổi họp ngắn bằng tiếng Việt | Chuyển sang làm việc tự do | Mở một quán cà phê tại Việt Nam | mục tiêu của tôi là có thể tự chủ trì buổi họp ngắn bằng tiếng Việt。
+> Giới thiệu công việc và kế hoạch năm tới của bạn trong hai phút.（用兩分鐘介紹你的工作、最大挑戰與明年目標） | hiện nay tôi làm việc tại… / phụ trách / đòi hỏi / khó khăn lớn nhất / nhờ… / mục tiêu của tôi
+< 寫一段約 100 字的職場或學業自我介紹：說明目前角色、負責項目、一個挑戰、你的做法與未來一年的目標。 | 85 | Hiện nay, tôi làm việc trong bộ phận tiếp thị của một công ty thương mại tại Đài Bắc. Tôi phụ trách lập kế hoạch quảng bá và phối hợp với nhóm thiết kế để hoàn thành chiến dịch đúng hạn. Công việc này đòi hỏi khả năng giao tiếp rõ ràng và xử lý tình huống nhanh. Tuy nhiên, khó khăn lớn nhất của tôi là làm việc với khách hàng Việt Nam qua điện thoại. Nhờ luyện nghe và ghi chép mỗi ngày, tôi đã tự tin hơn nhiều. Trong năm tới, mục tiêu của tôi là phụ trách trực tiếp một dự án mở rộng sang thị trường Thành phố Hồ Chí Minh. | 目前我在台北一家貿易公司的行銷部工作。我負責規劃推廣方案，並與設計團隊協調如期完成活動。這份工作需要清楚溝通與快速應變。不過我最大的困難是透過電話與越南客戶溝通。靠著每天練聽與記錄，我已更有自信。未來一年，我的目標是直接負責一項拓展胡志明市市場的專案。
+~ 說明目前工作或角色 | hiện nay|làm việc|học tại
+~ 用 phụ trách 說明職責 | phụ trách
+~ 提到一個困難或轉折 | tuy nhiên|khó khăn|nhưng
+~ 用 nhờ 說明正面改善 | nhờ
+~ 說明未來目標 | mục tiêu|kế hoạch|năm tới
+x Tôi đi công tác ở văn phòng mỗi ngày từ thứ hai đến thứ sáu. (一般上班) | Tôi đi làm ở văn phòng mỗi ngày từ thứ hai đến thứ sáu. | 日常上班用 đi làm 或 làm việc；công tác 是「出差／公務派遣」。
+x Vì kiên trì học, công việc của tôi là tiến bộ nhiều. | Nhờ kiên trì học, công việc của tôi tiến bộ nhiều. | 正面因果優先用 nhờ；動詞 tiến bộ 前不加 là。
+
 # b1-complaint|客訴與解決|Khiếu nại lịch sự|f
 = Kính gửi bộ phận chăm sóc khách hàng, | 客服部門您好：
 =* Ngày 5 tháng 3, tôi đã đặt mua một chiếc nồi cơm điện trên trang web của quý công ty. | 3 月 5 日，我在貴公司網站訂購了一個電子鍋。
@@ -215,6 +246,37 @@ x Trận mưa khiến cho nhiều đường được ngập. | Trận mưa khi�
 ~ 留更正餘地 | nếu có|báo lại
 x Em đề xuất bạn phải giao hai đợt. | Em đề xuất giao làm hai đợt. | đề xuất 後直接接方案，不加 phải，也不用 bạn 稱呼客戶。
 x Bên em sẽ chịu, điều kiện là với anh xác nhận. | Bên em sẽ chịu, với điều kiện anh xác nhận. | với điều kiện＋句子。
+
+# b2-feedback|會議檢討與建設性回饋|Góp ý trong công việc|e
+= A: Cảm ơn mọi người đã nỗ lực hoàn thành đợt giao hàng tuần trước. | 謝謝大家上週努力完成這批出貨。
+=* A: Tuy nhiên, hôm nay mình cần cùng nhau nhìn lại lỗi đóng gói ở hai thùng cuối. | 不過今天我們需要一起回顧最後兩箱的包裝疏失。
+= B: Dạ, phần đó là do hôm đó tăng ca gấp nên tổ em kiểm tra chưa kỹ ạ. | 是的，那部分是因為當天加班很趕，我們組沒有檢查仔細。
+=* A: Anh hiểu áp lực tiến độ hôm ấy. Đây không phải lỗi của riêng ai, mà quy trình kiểm tra cuối cần rõ ràng hơn. | 我理解那天的進度壓力。這不是任何一個人的錯，而是最終檢驗流程需要更明確。
+= B: Vậy theo anh, từ đợt sau mình nên bổ sung bước nào để tránh lặp lại ạ? | 那依您看，從下一批開始我們應該補哪一步，避免重演呢？
+=* A: Mình nên áp dụng bảng kiểm hai người ký xác nhận trước khi niêm phong thùng. | 我們應該導入雙人簽核檢核表，在封箱前確認。
+= B: Em thấy cách đó hợp lý, có điều nếu thêm bước ký thì cần thêm khoảng mười phút mỗi lô. | 我覺得這個做法合理，只是多一個簽核步驟，每批大概要多十分鐘。
+= A: Hợp lý. Mình sẽ tính luôn mười phút đó vào lịch sản xuất, rồi cuối tháng rút kinh nghiệm tiếp nhé. | 合理。我們就把那十分鐘直接排進生產排程，月底再一起檢討改進。
++ nhìn lại | 回顧、檢視 | 比 chỉ trích（指責）溫和得多
++ không phải lỗi của riêng ai | 不是某個人的錯 | 保護對方顏面、把焦點轉回流程的關鍵句
++ quy trình kiểm tra | 檢驗流程 | 職場對事不對人的核心名詞
++ tránh lặp lại | 避免重演 | 專案復盤高頻搭配
++ rút kinh nghiệm | 汲取經驗、檢討改進 | 越南職場最常見的收尾語塊
+! 跨文化職場回饋：先肯定、移向流程、留調整空間
+- 越南職場高度重視面子（giữ thể diện）。直接點名批評容易引發防衛或沉默（tự ái）。
+- 黃金四步：肯定付出（cảm ơn đã nỗ lực…）→ 客觀陳述事實（nhìn lại lỗi…）→ 聚焦流程（không phải lỗi của riêng ai, mà quy trình…）→ 詢問對策並吸收現場限制（theo em nên… / mình sẽ tính luôn…）。
+- 聽到下屬說「Em thấy hợp lý, có điều…」，代表現場有真實執行瓶頸，一定要接住條件一起調整排程。
+? Vì sao A nói “Đây không phải lỗi của riêng ai”? | Để giữ thể diện cho nhóm và tập trung sửa quy trình | Vì A không biết lỗi xảy ra ở đâu | Vì lỗi đó không quan trọng | 把責任導向流程，讓團隊願意坦誠提出改善限制。
+? B nêu ra trở ngại gì đối với đề xuất của A? | Mỗi lô hàng sẽ tốn thêm khoảng mười phút | Nhân viên không biết cách dùng bảng kiểm | Khách hàng không đồng ý niêm phong | cần thêm khoảng mười phút mỗi lô。
+? Cuối cuộc họp, hai bên thống nhất cách xử lý thế nào? | Tính thêm mười phút vào lịch sản xuất và đánh giá lại cuối tháng | Bỏ qua bước kiểm tra để kịp tiến độ | Yêu cầu tổ đóng gói tự tăng ca không tính giờ | tính luôn mười phút đó vào lịch sản xuất, rồi cuối tháng rút kinh nghiệm tiếp。
+> Đóng vai quản lý trong cuộc họp ba phút: góp ý một sự cố giao hàng mà vẫn giữ tinh thần hợp tác của nhóm. | cảm ơn đã nỗ lực / nhìn lại / không phải lỗi của riêng ai / quy trình / tránh lặp lại / rút kinh nghiệm
+< 寫一封約 120 字的專案檢討信給團隊：先肯定努力、說明發生的疏漏、提出兩個流程改進措施，並邀請團隊在週五前回饋執行困難。 | 100 | Chào cả nhóm, Cảm ơn mọi người đã nỗ lực rất nhiều để hoàn thành báo cáo khách hàng tuần qua. Tuy nhiên, chúng ta cần cùng nhìn lại việc gửi nhầm phiên bản bảng giá cũ trong email hôm thứ năm. Đây không phải lỗi của riêng ai, mà do quy trình đặt tên tập tin của nhóm chưa thống nhất. Để tránh lặp lại, tôi đề xuất hai bước: thứ nhất, đặt ngày tháng vào cuối mỗi tập tin; thứ hai, luôn có một người thứ hai kiểm tra chéo trước khi gửi ra ngoài. Nếu cách làm này gây chậm tiến độ ở khâu nào, mọi người hãy góp ý trước chiều thứ sáu để chúng ta điều chỉnh và rút kinh nghiệm cùng nhau. Trân trọng, Minh | 各位夥伴好：謝謝大家上週全力完成客戶報告。不過我們需一起回顧週四信件誤寄舊版報價單一事。這非個人之過，而是團隊檔案命名流程尚未統一。為避免重演，我提議兩步：第一，每份檔案結尾加上日期；第二，對外寄出前固定由第二人交叉核對。若此流程在任何環節造成拖延，請於週五下午前提出建議，讓大家共同調整改進。明 敬上
+~ 先肯定團隊努力 | cảm ơn|nỗ lực|cố gắng
+~ 聚焦流程而非責怪個人 | không phải lỗi|quy trình
+~ 說明避免重演與具體步驟 | tránh lặp lại|đề xuất|thứ nhất
+~ 邀請回饋並給期限 | góp ý|phản hồi|trước
+~ 有檢討改進語塊 | rút kinh nghiệm|điều chỉnh
+x Đây là lỗi của anh hoàn toàn, anh phải rút kinh nghiệm ngay nha! (職場正式回饋) | Đây không phải lỗi của riêng ai, chúng ta cần điều chỉnh quy trình để tránh lặp lại. | 公開檢討避免針對個人與輕率語氣詞 nha，對流程不對人才有建設性。
+x Tôi lo rằng anh ấy sẽ tự ái vì anh ấy rất yêu bản thân. (誤解 tự ái) | Tôi lo rằng anh ấy sẽ tự ái nếu bị góp ý quá thẳng trước mặt mọi người. | tự ái 是「容易傷自尊、見笑轉生氣」，不是中文正面的「自愛」。
 
 # b2-refusal|聽懂沒說出口的拒絕|Lời từ chối khéo|f
 = Khi mới sang Việt Nam, tôi từng mời một đồng nghiệp đi ăn tối. | 剛到越南時，我曾邀一位同事吃晚餐。

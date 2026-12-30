@@ -1,10 +1,12 @@
 import React from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Briefcase, Coffee, Compass, Film, Mic, RotateCcw } from 'lucide-react';
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Briefcase, Coffee, Compass, Film, Headphones, Layers3, Mic, RotateCcw,
+} from 'lucide-react';
 import { LEARNING_GOALS } from '../data/conversationJourney';
 import { LIFE_EPISODES } from '../data/vietnameseVideoSeries';
 import { formatJourneyDue, loadJourneyPlan } from '../services/conversationJourney';
 import { SKILL_NAMES } from '../data/mastery/stages';
-import { loadMastery, masteryOverview } from '../services/masteryEngine';
+import { collectSiteLearningState } from '../services/unifiedLearningHub';
 import '../styles/conversation-journey.css';
 
 const goalIcons = { daily: Coffee, travel: Compass, work: Briefcase };
@@ -15,8 +17,10 @@ const nextLabels = {
 export default function JourneyHome({ goalId, onSelectGoal, onOpenSession, onNavigate, goalSaved }) {
   const { goal, scenes, next, nextKind, transferred, firstTry, due } = loadJourneyPlan(goalId);
   const openNext = () => onOpenSession(next?.scene.id, next ? 'practice' : 'review');
+  const go = (tab, dest) => onNavigate?.(tab, dest);
   const [first, second, third, fourth] = scenes.map(item => item.scene);
-  const course = masteryOverview(loadMastery());
+  const site = collectSiteLearningState();
+  const course = site.mastery;
   const plan = [
     [first.title, first.id, 'practice'],
     [second.title, second.id, 'practice'],
@@ -25,6 +29,13 @@ export default function JourneyHome({ goalId, onSelectGoal, onOpenSession, onNav
     ['換一個詞，再造一句', third.id, 'patterns'],
     [fourth.title, fourth.id, 'practice'],
     ['遮住範例，回想一輪', null, 'review'],
+  ];
+
+  const companionTracks = [
+    { id: 'sentences', icon: Layers3, title: '越語短句練習', meta: site.moduleProgress.sentences, desc: '30 核心句型＋300 生活句' },
+    { id: 'listen', icon: Headphones, title: '越語隨身聽', meta: site.moduleProgress.listen, desc: '48 堂雙語／盲聽微課＋MP3' },
+    { id: 'dialogvideo', icon: Film, title: '會話影片 2.0', meta: `${LIFE_EPISODES.length} 集系列`, desc: '從接機點餐到報價與交期' },
+    { id: 'library', icon: BookOpen, title: '全站 27 項教材指南', meta: '分級＋3 步練法', desc: '發音、詞卡、歌曲、商務一次整合' },
   ];
 
   return (
@@ -58,21 +69,51 @@ export default function JourneyHome({ goalId, onSelectGoal, onOpenSession, onNav
       <section className="journey-section journey-panel journey-roadmap" aria-labelledby="journey-roadmap-title">
         <div className="journey-section-header"><div>
           <h2 id="journey-roadmap-title">從零到近母語，一條路走到底</h2>
-          <p>七個階段、28 個聽說讀寫主線單元，搭配台灣華語者專屬學習資料方案、漢越假朋友避坑與個人化週課表。</p>
+          <p>七個階段、{course.total} 個聽說讀寫主線單元，串聯全站教材、漢越假朋友自測、南北越詞庫與個人化週課表。</p>
         </div></div>
         <ol>{course.stages.map(({ stage, done, complete }) => <li key={stage.id} aria-current={stage.id === course.current.id ? 'step' : undefined}>
-          <button type="button" className="journey-stage-btn" onClick={() => onNavigate('mastery', { unit: stage.units[0].id, view: 'listen' })}>
-            <strong>{stage.name}</strong><span>{stage.cefr}</span><small>{complete ? '已達成' : `${done} / 4 單元`}</small>
+          <button type="button" className="journey-stage-btn" onClick={() => go('mastery', { unit: stage.units[0].id, view: 'listen' })}>
+            <strong>{stage.name}</strong><span>{stage.cefr}</span><small>{complete ? '已達成' : `${done} / ${stage.units.length} 單元`}</small>
           </button>
         </li>)}</ol>
         <div className="journey-actions">
-          {course.unit && <button type="button" className="journey-button journey-primary" onClick={() => onNavigate('mastery', { unit: course.unit.id, view: course.skill })}>
+          {course.unit && <button type="button" className="journey-button journey-primary" onClick={() => go('mastery', { unit: course.unit.id, view: course.skill })}>
             {course.started ? `繼續：${course.unit.title}・${SKILL_NAMES[course.skill]}` : '從零開始'} <ArrowRight size={18} aria-hidden="true" /></button>}
-          <button type="button" className="journey-button journey-outline" onClick={() => onNavigate('mastery', { view: 'materials' })}>學習資料方案</button>
-          <button type="button" className="journey-button journey-outline" onClick={() => onNavigate('mastery', { view: 'planner' })}>個人化母語計畫</button>
-          {!course.started && <button type="button" className="journey-button journey-outline" onClick={() => onNavigate('mastery', { view: 'placement' })}>我學過，先檢測程度</button>}
-          {course.due.length > 0 && <button type="button" className="journey-button journey-outline" onClick={() => onNavigate('mastery', { unit: course.due[0].id, view: 'review' })}>複習到期 {course.due.length} 單元</button>}
-          <button type="button" className="journey-text-link" onClick={() => onNavigate('mastery', { view: 'playbook' })}>台灣華語母語攻略 <ArrowUpRight size={16} aria-hidden="true" /></button>
+          <button type="button" className="journey-button journey-outline" onClick={() => go('mastery', { view: 'materials' })}>學習資料方案</button>
+          <button type="button" className="journey-button journey-outline" onClick={() => go('mastery', { view: 'planner' })}>個人化週課表</button>
+          {!course.started && <button type="button" className="journey-button journey-outline" onClick={() => go('mastery', { view: 'placement' })}>三軸程度檢測</button>}
+          <button type="button" className="journey-text-link" onClick={() => go('mastery', { view: 'playbook' })}>台灣華語母語攻略 <ArrowUpRight size={16} aria-hidden="true" /></button>
+        </div>
+      </section>
+
+      {/* Consolidated All-Materials Command Hub (replaces 3 scattered callout banners) */}
+      <section className="journey-section journey-panel journey-hub-grid-section" aria-labelledby="journey-hub-title">
+        <div className="journey-section-header"><div>
+          <h2 id="journey-hub-title">全站教材協同與到期複習</h2>
+          <p>{site.totalDue > 0 ? `全站目前共有 ${site.totalDue} 項到期複習，建議先清空再推進新進度。` : '所有教材皆已標註適用階段、完整 3 步練法與主線銜接，隨時搭配補強聽說讀寫。'}</p>
+        </div></div>
+        {site.dueQueue.length > 0 && (
+          <div className="journey-due-strip" role="region" aria-label="全站到期複習清單">
+            {site.dueQueue.map(item => (
+              <button type="button" key={item.id} className="journey-button journey-outline" onClick={() => go(item.tab, item.destination)}>
+                <RotateCcw size={15} aria-hidden="true" />
+                <span>{item.label}（{item.count} {item.unitText}）</span>
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="journey-companion-grid">
+          {companionTracks.map(({ id, icon: Icon, title, meta, desc }) => (
+            <button type="button" key={id} className="journey-companion-card" onClick={() => go(id)}>
+              <span className="journey-goal-icon"><Icon size={20} aria-hidden="true" /></span>
+              <div>
+                <strong>{title}</strong>
+                <small>{desc}</small>
+                <span className="journey-meta-pill">{meta}</span>
+              </div>
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          ))}
         </div>
       </section>
 
@@ -91,18 +132,6 @@ export default function JourneyHome({ goalId, onSelectGoal, onOpenSession, onNav
           })}
         </div>
         {goalSaved === false && <p role="status" className="journey-notice">這個瀏覽器目前無法儲存目標，本次仍可練習。</p>}
-      </section>
-
-      <section className="journey-video-callout journey-panel" aria-label="越語短句練習">
-        <span className="journey-goal-icon"><BookOpen size={24} aria-hidden="true" /></span>
-        <div><h2>越語短句練習</h2><p>30 個核心句型、300 句生活越語。依每天的時間安排聽、說與複習。</p></div>
-        <button type="button" className="journey-button journey-outline" onClick={() => onNavigate('sentences')}>打開短句課程 <ArrowRight size={17} aria-hidden="true" /></button>
-      </section>
-
-      <section className="journey-video-callout journey-panel" aria-label="越文學習 Version 2.0">
-        <span className="journey-goal-icon"><Film size={24} aria-hidden="true" /></span>
-        <div><h2>越文學習 Version 2.0</h2><p>{LIFE_EPISODES.length} 集生活會話，從接機、點餐到報價與交期。</p></div>
-        <button type="button" className="journey-button journey-outline" onClick={() => onNavigate('dialogvideo')}>查看影片系列 <ArrowRight size={17} aria-hidden="true" /></button>
       </section>
 
       <section className="journey-section journey-plan" aria-labelledby="journey-plan-title">
@@ -132,14 +161,8 @@ export default function JourneyHome({ goalId, onSelectGoal, onOpenSession, onNav
             {scenes.filter(item => item.review).map(({ scene, review }) => <li key={scene.id}><span>{scene.title}</span><span>{formatJourneyDue(review.due)}</span></li>)}
           </ul>
           <button type="button" className="journey-button journey-outline" onClick={() => onOpenSession(null, 'review')}><RotateCcw size={17} aria-hidden="true" />查看複習</button>
-          {transferred === scenes.length && <button type="button" className="journey-text-link" onClick={() => onNavigate(goal.mentor)}>挑戰更長的對話 <ArrowUpRight size={17} aria-hidden="true" /></button>}
+          {transferred === scenes.length && <button type="button" className="journey-text-link" onClick={() => go(goal.mentor)}>挑戰更長的對話 <ArrowUpRight size={17} aria-hidden="true" /></button>}
         </aside>
-      </section>
-
-      <section className="journey-library-callout" aria-label="教材庫">
-        <BookOpen size={26} aria-hidden="true" />
-        <div><h2>想多聽、多讀一點？</h2><p>會話、發音、歌曲和字詞都可以依主題找。</p></div>
-        <button type="button" className="journey-button journey-outline" onClick={() => onNavigate('library')}>瀏覽教材庫 <ArrowRight size={17} aria-hidden="true" /></button>
       </section>
     </div>
   );

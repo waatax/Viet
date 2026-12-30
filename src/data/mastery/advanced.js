@@ -65,6 +65,38 @@ x Các nền tảng giữ chân người dùng lâu càng tốt càng. | Các n�
 x Đề nghị các bạn cư dân dùng thang bộ nhé. (公告) | Đề nghị quý cư dân sử dụng thang bộ. | 公文用 quý cư dân、sử dụng，不加 nhé。
 x Thông báo này có hiệu lực từ kể ngày ký. | Thông báo này có hiệu lực kể từ ngày ký. | 固定語序 kể từ ngày。
 
+# c1-contract|看懂合約條款與責任界線|Đọc điều khoản hợp đồng|f
+= (Điều khoản mô phỏng) Hợp đồng này có hiệu lực kể từ ngày ký và kéo dài trong thời hạn mười hai tháng. | （模擬條款）本合約自簽署日起生效，有效期間為十二個月。
+=* Trong trường hợp một trong hai bên muốn chấm dứt hợp đồng trước thời hạn, bên đó phải thông báo bằng văn bản trước ít nhất ba mươi ngày. | 若任一方欲提前終止合約，須至少於三十日前以書面通知對方。
+= Bên cung cấp có nghĩa vụ bảo mật toàn bộ thông tin kỹ thuật và dữ liệu khách hàng trong suốt thời gian hợp tác. | 供應方於合作期間對所有技術資訊與客戶資料負有保密義務。
+=* Nếu việc giao hàng bị chậm trễ do lỗi chủ quan của bên cung cấp, mức phạt vi phạm là 0,5% giá trị đơn hàng cho mỗi ngày chậm, nhưng tối đa không quá 8%. | 若因供應方自身疏失導致交貨延遲，違約金為每延遲一日按訂單金額之 0.5% 計，但上限不超過 8%。
+= Các bên được miễn trách nhiệm bồi thường trong trường hợp xảy ra sự kiện bất khả kháng như thiên tai hoặc dịch bệnh. | 若遇天災或疫情等不可抗力事件，雙方免除賠償責任。
+=* Tuy nhiên, bên bị ảnh hưởng phải thông báo trong vòng bảy mươi hai giờ kể từ khi sự kiện phát sinh. | 然而，受影響一方須於事件發生起七十二小時內通知對方。
+= Mọi tranh chấp phát sinh trước hết sẽ được giải quyết thông qua thương lượng trên tinh thần thiện chí. | 一切衍生爭議應優先本於誠信精神透過協商解決。
+= Nếu không đạt được thỏa thuận, vụ việc sẽ được đưa ra trung tâm trọng tài thương mại có thẩm quyền. | 若未能達成協議，案件將提交具管轄權之商務仲裁中心。
++ chấm dứt trước thời hạn | 提前終止（合約） | 合約解約條款核心動詞
++ thông báo bằng văn bản | 以書面通知 | 口頭通知往往不具法律效力
++ nghĩa vụ bảo mật | 保密義務 | 對應 NDA 條款
++ lỗi chủ quan / bất khả kháng | 自身可歸責疏失／不可抗力 | 合約界定賠償責任的兩大對照概念
++ mức phạt vi phạm | 違約金標準 | 留意小數逗號（0,5%）與上限（tối đa）
++ thương lượng trên tinh thần thiện chí | 本於誠信協商 | 爭議解決條款固定用語
+! 閱讀越南商業合約的四個掃描點
+- 門檻數字與時間窗：trước ít nhất 30 ngày、tối đa không quá 8%、trong vòng 72 giờ——漏看一個上限或通知期限就可能喪失免責權。
+- 責任邊界詞：lỗi chủ quan（自身疏失，須賠）對照 bất khả kháng（不可抗力，免責），以及 miễn trách nhiệm（免責）。注意 chủ quan 在越語常帶「疏忽大意、可歸責於己」的實務語意。
+- 方式限定：bằng văn bản（以書面）表示只打電話或口頭告知不算數。實務簽約前務必由合格律師審閱，本課文僅作語言結構訓練。
+? Trong trường hợp gặp thiên tai, bên cung cấp có tự động được miễn trách nhiệm mãi không? | Không, vẫn phải thông báo trong vòng 72 giờ kể từ khi sự kiện phát sinh | Có, không cần làm bất kỳ thủ tục nào | Không, vẫn phải chịu phạt 8% giá trị đơn hàng | 免責附帶通知義務：phải thông báo trong vòng 72 giờ。
+? Mức phạt chậm giao hàng được giới hạn ở mức nào? | Tối đa không quá 8% giá trị đơn hàng | Không có giới hạn tối đa | Cố định 0,5% cho toàn bộ hợp đồng | 每日 0,5%，但設有上限 tối đa không quá 8%。
+? Khi có tranh chấp, bước đầu tiên hai bên phải làm là gì? | Thương lượng trên tinh thần thiện chí | Kiện thẳng ra tòa án ngay lập tức | Đơn phương chấm dứt hợp đồng không cần báo trước | trước hết sẽ được giải quyết thông qua thương lượng。
+> Giải thích bốn điều khoản chính của hợp đồng này cho sếp bằng lời nói súc tích trong ba phút, nhấn mạnh hai rủi ro cần lưu ý. | chấm dứt trước thời hạn / bằng văn bản / mức phạt tối đa / bất khả kháng / trong vòng 72 giờ / rủi ro
+< 寫一份約 130 字的合約重點摘要給主管：濃縮提前解約條件、違約金上限、不可抗力免責門檻，並提出一項建議修改的條款。 | 110 | Kính gửi anh Tuấn, Em xin tóm tắt các điểm chính cần lưu ý trong dự thảo hợp đồng dịch vụ với đối tác. Thứ nhất, hợp đồng có thời hạn mười hai tháng; nếu muốn chấm dứt trước thời hạn, mỗi bên phải thông báo bằng văn bản trước ít nhất ba mươi ngày. Thứ hai, mức phạt chậm tiến độ do lỗi chủ quan là 0,5% mỗi ngày và tối đa không quá 8% giá trị đơn hàng. Thứ ba, dù có điều khoản miễn trách nhiệm khi xảy ra sự kiện bất khả kháng, bên bị ảnh hưởng vẫn phải báo trong vòng bảy mươi hai giờ. Theo em, thời hạn bảy mươi hai giờ hơi gấp nếu xảy ra thiên tai lớn; em đề xuất đàm phán nâng lên năm ngày làm việc trước khi ký kết. Trân trọng, Linh | 俊先生您好：謹摘要合作服務合約草案重點。第一，合約期十二個月，欲提前終止須至少三十日前書面通知。第二，因自身疏失延遲之違約金為每日 0.5%，上限不超過訂單額 8%。第三，雖有不可抗力免責條款，受影響方仍須於七十二小時內通知。依我看，若遇重大天災，七十二小時略顯緊迫，建議簽署前協商延長為五個工作日。玲 敬上
+~ 說明解約或書面通知 | chấm dứt|bằng văn bản
+~ 說明違約金或上限 | phạt|tối đa|không quá
+~ 提及不可抗力或免責 | bất khả kháng|miễn trách nhiệm
+~ 提出具體修改建議 | đề xuất|kiến nghị|nên đàm phán|điều chỉnh
+~ 正式報告收尾 | trân trọng
+x Nếu muốn hủy hợp đồng, chỉ cần nhắn tin báo trước nhé. (正式條款摘要) | Nếu muốn chấm dứt hợp đồng trước thời hạn, bên liên quan phải thông báo bằng văn bản. | 合約正式語域用 chấm dứt hợp đồng 與 thông báo bằng văn bản，不口語化。
+x Mức phạt chậm giao hàng là tối đa nhất 8%. | Mức phạt chậm giao hàng tối đa không quá 8%. | tối đa 本身已是「上限最高」，不再疊加 nhất。
+
 # c1-register|漢越詞與純越詞的選擇|Từ Hán Việt và từ thuần Việt|f
 = Người học nói tiếng Hoa có một lợi thế lớn: vốn từ Hán Việt. | 說華語的學習者有一大優勢：漢越詞的底子。
 =* Chỉ cần nắm quy luật âm, họ có thể đoán nghĩa của hàng nghìn từ. | 只要掌握語音規律，就能猜出上千個詞的意思。
@@ -226,6 +258,39 @@ x Dạ, thưa giám đốc, tui hổng biết nghen. (正式會議) | Dạ, thư
 ~ 有轉折收尾 | rồi|cuối cùng|thế là
 x Nước đến chân mới chạy. | Nước đến chân mới nhảy. | 俗語用字固定，是 nhảy（跳）。
 x Chín ý mười người. | Chín người mười ý. | 順序固定：九個人，十個意見。
+
+# c2-debate|深度對談：傳統與現代的拉鋸|Đối thoại sâu: Giữ hay đổi?|d
+= A: Nhiều người than rằng giới trẻ bây giờ ngày càng xa rời nếp sống truyền thống. Anh có thấy như vậy không? | 很多人感嘆現在年輕人離傳統生活愈來愈遠。你也這樣覺得嗎？
+=* B: Tôi hiểu cảm giác đó, song nói “xa rời” thì e rằng hơi cực đoan. | 我理解那種感受，但說「遠離」恐怕有點極端。
+= A: Khoan đã, chẳng phải nhiều phong tục Tết giờ đã bị giản lược đi rất nhiều sao? | 等等，難道現在很多過年習俗不是被簡化很多了嗎？
+=* B: Có lẽ tôi diễn đạt chưa rõ; ý tôi không phải là không có gì thay đổi, mà là ta hay đánh đồng “hình thức” với “cốt lõi”. | 也許我表達得不夠清楚；我的意思不是沒有改變，而是我們常把「形式」和「核心」混為一談。
+= A: Nghĩa là theo anh, đổi cách làm nhưng giữ được tinh thần thì vẫn đáng quý? | 意思是依你看，改變做法但保住精神，依然可貴？
+=* B: Đúng vậy. Một gia đình không tự gói bánh chưng nữa nhưng vẫn dành trọn ba ngày sum họp thì truyền thống đâu hề biến mất. | 沒錯。一個家庭不再自己包方粽，但仍花整整三天團聚，傳統哪裡有消失呢？
+= A: Đặt trong bối cảnh nhịp sống đô thị bây giờ, góc nhìn ấy quả thật bớt nặng nề hơn hẳn. | 放在當今都市生活節奏的脈絡下，那種視角確實輕鬆許多。
+= B: Dù vậy, tôi cũng không phủ nhận rằng nếu bỏ hết nghi thức thì ký ức chung sẽ phai dần; giữ hay đổi rốt cuộc vẫn là bài toán cân bằng. | 儘管如此，我也不否認如果把儀式全丟掉，共同記憶會慢慢淡去；守或變終究還是平衡的課題。
++ e rằng hơi cực đoan | 恐怕有點極端 | 禮貌質疑對方說法過頭的高階語塊
++ khoan đã | 等等、先慢著 | 訪談中自然切入追問的標記
++ diễn đạt chưa rõ | 表達得不夠清楚 | 即時修補誤解時，先承接表達責任的高情商起手式
++ đánh đồng A với B | 把 A 與 B 混為一談 | 深度思辨最銳利的拆解動詞
++ đâu hề | 哪裡曾、根本沒有 | 反詰語氣，比 không 更具說服力與節奏
++ bài toán cân bằng | 平衡的課題／難題 | 評論與訪談高頻隱喻
+! C2 雙向思辨與修補誤解的四個高階招式
+- 拆解前提而不攻擊對方：Tôi hiểu …, song nói “…” thì e rằng hơi cực đoan。先同理情緒，再精準收窄字眼。
+- 即時修補誤解公式：Có lẽ tôi diễn đạt chưa rõ; ý tôi không phải là X, mà là Y。把摩擦轉化為概念釐清。
+- 區分概念層次（đánh đồng）：找出對方混為一談的兩件事（如 hình thức vs. cốt lõi），論述立刻拉開深度。
+- 主動收回極端：Dù vậy, tôi cũng không phủ nhận rằng … 在收尾時為反方保留合理空間，展現真正母語級思辨成熟度。
+? Khi B nói “ta hay đánh đồng hình thức với cốt lõi”, B muốn chỉ ra điều gì? | Không nên coi sự thay đổi hình thức là sự biến mất của giá trị truyền thống | Hình thức luôn quan trọng hơn tinh thần | Giới trẻ hoàn toàn không quan tâm đến gia đình | B 指出外在做法（如自己包粽）改變，不等於團聚核心消失。
+? Câu “Có lẽ tôi diễn đạt chưa rõ” trong cuộc đối thoại có tác dụng gì? | Làm dịu tranh luận và chủ động làm rõ ý trước khi phản biện | Thừa nhận mình đã sai hoàn toàn | Chuyển sang một chủ đề hoàn toàn khác | 先承接表達責任，讓對方更願意聽接下來的精準界定。
+? Thái độ cuối cùng của B đối với việc giữ nghi thức là gì? | Cân bằng: nghi thức vẫn có vai trò giữ ký ức chung, không nên bỏ sạch | Nên xóa bỏ toàn bộ nghi thức cũ | Không thay đổi bất cứ chi tiết nào | 最後一句承認 nếu bỏ hết nghi thức thì ký ức chung sẽ phai dần，主張平衡。
+> Tham gia đối thoại bốn phút về chủ đề “AI có làm con người lười tư duy hơn không?”: đồng cảm, tách khái niệm bị đánh đồng, tự sửa hiểu lầm và kết bằng sự cân bằng. | e rằng hơi cực đoan / có lẽ tôi diễn đạt chưa rõ / đánh đồng / đâu hề / đặt trong bối cảnh / bài toán cân bằng
+< 寫一段約 150 字的雙人深度對談（A 與 B 至少各三輪），討論「效率至上是否讓人失去人情味」。需包含一次即時澄清誤解與一次概念拆解（đánh đồng）。 | 120 | – A: Nhiều người cho rằng công nghệ khiến con người sống vội và mất dần sự ấm áp giữa người với người. Chị nghĩ sao? – B: Tôi hiểu nỗi băn khoăn ấy, song quy hết cho công nghệ thì e rằng hơi cực đoan. – A: Khoan đã, chẳng phải ai cũng cắm mặt vào màn hình ngay cả khi ngồi chung bàn sao? – B: Có lẽ tôi diễn đạt chưa rõ; ý tôi không phải là hiện tượng đó không tồn tại, mà là ta hay đánh đồng “công cụ” với “lựa chọn của con người”. – A: Nghĩa là theo chị, chính cách ta đặt ranh giới mới quyết định sự gắn kết? – B: Đúng vậy. Đặt trong bối cảnh làm việc phân tán hiện nay, một cuộc gọi video vẫn giúp gia đình xa nhau giữ được hơi ấm; sự quan tâm đâu hề phụ thuộc duy nhất vào khoảng cách. Dù vậy, tôi không phủ nhận rằng nếu thiếu chủ động, tiện lợi rất dễ biến thành thờ ơ — đó vẫn là bài toán cân bằng của mỗi người. | A 與 B 就科技與人情味展開三輪交鋒：B 先同理再指出歸咎科技略顯極端，遭反問後以「也許我表達不清」即時澄清，指出人們常把「工具」與「人的選擇」混為一談，最後在遠距親情的脈絡中點出兩者終究是平衡課題。
+~ 採用雙人對談格式 | A:.*B:|– A:.*– B:
+~ 有委婉質疑極端 | e rằng|cực đoan|chưa hẳn
+~ 有即時修補誤解 | diễn đạt chưa rõ|ý tôi không phải
+~ 有拆解混為一談 | đánh đồng
+~ 結尾回到平衡或承認另一面 | cân bằng|không phủ nhận|dù vậy
+x Ý tôi không phải là phủ nhận, nhưng là muốn phân biệt hai chuyện. | Ý tôi không phải là phủ nhận, mà là muốn phân biệt hai chuyện. | 「不是……而是……」固定用 không phải là … mà là …，不用 nhưng là。
+x Ta hay đánh đồng hình thức và với cốt lõi. | Ta hay đánh đồng hình thức với cốt lõi. | đánh đồng A với B 直接用 với 連接，不加 và。
 
 # c2-voice|為自己的觀點發聲|Tiếng nói của người học|f
 = Thưa quý vị, tôi không sinh ra trong tiếng Việt; tôi bước vào nó khi đã trưởng thành. | 各位來賓，我並非生在越南語裡，而是成年後才走進它。

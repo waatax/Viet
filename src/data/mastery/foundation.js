@@ -72,6 +72,32 @@ x Tôi tên Minh là. | Tôi tên là Minh. | là 放在名字前面。
 x hai mươi một | hai mươi mốt | 21、31、41……的 1 讀 mốt。
 x mười năm (15) | mười lăm | 15 的 5 讀 lăm。mười năm 會被聽成「十年」。
 
+# p0-time|幾點與星期幾|Mấy giờ và thứ mấy|d
+=* A: Xin lỗi, bây giờ mấy giờ rồi ạ? | 不好意思，現在幾點了？
+= B: Bây giờ là tám giờ rưỡi sáng. | 現在是早上八點半。
+=* A: Hôm nay là thứ mấy ạ? | 今天星期幾？
+= B: Hôm nay là thứ tư. Ngày mai là thứ năm. | 今天是星期三。明天是星期四。
+=* A: Chiều thứ sáu em có lớp tiếng Việt lúc hai giờ. | 星期五下午兩點我有越語課。
+= B: Vậy anh hẹn em sáng thứ bảy nhé. | 那我們約星期六早上喔。
++ mấy giờ rồi | 幾點了 | giờ 的 ơ 不圓唇，玄聲低降
++ thứ tư | 星期三 | 越語星期「加一」：thứ hai 星期一、thứ tư 星期三
++ chiều thứ sáu | 星期五下午 | 時段在前、星期在後（由小到大）
++ hẹn em | 約妳 | 搭配時間點使用
+! 越南語的星期與時間順序（由小到大）
+- 星期一到星期六是 thứ hai 到 thứ bảy（數字比中文多 1），星期日是 chủ nhật。星期三常說 thứ tư，星期五說 thứ sáu。
+- 越語時間永遠由「小」排到「大」：tám giờ rưỡi sáng（八點半→早上）、chiều thứ sáu（下午→星期五），和中文完全相反。
+- 注意母音與聲調：thứ（ư 銳聲）、tư（ư 平聲）、giờ（ơ 玄聲）、bảy（問聲）、rưỡi（ươ 跌聲），一口氣練準最關鍵的五個音。
+? 「thứ tư」是星期幾？ | 星期三 | 星期四 | 星期二 | 越語星期從 thứ hai（星期一）開始算，所以 thứ tư 是星期三。
+? 他們最後約在什麼時候？ | 星期六早上 | 星期五下午 | 星期四早上 | sáng thứ bảy 是星期六早上。
+? 哪一個時間詞順序最自然？ | sáng thứ bảy | thứ bảy sáng | bảy thứ sáng | 越語由小到大：先說時段（sáng），再說星期（thứ bảy）。
+> 看手錶說出現在幾點、今天星期幾、明天星期幾，並約一個見面時間。 | bây giờ… giờ / hôm nay là thứ… / ngày mai là thứ… / hẹn… lúc…
+< 寫出三句話：現在幾點、今天與明天星期幾，以及你這週有課或約見面的時間。 | 16 | Bây giờ là chín giờ sáng. Hôm nay là thứ ba, ngày mai là thứ tư. Tối thứ năm tôi học tiếng Việt lúc bảy giờ. | 現在是早上九點。今天星期二，明天星期三。星期四晚上七點我學越南語。
+~ 有問或說幾點 | giờ
+~ 有說到星期 | thứ (hai|ba|tư|năm|sáu|bảy)|chủ nhật
+~ 有今天或明天 | hôm nay|ngày mai
+x Hôm nay buổi sáng tôi đi học. | Sáng hôm nay tôi đi học. | 時間由小到大：先說 sáng（早上），再說 hôm nay（今天）。
+x Thứ tư là ngày thứ tư trong tuần (星期四). | Thứ năm là thứ năm. | 越語星期四是 thứ năm；thứ tư 是星期三。
+
 # p0-finals|點一杯飲料|Ở quán nước|d
 = A: Dạ, anh uống gì ạ? | 請問您要喝什麼？
 =* B: Cho anh một ly nước cam. | 給我一杯柳橙汁。
@@ -152,6 +178,36 @@ x Em ấy hơn tôi cao. | Em ấy cao hơn tôi. | 先說形容詞，再接 hơ
 ~ 用 rồi 或 sau đó 串動作 | rồi|sau đó
 x Tôi học tiếng Việt hai giờ rưỡi tiếng. | Tôi học tiếng Việt hai tiếng rưỡi. | 時長用 tiếng，rưỡi 放最後。
 x Tôi với xe máy đi làm. | Tôi đi làm bằng xe máy. | 交通方式用 bằng，放在動詞後。
+
+# a1-restaurant|在餐廳點餐與結帳|Gọi món và tính tiền|e
+=* A: Em ơi, cho anh gọi món nhé. | 店員，請幫我點餐。
+= B: Dạ, anh muốn dùng món gì ạ? | 您好，請問想點什麼菜？
+=* A: Cho anh một tô phở bò tái và một dĩa gỏi cuốn. | 給我一碗半熟牛肉河粉和一盤生春捲。
+= B: Anh có ăn hành và rau mùi không ạ? | 請問您吃蔥和香菜嗎？
+= A: Phở không hành, ít cay thôi em nhé. | 河粉不要蔥，微辣就好喔。
+= B: Dạ em nhớ rồi. Anh đợi khoảng năm phút ạ. | 好的我記住了。請您稍等約五分鐘。
+=* A: Em ơi, tính tiền giúp anh. Ở đây có chuyển khoản được không? | 店員，麻煩結帳。這裡可以轉帳嗎？
+= B: Dạ hết một trăm hai mươi nghìn. Quán em có mã QR chuyển khoản ạ. | 總共十二萬盾。我們店有 QR 轉帳碼。
++ gọi món | 點餐、點菜 | 進餐廳最先說的一句
++ không hành / ít cay | 不要蔥／微辣 | 客製口味放主體名詞後
++ tính tiền giúp anh | 麻煩幫我結帳 | 南部也常說 thanh toán
++ chuyển khoản | 銀行轉帳／QR 掃碼付款 | 越南餐廳與街邊攤極普及
++ tô phở / dĩa gỏi cuốn | 一碗河粉／一盤生春捲 | 北部多說 bát / đĩa，南部多說 tô / dĩa
+! 點餐客製與付款必備語序
+- 客製條件永遠接在餐點後面：phở bò không hành（不要蔥的牛肉河粉）、cơm rang ít dầu（少油炒飯）。
+- 湯麵、粥、湯在越語用 ăn（吃）或 dùng（享用，較禮貌），不用 uống（喝）：ăn phở、ăn canh。
+- 結帳時說 tính tiền giúp em / anh 比單喊 tiền 禮貌許多；越南掃 QR 轉帳（chuyển khoản）非常普遍，問一句 có chuyển khoản được không 很實用。
+? 客人對河粉有什麼特別要求？ | 不要蔥、微辣 | 多加香菜、大辣 | 不要牛肉 | Phở không hành, ít cay thôi。
+? 這一餐總共多少錢？ | 十二萬盾 | 二十萬盾 | 十萬兩千盾 | một trăm hai mươi nghìn 是 120,000 盾。
+? 客人最後詢問哪種付款方式？ | 轉帳付款 | 刷信用卡 | 付美金 | có chuyển khoản được không 問能否轉帳。
+> 扮演客人從叫服務生、點兩道菜、交代不要香菜或少辣，一路演到結帳。 | em ơi / cho… gọi món / không… / ít cay / tính tiền giúp / chuyển khoản
+< 寫一段六句以上的點餐與結帳對話：點兩道菜、提一個口味要求、問能否轉帳並確認金額。 | 40 | – Em ơi, cho chị gọi món ạ. – Dạ, chị dùng gì ạ? – Cho chị một tô bún chả và một ly trà đá. Bún không cay và ít rau mùi nhé. – Dạ vâng, chị đợi một chút ạ. – Em ơi, tính tiền giúp chị. Chuyển khoản được không em? – Dạ hết tám mươi nghìn, chị quét mã ở đây ạ. | 「店員，我要點餐。」「請問點什麼？」「給我一份烤肉米線和一杯冰茶。米線不要辣、少香菜喔。」「好的請稍等。」「麻煩結帳，可以轉帳嗎？」「總共八萬，請掃這裡的碼。」
+~ 有點餐動作 | gọi món|cho (anh|chị|em|tôi)
+~ 有口味客製要求 | không hành|không cay|ít cay|rau mùi|ít đường|ít đá
+~ 有結帳請求 | tính tiền|thanh toán
+~ 有付款方式或金額 | chuyển khoản|tiền mặt|nghìn
+x Em uống một tô phở bò. | Em ăn một tô phở bò. | 吃河粉、喝湯、喝粥在越語都用 ăn，不用 uống。
+x Cho em không hành một tô phở. | Cho em một tô phở không hành. | 先說數量、單位與菜名，最後才補口味條件。
 
 # a1-market|在市場買水果|Đi chợ mua trái cây|e
 =* A: Cô ơi, xoài này bao nhiêu một ký? | 阿姨，這芒果一公斤多少？
@@ -268,6 +324,36 @@ x Tôi có đi Vũng Tàu rồi chưa? | Bạn đã đi Vũng Tàu chưa? | 問�
 ~ 有條件或預計（nếu／sẽ） | nếu|sẽ
 x Tôi được ốm. | Tôi bị ốm. | 不利的遭遇用 bị。
 x Tôi dị ứng cho tôm. | Tôi bị dị ứng với tôm. | 過敏對象用 với 引出。
+
+# a2-delivery|叫車與接外送電話|Gọi xe và nhận hàng|d
+= B: Alo, anh là tài xế giao hàng. Chị có ở nhà không ạ? | 喂，我是外送員。小姐您在家嗎？
+=* A: Dạ có ạ. Anh đang ở đâu rồi? | 在喔。您現在到哪裡了？
+= B: Anh đang đứng trước cổng tòa nhà B, gần tiệm thuốc tây. | 我正站在 B 棟大門前，靠近西藥房。
+=* A: Em đang bận họp khoảng năm phút. Anh gửi ở quầy lễ tân giúp em được không? | 我正在開會大概五分鐘。您可以幫我放在一樓櫃檯嗎？
+= B: Được chị. Đơn này thanh toán tiền mặt hay chuyển khoản rồi ạ? | 可以。這筆訂單是付現金還是已經轉帳了？
+=* A: Em đã chuyển khoản qua ứng dụng rồi anh nhé. | 我已經透過 App 轉帳了喔。
+= B: Để anh chụp ảnh rồi gửi tin nhắn cho chị xác nhận. | 我拍張照再傳訊息給您確認。
+= A: Dạ, em cảm ơn anh nhiều ạ. | 好的，非常謝謝您。
++ tài xế giao hàng | 外送員／送貨司機 | 口語也常直接說 shipper
++ trước cổng | 在大門前面 | 告訴司機位置的高頻地標詞
++ gửi ở quầy lễ tân | 寄放在櫃檯 | gửi＋地點＋giúp em
++ tiền mặt hay chuyển khoản | 付現金還是轉帳 | 接外送或叫車最常被問的問題
++ chụp ảnh xác nhận | 拍照確認 | 確保無接觸取件不出錯
+! 聽懂沒有畫面的越南電話：抓地點、動作與付款
+- 接電話先說 Alo，確認聽清楚再立刻給具體地標（trước cổng、đối diện、bên cạnh、gần tiệm thuốc）。
+- 無法立刻下樓時，先說原因＋預估時間，再給替代交接方式（gửi ở quầy lễ tân giúp em / đợi em hai phút）。
+- 句中 đang 表示進行中，rồi 表示已完成：Em đã chuyển khoản rồi（已經轉帳了）讓外送員立刻安心放貨。
+? 外送員現在站在哪裡？ | B 棟大門前、西藥房附近 | 一樓櫃檯裡面 | 轉角咖啡店旁邊 | đứng trước cổng tòa nhà B, gần tiệm thuốc tây。
+? 收件人為什麼請對方把東西放櫃檯？ | 正在開會，約需五分鐘 | 人不在這個城市 | 找不到門禁卡 | Em đang bận họp khoảng năm phút。
+? 這筆外送的付款狀態是？ | 已經在 App 上轉帳完成 | 下樓後付現金 | 請櫃檯代墊 | Em đã chuyển khoản qua ứng dụng rồi。
+> 扮演正在忙碌的收件人，接一通外送電話：問位置、請對方放管理室、確認已付款並請對方拍照。 | alo / đang ở đâu / bận… / gửi ở… giúp em / đã chuyển khoản rồi / chụp ảnh
+< 傳訊息給叫車司機或外送員：說明你的精準地標、衣服或建築特徵、請對方等兩分鐘，並確認付款方式。 | 50 | Chào anh, em đang đứng trước cổng số hai, bên cạnh quán cà phê góc đường. Em mặc áo sơ mi trắng. Anh chạy thẳng qua ngã tư rồi dừng ở bên phải giúp em nhé. Nếu anh tới trước thì đợi em hai phút, em xuống ngay. Chuyến này em thanh toán bằng thẻ trên ứng dụng rồi ạ. Cảm ơn anh nhiều! | 司機您好，我正站在 2 號門前、轉角咖啡店旁邊，穿白色襯衫。請直走過十字路口後停在右邊。若您先到請等我兩分鐘，我馬上就下來。這趟我已經在 App 上刷卡付款了。非常感謝您！
+~ 說明精準位置或地標 | trước|bên cạnh|đối diện|gần|góc
+~ 請求協助（giúp） | giúp
+~ 說明等候時間或馬上到 | đợi|phút|ngay
+~ 說明付款狀態 | chuyển khoản|tiền mặt|thẻ|ứng dụng
+x Anh là ở đâu đang? | Anh đang ở đâu? | đang 放動詞 ở 前面，不加 là。
+x Anh gửi giúp em ở quầy lễ tân tiền mặt rồi. | Anh gửi ở quầy lễ tân giúp em, em thanh toán rồi. | 先講清動作與地點，付款狀態獨立成句才不會混淆。
 
 # a2-rent|租房子|Thuê nhà|d
 =* A: Chào anh, em thấy anh đăng tin cho thuê phòng. Phòng còn trống không ạ? | 你好，我看到你刊登出租房間。還空著嗎？

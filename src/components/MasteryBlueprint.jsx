@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import {
-  ArrowRight, Bookmark, Check, Compass, Copy, Download, ExternalLink, Search, Sparkles, Volume2,
+  ArrowRight, Bookmark, Check, Compass, Copy, Download, ExternalLink, HelpCircle, RotateCcw, Search, Sparkles, Volume2,
 } from 'lucide-react';
 import {
-  ACCENT_TRACKS, EXAM_BENCHMARKS, HANVIET_FALSE_FRIENDS, STAGE_MATERIALS, TAIWAN_PLAYBOOK, TOOLKIT_GROUPS,
+  ACCENT_TRACKS, EXAM_BENCHMARKS, HANVIET_FALSE_FRIENDS, NORTH_SOUTH_ESSENTIALS,
+  STAGE_MATERIALS, TAIWAN_PLAYBOOK, TOOLKIT_GROUPS,
 } from '../data/mastery/materials.js';
 import { SKILL_NAMES, STAGE_BY_ID, STAGES } from '../data/mastery/stages.js';
 import {
@@ -13,6 +14,85 @@ import { audioEngine } from '../services/audioEngine';
 import { bookmarkService } from '../services/bookmarkService';
 
 const SKILL_BADGE = { listen: '聽', read: '讀', speak: '說', write: '寫' };
+const NS_CATEGORIES = ['全部', '生活與動作', '飲食與蔬果', '口語語尾與合音'];
+
+function buildFalseFriendQuiz(seed = 0, count = 8) {
+  const pool = [...HANVIET_FALSE_FRIENDS];
+  const ordered = pool.map((item, idx) => ({ item, rank: ((idx * 7 + seed * 5) % pool.length) }))
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, Math.min(count, pool.length))
+    .map(entry => entry.item);
+
+  return ordered.map((target, qIdx) => {
+    const others = pool.filter(entry => entry.vi !== target.vi);
+    const distractors = [
+      others[(qIdx * 3 + seed) % others.length].actual,
+      others[(qIdx * 5 + seed + 2) % others.length].actual,
+      target.trap.replace(/^.*?「([^」]+)」.*$/u, '$1（直譯陷阱）'),
+    ];
+    const unique = [...new Set([target.actual, ...distractors])].slice(0, 4);
+    const shift = (qIdx + seed) % unique.length;
+    const options = [...unique.slice(shift), ...unique.slice(0, shift)];
+    return { target, options, answer: target.actual };
+  });
+}
+
+function FalseFriendQuiz({ accent }) {
+  const [seed, setSeed] = useState(1);
+  const [idx, setIdx] = useState(0);
+  const [picked, setPicked] = useState(null);
+  const [hits, setHits] = useState(0);
+  const questions = useMemo(() => buildFalseFriendQuiz(seed, 8), [seed]);
+  const finished = idx >= questions.length;
+  const current = questions[idx];
+
+  const restart = () => {
+    setSeed(value => value + 1);
+    setIdx(0);
+    setPicked(null);
+    setHits(0);
+  };
+
+  if (finished) {
+    return <div className="sf-reference ms-quiz-card" role="status">
+      <h3>防踩雷測驗完成：{hits} / {questions.length} 題答對（{Math.round((hits / questions.length) * 100)}%）</h3>
+      <p>{hits >= 7 ? '對漢越假朋友的警覺度非常高！可以切換回完整手冊複習冷門詞，或直接進 C1 語域單元實戰。' : '答錯的幾組最容易在真實對話造成誤會，建議立刻收藏至生詞本，連同例句一起記。'}</p>
+      <div className="sf-actions">
+        <button type="button" className="sf-primary" onClick={restart}><RotateCcw size={16} aria-hidden="true" />再抽 8 題測驗</button>
+      </div>
+    </div>;
+  }
+
+  return <div className="ms-item ms-quiz-card">
+    <div className="ms-resource-head">
+      <span className="ms-level">第 {idx + 1} / {questions.length} 題</span>
+      <strong>以下哪一個才是現代越南語的真正意思？</strong>
+    </div>
+    <div className="ms-resource-head">
+      <strong lang="vi" className="ms-ff-word">{current.target.vi}</strong>
+      <span className="ms-level">漢字源：{current.target.han}</span>
+      <button type="button" aria-label={`播放 ${current.target.vi}`} onClick={() => audioEngine.speak(current.target.vi, { accent })}>
+        <Volume2 size={15} aria-hidden="true" />聽發音
+      </button>
+    </div>
+    <div className="ms-options">
+      {current.options.map(option => <button type="button" key={option} disabled={picked !== null}
+        className={picked === null ? '' : option === current.answer ? 'ms-right' : option === picked ? 'ms-miss' : ''}
+        onClick={() => {
+          setPicked(option);
+          if (option === current.answer) setHits(value => value + 1);
+        }}>{option}</button>)}
+    </div>
+    {picked !== null && <div className="sf-reference" role="status">
+      <strong>{picked === current.answer ? '答對了！沒掉進漢字直譯陷阱。' : `差一點！正解是：${current.answer}`}</strong>
+      <p>常見誤區：{current.target.trap}</p>
+      <p className="sf-note" lang="vi">{current.target.rightEx}</p>
+      <button type="button" className="sf-primary" onClick={() => { setIdx(value => value + 1); setPicked(null); }}>
+        {idx + 1 === questions.length ? '看總結成績' : '下一題'} <ArrowRight size={15} aria-hidden="true" />
+      </button>
+    </div>}
+  </div>;
+}
 
 export function MaterialsBlueprint({ currentStageId, accentTrack, onChangeAccent, onNavigate, onOpenUnit }) {
   const [selectedStage, setSelectedStage] = useState(currentStageId || 'p0');
@@ -24,16 +104,13 @@ export function MaterialsBlueprint({ currentStageId, accentTrack, onChangeAccent
   return <>
     <section className="sf-content">
       <h2>從小白到母語級：全階段學習資料方案</h2>
-      <p>光靠單一網站或課本無法直達近母語。這份方案把「站內 4 技能主線＋搭配模組」與「經過驗證的外部真實書影音、詞典、檢定與母語回饋」串成完整書單與訓練處方。</p>
+      <p>把「站內 35 項模組處方」與「37 項真實書影音、詞典、檢定與真人回饋」依階段與技能精準配對。</p>
 
-      <div className="ms-accent-grid" role="group" aria-label="口音路線選擇">
-        {ACCENT_TRACKS.map(track => <button type="button" key={track.id} className="ms-accent-card"
-          aria-pressed={accentTrack === track.id} onClick={() => onChangeAccent(track.id)}>
-          <strong>{track.short}</strong>
-          <small>{track.summary}</small>
-        </button>)}
+      <div className="ms-filter-row" role="group" aria-label="口音路線選擇">
+        {ACCENT_TRACKS.map(track => <button type="button" key={track.id} aria-pressed={accentTrack === track.id}
+          onClick={() => onChangeAccent(track.id)}>{track.short}</button>)}
       </div>
-      <p className="sf-reference"><strong>目前策略（{currentAccent.name}）：</strong>{currentAccent.strategy}</p>
+      <p className="sf-note"><strong>{currentAccent.name}：</strong>{currentAccent.strategy}</p>
 
       <div className="ms-filter-row" role="group" aria-label="篩選學習階段">
         <button type="button" aria-pressed={selectedStage === 'all'} onClick={() => setSelectedStage('all')}>全覽七階段</button>
@@ -109,46 +186,53 @@ export function MaterialsBlueprint({ currentStageId, accentTrack, onChangeAccent
         </div>
 
         <details className="ms-pitfalls">
-          <summary>本階段最常見的 3 個踩坑誤區</summary>
+          <summary>本階段最常見的 {mat.pitfalls.length} 個踩坑誤區</summary>
           <ul className="ms-points">{mat.pitfalls.map(tip => <li key={tip}>{tip}</li>)}</ul>
         </details>
       </section>;
     })}
 
     <section className="sf-content">
-      <h2>全階段必備工具箱（輸入法・詞典・記憶・檢定）</h2>
-      <div className="ms-toolkit-grid">{TOOLKIT_GROUPS.map(group => <div className="ms-item" key={group.id}>
-        <h3>{group.title}</h3>
-        <ul className="ms-tool-list">{group.items.map(item => <li key={item.name}>
-          <div>
-            <strong>{item.name}</strong> <span className="ms-level">{item.badge}</span>
-            <p className="sf-note">{item.desc}</p>
-          </div>
-          {item.url && <a href={item.url} target="_blank" rel="noreferrer" aria-label={`開啟 ${item.name}`}>開啟 <ExternalLink size={14} aria-hidden="true" /></a>}
-        </li>)}</ul>
-      </div>)}</div>
-    </section>
+      <details className="ms-meta-disclosure" open>
+        <summary>全階段必備工具箱（輸入法・詞典・記憶・檢定）</summary>
+        <div className="ms-toolkit-grid">{TOOLKIT_GROUPS.map(group => <div className="ms-item" key={group.id}>
+          <h3>{group.title}</h3>
+          <ul className="ms-tool-list">{group.items.map(item => <li key={item.name}>
+            <div>
+              <strong>{item.name}</strong> <span className="ms-level">{item.badge}</span>
+              <p className="sf-note">{item.desc}</p>
+            </div>
+            {item.url && <a href={item.url} target="_blank" rel="noreferrer" aria-label={`開啟 ${item.name}`}>開啟 <ExternalLink size={14} aria-hidden="true" /></a>}
+          </li>)}</ul>
+        </div>)}</div>
+      </details>
 
-    <section className="sf-content">
-      <h2>官方檢定（iVPT・NLTV）與累計時數對照表</h2>
-      <p className="sf-note">時數為規劃估算，非官方保證。台灣華語母語者在 B1 以上因漢越同源詞優勢，閱讀與詞彙累積通常較英語母語者（FSI 1,100 小時基準）更快，但聲調、韻尾與語用仍需真人長期回饋。</p>
-      <div className="ms-table-wrap">
-        <table className="ms-table">
-          <thead><tr><th>階段</th><th>NLTV 越官</th><th>成大 iVPT</th><th>華語學習者估算</th><th>一般標準參照</th><th>認得詞彙</th><th>關鍵能力里程碑</th></tr></thead>
-          <tbody>{EXAM_BENCHMARKS.map(row => <tr key={row.stageId}>
-            <td><strong>{row.cefr}</strong></td><td>{row.nltv}</td><td>{row.ivpt}</td><td>{row.hoursZh}</td><td>{row.hoursFsi}</td><td>{row.vocab}</td><td>{row.milestone}</td>
-          </tr>)}</tbody>
-        </table>
-      </div>
+      <details className="ms-meta-disclosure">
+        <summary>官方檢定（iVPT・NLTV）與累計時數對照表</summary>
+        <div className="ms-meta-body">
+          <p className="sf-note">時數為規劃估算，非官方保證。台灣華語母語者在 B1 以上因漢越同源詞優勢，閱讀與詞彙累積通常較英語母語者（FSI 1,100 小時基準）更快，但聲調、韻尾與語用仍需真人長期回饋。</p>
+          <div className="ms-table-wrap">
+            <table className="ms-table">
+              <thead><tr><th>階段</th><th>NLTV 越官</th><th>成大 iVPT</th><th>華語學習者估算</th><th>一般標準參照</th><th>認得詞彙</th><th>關鍵能力里程碑</th></tr></thead>
+              <tbody>{EXAM_BENCHMARKS.map(row => <tr key={row.stageId}>
+                <td><strong>{row.cefr}</strong></td><td>{row.nltv}</td><td>{row.ivpt}</td><td>{row.hoursZh}</td><td>{row.hoursFsi}</td><td>{row.vocab}</td><td>{row.milestone}</td>
+              </tr>)}</tbody>
+            </table>
+          </div>
+        </div>
+      </details>
     </section>
   </>;
 }
 
 export function TaiwanPlaybook({ accent }) {
   const [query, setQuery] = useState('');
-  const [saved, setSaved] = useState(() => Object.fromEntries(
-    HANVIET_FALSE_FRIENDS.map(item => [item.vi, bookmarkService.isBookmarked(item.vi)]),
-  ));
+  const [quizMode, setQuizMode] = useState(false);
+  const [nsCategory, setNsCategory] = useState('全部');
+  const [saved, setSaved] = useState(() => Object.fromEntries([
+    ...HANVIET_FALSE_FRIENDS.map(item => [item.vi, bookmarkService.isBookmarked(item.vi)]),
+    ...NORTH_SOUTH_ESSENTIALS.map(item => [item.id, bookmarkService.isBookmarked(`${item.north} / ${item.south}`)]),
+  ]));
 
   const filteredFriends = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -156,6 +240,11 @@ export function TaiwanPlaybook({ accent }) {
     return HANVIET_FALSE_FRIENDS.filter(item =>
       [item.vi, item.han, item.trap, item.actual, item.rightEx].some(field => field.toLowerCase().includes(q)));
   }, [query]);
+
+  const filteredNS = useMemo(
+    () => (nsCategory === '全部' ? NORTH_SOUTH_ESSENTIALS : NORTH_SOUTH_ESSENTIALS.filter(item => item.category === nsCategory)),
+    [nsCategory],
+  );
 
   const toggleFriend = item => {
     const nowSaved = bookmarkService.toggle({
@@ -171,10 +260,24 @@ export function TaiwanPlaybook({ accent }) {
     setSaved(prev => ({ ...prev, [item.vi]: nowSaved }));
   };
 
+  const toggleNS = item => {
+    const phrase = `${item.north} / ${item.south}`;
+    const nowSaved = bookmarkService.toggle({
+      id: item.id,
+      viet: phrase,
+      zh: item.zh,
+      category: `南北越對照・${item.category}`,
+      module: 'mastery',
+      tag: '南北雙通',
+      note: item.note,
+    });
+    setSaved(prev => ({ ...prev, [item.id]: nowSaved }));
+  };
+
   return <>
     <section className="sf-content">
-      <h2>台灣華語者專屬：從小白到母語級的 5 大破局心法</h2>
-      <p>照搬給歐美學習者的越語方法，會浪費台灣人最大的兩項天賦（台語入聲韻尾＋60% 漢越詞根），又容易掉進中式語序與漢越假朋友的陷阱。</p>
+      <h2>台灣華語者專屬：從小白到母語級的 {TAIWAN_PLAYBOOK.length} 大破局心法</h2>
+      <p>照搬給歐美學習者的越語方法，會浪費台灣人最大的兩項天賦（台語入聲韻尾＋60% 漢越詞根），又容易掉進中式語序、慢速聽力斷層與漢越假朋友的陷阱。</p>
       <div className="ms-playbook-list">{TAIWAN_PLAYBOOK.map(card => <article className="ms-item" key={card.id}>
         <span className="ms-level">{card.step}</span>
         <h3>{card.title}</h3>
@@ -184,31 +287,75 @@ export function TaiwanPlaybook({ accent }) {
     </section>
 
     <section className="sf-content">
-      <h2>16 大高頻「漢越假朋友」避坑手冊（附發音＋一鍵收藏）</h2>
-      <p>看得懂漢字不等於越語同義！這 16 組詞最常讓台灣人在職場、聊天甚至開會時造成尷尬誤解，建議整組背例句並收進生詞本。</p>
-      <label className="sf-field sf-narrow">
-        <span><Search size={15} aria-hidden="true" />搜尋假朋友（越文或中文）</span>
-        <input type="search" value={query} placeholder="例如：tử tế、方便、博士、khốn nạn…" onChange={event => setQuery(event.target.value)} />
-      </label>
-      <div className="ms-card-grid">{filteredFriends.map(item => <article className="ms-resource-card" key={item.vi}>
-        <div className="ms-resource-head">
-          <strong lang="vi" className="ms-ff-word">{item.vi}</strong>
-          <span className="ms-level">漢字源：{item.han}</span>
-          <span className="ms-chunk-btns">
-            <button type="button" aria-label={`播放 ${item.vi}`} onClick={() => audioEngine.speak(item.vi, { accent })}>
-              <Volume2 size={15} aria-hidden="true" />
-            </button>
-            <button type="button" aria-pressed={Boolean(saved[item.vi])} aria-label={saved[item.vi] ? `移出生詞本：${item.vi}` : `收藏 ${item.vi}`}
-              onClick={() => toggleFriend(item)}>
-              <Bookmark size={15} fill={saved[item.vi] ? 'currentColor' : 'none'} aria-hidden="true" />
-            </button>
-          </span>
+      <div className="ms-stage-banner">
+        <div>
+          <h2>{HANVIET_FALSE_FRIENDS.length} 大高頻「漢越假朋友」避坑手冊＋即時測驗</h2>
+          <p>看得懂漢字不等於越語同義！點選「極速防踩雷測驗」直接檢驗自己會不會掉進直譯陷阱。</p>
         </div>
-        <p className="ms-ff-trap">誤區：{item.trap}</p>
-        <p><strong>現代實義：</strong>{item.actual}</p>
-        <p className="sf-note" lang="vi">{item.rightEx}</p>
-      </article>)}</div>
-      {filteredFriends.length === 0 && <p className="sf-note">找不到符合「{query}」的假朋友詞條。</p>}
+        <button type="button" className={quizMode ? '' : 'sf-primary'} onClick={() => setQuizMode(on => !on)}>
+          <HelpCircle size={16} aria-hidden="true" />
+          {quizMode ? `返回瀏覽全部 ${HANVIET_FALSE_FRIENDS.length} 組` : '開啟極速防踩雷測驗（8 題）'}
+        </button>
+      </div>
+
+      {quizMode ? <FalseFriendQuiz accent={accent} /> : <>
+        <label className="sf-field sf-narrow">
+          <span><Search size={15} aria-hidden="true" />搜尋假朋友（越文或中文）</span>
+          <input type="search" value={query} placeholder="例如：dễ thương、tự ái、方便、博士…" onChange={event => setQuery(event.target.value)} />
+        </label>
+        <div className="ms-card-grid">{filteredFriends.map(item => <article className="ms-resource-card" key={item.vi}>
+          <div className="ms-resource-head">
+            <strong lang="vi" className="ms-ff-word">{item.vi}</strong>
+            <span className="ms-level">漢字源：{item.han}</span>
+            <span className="ms-chunk-btns">
+              <button type="button" aria-label={`播放 ${item.vi}`} onClick={() => audioEngine.speak(item.vi, { accent })}>
+                <Volume2 size={15} aria-hidden="true" />
+              </button>
+              <button type="button" aria-pressed={Boolean(saved[item.vi])} aria-label={saved[item.vi] ? `移出生詞本：${item.vi}` : `收藏 ${item.vi}`}
+                onClick={() => toggleFriend(item)}>
+                <Bookmark size={15} fill={saved[item.vi] ? 'currentColor' : 'none'} aria-hidden="true" />
+              </button>
+            </span>
+          </div>
+          <p className="ms-ff-trap">誤區：{item.trap}</p>
+          <p><strong>現代實義：</strong>{item.actual}</p>
+          <p className="sf-note" lang="vi">{item.rightEx}</p>
+        </article>)}</div>
+        {filteredFriends.length === 0 && <p className="sf-note">找不到符合「{query}」的假朋友詞條。</p>}
+      </>}
+    </section>
+
+    <section className="sf-content">
+      <h2>南北越 {NORTH_SOUTH_ESSENTIALS.length} 組必懂高頻對照詞（雙音發音＋一鍵收藏）</h2>
+      <p>想達到真正母語級聽說，一定要成對記住河內標準用語與西貢高頻口語，避免聽 Podcast 或逛市場時「明明會這個意思卻聽不懂」。</p>
+      <div className="ms-filter-row" role="group" aria-label="篩選南北越詞彙分類">
+        {NS_CATEGORIES.map(cat => <button type="button" key={cat} aria-pressed={nsCategory === cat} onClick={() => setNsCategory(cat)}>{cat}</button>)}
+      </div>
+      <div className="ms-table-wrap">
+        <table className="ms-table">
+          <thead><tr><th>北越（河內）</th><th>南越（西貢）</th><th>中文意思</th><th>語用與陷阱提醒</th><th>收藏</th></tr></thead>
+          <tbody>{filteredNS.map(item => <tr key={item.id}>
+            <td>
+              <button type="button" className="ms-inline-play" onClick={() => audioEngine.speak(item.north.split(' / ')[0], { accent: 'north' })}>
+                <Volume2 size={14} aria-hidden="true" /><span lang="vi">{item.north}</span>
+              </button>
+            </td>
+            <td>
+              <button type="button" className="ms-inline-play" onClick={() => audioEngine.speak(item.south.split(' / ')[0], { accent: 'south' })}>
+                <Volume2 size={14} aria-hidden="true" /><span lang="vi">{item.south}</span>
+              </button>
+            </td>
+            <td><strong>{item.zh}</strong></td>
+            <td>{item.note}</td>
+            <td>
+              <button type="button" className="ms-chip-btn" aria-pressed={Boolean(saved[item.id])}
+                aria-label={saved[item.id] ? `移出生詞本：${item.zh}` : `收藏南北詞：${item.zh}`} onClick={() => toggleNS(item)}>
+                <Bookmark size={14} fill={saved[item.id] ? 'currentColor' : 'none'} aria-hidden="true" />
+              </button>
+            </td>
+          </tr>)}</tbody>
+        </table>
+      </div>
     </section>
   </>;
 }
@@ -223,6 +370,8 @@ export function StudyRoadmapPlanner({ currentStageId, dailyMinutes, accentTrack,
   const roadmap = useMemo(() => buildStudyRoadmap({
     currentStage: fromStage, targetStage: toStage, dailyMinutes: minutes, accentTrack: track,
   }), [fromStage, toStage, minutes, track]);
+
+  const totalUnitsInRange = roadmap.stagesIncluded.reduce((sum, stage) => sum + stage.units.length, 0);
 
   const applyToProfile = () => {
     onApplySettings({ startStage: fromStage, minutes, accentTrack: track });
@@ -298,7 +447,7 @@ export function StudyRoadmapPlanner({ currentStageId, dailyMinutes, accentTrack,
         <section>
           <span>目標詞彙覆蓋</span>
           <strong>{roadmap.to.words.toLocaleString()} 詞</strong>
-          <span>涵蓋 {roadmap.stagesIncluded.length} 個階段・{roadmap.stagesIncluded.length * 4} 個主線單元</span>
+          <span>涵蓋 {roadmap.stagesIncluded.length} 個階段・{totalUnitsInRange} 個主線單元</span>
         </section>
       </div>
 

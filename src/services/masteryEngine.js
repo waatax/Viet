@@ -49,10 +49,14 @@ export function updateMastery(state, event, now = Date.now()) {
   if (event.type === 'accent' && VALID_ACCENTS.has(event.value)) return { ...state, accentTrack: event.value };
   if (event.type === 'resetErrors') return { ...state, errors: emptyErrors() };
   if (event.type === 'start' && Object.hasOwn(STAGE_BY_ID, event.stage)) return { ...state, start: event.stage };
-  if (event.type === 'exit' && Object.hasOwn(STAGE_BY_ID, event.stage) && event.index >= 0 && event.index < 4) {
-    const marks = Array.from({ length: 4 }, (_, index) => Boolean(state.exits[event.stage]?.[index]));
-    marks[event.index] = !marks[event.index];
-    return { ...state, exits: { ...state.exits, [event.stage]: marks } };
+  if (event.type === 'exit' && Object.hasOwn(STAGE_BY_ID, event.stage)) {
+    const count = STAGE_BY_ID[event.stage].exit.length;
+    if (event.index >= 0 && event.index < count) {
+      const marks = Array.from({ length: count }, (_, index) => Boolean(state.exits[event.stage]?.[index]));
+      marks[event.index] = !marks[event.index];
+      return { ...state, exits: { ...state.exits, [event.stage]: marks } };
+    }
+    return state;
   }
   if (!Object.hasOwn(UNIT_META, event.unit)) return state;
   const record = object(state.units[event.unit]);
@@ -77,7 +81,15 @@ export function updateMastery(state, event, now = Date.now()) {
   // Practising before the due date never moves the schedule.
   if (event.type === 'review' && record.due && record.due <= now) {
     const step = event.score >= PASS ? Math.min((record.step || 0) + 1, REVIEW_DAYS.length - 1) : 0;
-    return { ...state, units: { ...state.units, [event.unit]: { ...record, step, due: now + REVIEW_DAYS[step] * DAY } } };
+    let errors = cleanErrors(state.errors);
+    if (event.errors && typeof event.errors === 'object') {
+      errors = { ...errors };
+      for (const key of ERROR_KEYS) {
+        const delta = Number(event.errors[key]);
+        if (Number.isFinite(delta) && delta > 0) errors[key] += Math.floor(delta);
+      }
+    }
+    return { ...state, errors, units: { ...state.units, [event.unit]: { ...record, step, due: now + REVIEW_DAYS[step] * DAY } } };
   }
   return state;
 }
@@ -86,8 +98,8 @@ export function masteryOverview(state, now = Date.now()) {
   const startIndex = Math.max(0, STAGES.findIndex(stage => stage.id === state.start));
   const stages = STAGES.map((stage, index) => {
     const done = stage.units.filter(unit => isUnitDone(state.units[unit.id])).length;
-    const exits = (state.exits[stage.id] || []).filter(Boolean).length;
-    return { stage, done, exits, skipped: index < startIndex && done === 0, complete: done === stage.units.length && exits === 4 };
+    const exits = (state.exits[stage.id] || []).slice(0, stage.exit.length).filter(Boolean).length;
+    return { stage, done, exits, skipped: index < startIndex && done === 0, complete: done === stage.units.length && exits === stage.exit.length };
   });
   const ordered = [...UNIT_INDEX.filter(unit => STAGES.findIndex(stage => stage.id === unit.stage) >= startIndex)];
   const unit = ordered.find(item => !isUnitDone(state.units[item.id])) || null;
@@ -408,7 +420,33 @@ export const LINTS = [
   [edge('càng (?:tôi|anh|chị|em|bạn|chúng tôi) '), 'càng … càng … 結構中，主語放在第二個 càng 之前（Càng đi xa, tôi càng thấy…）。'],
   [edge('vừa \\p{L}+ và '), '「又……又……」成對使用 vừa … vừa …，不配 và。'],
   [edge('khốn nạn'), '漢越紅燈假朋友：khốn nạn 是重度罵人詞，不是「困難」；「困難」請用 khó khăn。'],
+  [edge('bị (?:khen|thưởng|thăng chức|tặng quà)'), '正面待遇或好事用 được（如 được khen、được thăng chức），不用 bị。'],
+  [edge('được (?:ốm|bệnh|sốt|ngập|hỏng|mất cắp|phạt tiền)'), '不利遭遇或損壞用 bị（如 bị ốm、bị hỏng、bị ngập），不用 được。'],
+  [edge('(?:mười|hai mươi|ba mươi|bốn mươi|năm mươi|sáu mươi|bảy mươi|tám mươi|chín mươi) năm (?:tuổi|nghìn|đồng|phút|mét|ký|phần trăm)'), '15、25、35… 個位數的 5 讀 lăm（mười lăm、hai mươi lăm）；mười năm 是「十年」。'],
+  [edge('(?:hai|ba|bốn|năm|sáu|bảy|tám|chín) mươi một'), '21、31、41… 個位數的 1 讀 mốt（hai mươi mốt）。'],
+  [edge('uống (?:phở|bún|canh|súp|cháo)'), '喝湯、喝粥、吃湯麵在越語一律用 ăn（ăn phở、ăn canh、ăn cháo），不用 uống。'],
+  [edge('này (?:người|nhà|xe|áo|quán|công việc|vấn đề|món|phòng)'), '指示詞 này / kia / đó 放在名詞後面：người này、vấn đề này。'],
 ];
+
+/** Summarizes a completed 3-axis placement diagnostic into a recommended stage & skill profile. */
+export function buildPlacementReport(recommendedStage, answers = []) {
+  const axes = {
+    listen: { label: '聽力辨識', correct: 0, total: 0 },
+    read: { label: '閱讀理解', correct: 0, total: 0 },
+    usage: { label: '語法與語用', correct: 0, total: 0 },
+  };
+  for (const ans of answers) {
+    const bucket = axes[ans.kind];
+    if (!bucket) continue;
+    bucket.total += 1;
+    if (ans.ok) bucket.correct += 1;
+  }
+  const list = Object.entries(axes).map(([key, item]) => ({
+    key, ...item, rate: item.total ? item.correct / item.total : 0,
+  }));
+  const weakest = [...list].filter(item => item.total > 0).sort((a, b) => a.rate - b.rate)[0] || null;
+  return { stage: Object.hasOwn(STAGE_BY_ID, recommendedStage) ? recommendedStage : 'p0', axes: list, weakest };
+}
 
 /** Observable features only. Meaning and naturalness still need a human reader. */
 export function reviewWriting(unit, text) {

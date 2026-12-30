@@ -136,6 +136,53 @@
 .ms-table th { background: var(--sf-wash); font-weight: 750; white-space: nowrap; }
 .ms-table tr:last-child td { border-bottom: 0; }
 
+/* Active Cloze Reading, False-Friend Quiz & North-South Contrast Controls */
+.mastery .ms-cloze-blank,
+.mastery .ms-cloze-revealed {
+  display: inline-flex; min-block-size: 32px; padding: .1rem .5rem; margin-inline: .18rem;
+  font-size: .95rem; border-radius: .45rem; vertical-align: baseline;
+}
+.mastery .ms-cloze-blank {
+  border-style: dashed; background: var(--sf-warn); color: var(--sf-ink);
+}
+.mastery .ms-cloze-revealed {
+  border-color: var(--sf-accent); background: var(--sf-wash); color: var(--sf-accent);
+}
+.ms-placement-report { display: grid; gap: .75rem; }
+.ms-quiz-card { inline-size: 100%; }
+.mastery .ms-inline-play {
+  min-block-size: 36px; padding: .25rem .6rem; font-size: .9rem; justify-content: start;
+  border-color: var(--sf-border); white-space: nowrap;
+}
+
+/* Unified Cockpit, Live Writing Checks, Side-by-Side Noticing & Collapsible Meta */
+.ms-cockpit-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.ms-inline-select { display: inline-flex; align-items: center; gap: .4rem; font-weight: 650; font-size: .88rem; }
+.mastery .ms-inline-select select { inline-size: auto; min-inline-size: 5.5rem; min-block-size: 38px; padding: .3rem .55rem; }
+.ms-due-banner {
+  display: grid; gap: .5rem; padding: .75rem .9rem; border-radius: .75rem;
+  border: 1px solid var(--sf-accent); background: var(--sf-wash);
+}
+.ms-live-checks { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ms-pill-ok, .ms-pill-todo {
+  font-size: .8rem; font-weight: 650; padding: .2rem .55rem; border-radius: .45rem;
+  border: 1px solid var(--sf-border);
+}
+.ms-pill-ok { background: var(--sf-wash); color: var(--sf-accent); border-color: var(--sf-accent); }
+.ms-pill-todo { background: var(--sf-surface); color: var(--sf-muted); }
+.ms-noticing-compare { display: grid; gap: .75rem; }
+.ms-compare-grid {
+  display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.ms-compare-grid > div {
+  background: var(--sf-surface); border: 1px solid var(--sf-border); border-radius: .65rem; padding: .75rem .85rem;
+}
+.ms-meta-disclosure { border-top: 1px solid var(--sf-border); padding-block: .25rem; }
+.ms-meta-disclosure:first-child { border-top: 0; }
+.ms-meta-disclosure > summary { font-weight: 750; font-size: 1.02rem; color: var(--sf-accent); }
+.ms-meta-body { display: grid; gap: .85rem; padding-block: .5rem .35rem; }
+.ms-backup-box { display: grid; gap: .45rem; padding-top: .65rem; border-top: 1px solid var(--sf-border); }
+
 @media (prefers-reduced-motion: reduce) { .ms-stages summary::before { transition: none; } }
 @media (max-width: 30rem) {
   .mastery .ms-plan button { grid-template-columns: 3rem minmax(0, 1fr) auto; }
