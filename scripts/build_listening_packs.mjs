@@ -9,6 +9,7 @@ fs.mkdirSync('scripts/cache', { recursive: true });
 const enginePath = path.resolve('scripts/cache/listening-engine.mjs');
 await build({ entryPoints: ['src/services/audioEngine.js'], bundle: true, platform: 'node', format: 'esm', outfile: enginePath, define: { 'import.meta.env': '{"BASE_URL":"/Viet/"}' }, logLevel: 'error' });
 const { audioEngine } = await import(pathToFileURL(enginePath));
+await audioEngine.ensureManifest?.();
 const missing = { zh: [], viMissing: [] };
 const seen = new Set();
 for (const lesson of LISTENING_LESSONS) for (const line of lesson.lines) for (const lang of ['vi', 'zh']) {

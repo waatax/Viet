@@ -503,12 +503,15 @@ export function speakingFeedbackPrompt(unit) {
 3. 稱謂、語氣詞（ạ / nhé / nha）與停頓節奏是否符合情境？`;
 }
 
-/** Progress lives in one browser, so a long course needs a portable copy. */
+export const isAppStorageKey = key => typeof key === 'string'
+  && (key.startsWith('viet_') || key.startsWith('viet.') || key === 'macropol_lang');
+
+/** Progress lives in one browser, so a long course needs a portable copy across all site modules. */
 export function exportProgress(storage) {
   const entries = {};
   for (let index = 0; index < storage.length; index += 1) {
     const key = storage.key(index);
-    if (key?.startsWith('viet_')) entries[key] = storage.getItem(key);
+    if (isAppStorageKey(key)) entries[key] = storage.getItem(key);
   }
   return JSON.stringify({ app: 'viet-learning-hub', version: 1, entries }, null, 2);
 }
@@ -516,7 +519,7 @@ export function exportProgress(storage) {
 export function readBackup(text) {
   const data = JSON.parse(text);
   const entries = data?.app === 'viet-learning-hub' && data.version === 1
-    ? Object.entries(object(data.entries)).filter(([key, value]) => key.startsWith('viet_') && typeof value === 'string') : [];
+    ? Object.entries(object(data.entries)).filter(([key, value]) => isAppStorageKey(key) && typeof value === 'string') : [];
   if (!entries.length) throw new Error('Not a progress backup');
   return entries;
 }

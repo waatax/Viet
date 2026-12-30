@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
 import {
-  Sun, Moon, Type, Flame, Trophy, Globe, Menu, X, Sparkles,
+  Sun, Moon, Type, Flame, Trophy, Globe, Menu, X, Sparkles, Keyboard,
   Map, AudioLines, MessagesSquare, Layers3, Settings2, Star,
   Zap, ChevronRight, ChevronDown, Search, Headphones, Film, Music2, SlidersHorizontal, Target, Library, Mic, GraduationCap
 } from 'lucide-react';
@@ -8,6 +8,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { gamificationEngine } from '../utils/gamificationEngine';
 import { audioEngine } from '../services/audioEngine';
 import { bookmarkService } from '../services/bookmarkService';
+import { isTelexEnabled, setTelexEnabled, subscribeTelex } from '../utils/vietTelex';
 import { NAV_GROUPS } from '../config/navigation';
 import { BrandMark } from './BrandMark';
 
@@ -63,6 +64,7 @@ export const Navbar = ({
   const [prefsOpen, setPrefsOpen] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [bookmarkCount, setBookmarkCount] = useState(() => bookmarkService.getCount());
+  const [telexOn, setTelexOn] = useState(isTelexEnabled);
 
   const prefsRef = useRef(null);
   const catalogRef = useRef(null);
@@ -71,8 +73,10 @@ export const Navbar = ({
     const unsubBm = bookmarkService.subscribe(items => {
       setBookmarkCount(items.length);
     });
+    const unsubTelex = subscribeTelex(setTelexOn);
     return () => {
       unsubBm();
+      unsubTelex();
     };
   }, []);
 
@@ -345,6 +349,23 @@ export const Navbar = ({
                       </div>
                     )}
 
+                    <div className="prefs-pop-row">
+                      <span className="prefs-pop-label"><Keyboard size={14} /> {learningMode === 'zh' ? '內建 Telex 輸入' : 'Built-in Telex'}</span>
+                      <button
+                        type="button"
+                        className={`prefs-pop-chip ${telexOn ? 'is-active' : ''}`}
+                        onClick={() => {
+                          audioEngine.playHaptic('tap');
+                          setTelexEnabled(!telexOn);
+                        }}
+                        aria-pressed={telexOn}
+                      >
+                        {telexOn
+                          ? (learningMode === 'zh' ? '⌨️ 開啟' : '⌨️ ON')
+                          : (learningMode === 'zh' ? '已關閉' : 'OFF')}
+                      </button>
+                    </div>
+
                     <div className="prefs-pop-divider" />
 
                     <button type="button" className="prefs-pop-action" onClick={() => { setPrefsOpen(false); onOpenAchievements(); }}>
@@ -369,7 +390,7 @@ export const Navbar = ({
                     >
                       <AudioLines size={15} />
                       <span>{learningMode === 'zh' ? '音訊健康檢驗儀' : 'Audio Diagnostics'}</span>
-                      <span className="prefs-pop-meta">4,005 音檔</span>
+                      <span className="prefs-pop-meta">22,000+ 音檔</span>
                     </button>
                   </div>
                 )}

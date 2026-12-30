@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronRight, Cir
 import { SCENES_BY_ID } from '../data/conversationJourney';
 import { getLifeEpisode, SCENE_EPISODES } from '../data/vietnameseVideoSeries';
 import { advanceJourney, formatJourneyDue, loadJourneyPlan, loadJourneyRecord, saveJourneyRecord } from '../services/conversationJourney';
+import { applyTelexIfEnabled } from '../utils/vietTelex.js';
 import { JourneyAudio, JourneyPatterns, JourneyReading } from './JourneyResources';
 import '../styles/conversation-journey.css';
 
@@ -71,7 +72,7 @@ function JourneyRound({ scene, record, update, accent, onNavigate, onNext, onRev
       <p>大聲試說，或打出你的回答。</p>
       <form onSubmit={event => { event.preventDefault(); go({ type: 'attempt', method: 'typed', answer }); }}>
         <label className="journey-input-label" htmlFor="journey-first-answer">用文字作答（選填）</label>
-        <textarea id="journey-first-answer" value={answer} onChange={event => setAnswer(event.target.value)} lang="vi" spellCheck={false} maxLength={320} rows={2} />
+        <textarea id="journey-first-answer" value={answer} onChange={event => { const raw = event.target.value; setAnswer(prev => applyTelexIfEnabled(prev, raw)); }} lang="vi" spellCheck={false} maxLength={320} rows={2} />
         <div className="journey-actions">
           <button type="button" className="journey-button journey-primary" onClick={() => go({ type: 'attempt', method: 'spoken' })}><Mic size={17} aria-hidden="true" />我試說過了</button>
           <button type="submit" className="journey-button journey-outline" disabled={!answer.trim()}>對照我的文字</button>
@@ -114,7 +115,7 @@ function JourneyRound({ scene, record, update, accent, onNavigate, onNext, onRev
       <p>先想想哪一部分要換，再用越語把整句說出來。</p>
       <form onSubmit={event => { event.preventDefault(); go({ type: 'transfer' }); }}>
         <label className="journey-input-label" htmlFor="journey-transfer-answer">用文字作答（選填）</label>
-        <textarea id="journey-transfer-answer" value={transferAnswer} onChange={event => setTransferAnswer(event.target.value)} lang="vi" spellCheck={false} maxLength={320} rows={2} />
+        <textarea id="journey-transfer-answer" value={transferAnswer} onChange={event => { const raw = event.target.value; setTransferAnswer(prev => applyTelexIfEnabled(prev, raw)); }} lang="vi" spellCheck={false} maxLength={320} rows={2} />
         <div className="journey-actions"><button type="submit" className="journey-button journey-primary">我試過了，核對新情境 <ArrowRight size={17} aria-hidden="true" /></button></div>
       </form>
     </>}

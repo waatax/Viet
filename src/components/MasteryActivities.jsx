@@ -13,21 +13,19 @@ import {
 import { audioEngine } from '../services/audioEngine';
 import { bookmarkService } from '../services/bookmarkService';
 import {
-  applyTelexInput, applyToneToEnd, VIET_QUICK_CHARS, VIET_QUICK_TONES,
+  applyTelexInput, applyToneToEnd, isTelexEnabled, setTelexEnabled, subscribeTelex, VIET_QUICK_CHARS, VIET_QUICK_TONES,
 } from '../utils/vietTelex.js';
 
 const DRAFTS = 'viet_mastery_drafts';
-const TELEX_PREF = 'viet_telex_enabled';
 const percent = value => `${Math.round(value * 100)}%`;
 const KIND_TEXT = { ok: '正確', tone: '聲調不同', mark: '母音或 đ 不同', wrong: '用字不同', missing: '漏掉', extra: '多出來' };
 const PLACEMENT_KIND_LABEL = { listen: '聽力辨識', read: '閱讀理解', usage: '語法與語用' };
 
-function readTelexPref() {
-  try { return localStorage.getItem(TELEX_PREF) !== 'false'; } catch { return true; }
-}
-
-function writeTelexPref(value) {
-  try { localStorage.setItem(TELEX_PREF, String(Boolean(value))); } catch { /* Optional preference. */ }
+function useGlobalTelex() {
+  const [enabled, setEnabled] = useState(isTelexEnabled);
+  useEffect(() => subscribeTelex(setEnabled), []);
+  const toggle = next => setTelexEnabled(next);
+  return [enabled, toggle];
 }
 
 function extensionForMime(mimeType) {
@@ -284,12 +282,11 @@ export function Outcome({ score, passed, children }) {
 
 export function ListenStep({ unit, accent, onResult }) {
   const lines = unit.lines.filter(line => line.dictate);
-  const [telexEnabled, setTelexEnabled] = useState(readTelexPref);
+  const [telexEnabled, toggleTelex] = useGlobalTelex();
   const [score, setScore] = useState(null);
   const [diffSummary, setDiffSummary] = useState(null);
   const diffs = useRef({});
   const activeField = useRef(null);
-  const toggleTelex = next => { setTelexEnabled(next); writeTelexPref(next); };
   const [count, add] = useScores(lines.length, value => {
     const summary = summarizeDiff(Object.values(diffs.current));
     setScore(value);
@@ -530,14 +527,13 @@ const readDrafts = () => { try { return JSON.parse(localStorage.getItem(DRAFTS))
 
 export function WriteStep({ unit, accent, onResult }) {
   const [text, setText] = useState(() => readDrafts()[unit.id] || '');
-  const [telexEnabled, setTelexEnabled] = useState(readTelexPref);
+  const [telexEnabled, toggleTelex] = useGlobalTelex();
   const [review, setReview] = useState(null);
   const [copied, setCopied] = useState('');
   const [showModel, setShowModel] = useState(false);
   const areaRef = useRef(null);
   const activeField = useRef(null);
 
-  const toggleTelex = next => { setTelexEnabled(next); writeTelexPref(next); };
   const saveRaw = value => {
     setText(value);
     setReview(null);
@@ -622,8 +618,7 @@ export function WriteStep({ unit, accent, onResult }) {
 }
 
 export function ReviewStep({ unit, step = 0, accent, onResult }) {
-  const [telexEnabled, setTelexEnabled] = useState(readTelexPref);
-  const toggleTelex = next => { setTelexEnabled(next); writeTelexPref(next); };
+  const [telexEnabled, toggleTelex] = useGlobalTelex();
   const [score, setScore] = useState(null);
   const diffs = useRef({});
   const activeField = useRef(null);

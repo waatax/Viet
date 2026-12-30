@@ -20,7 +20,9 @@ import {
   updateMastery, words,
 } from '../src/services/masteryEngine.js';
 import { collectSiteLearningState, markModuleStudied } from '../src/services/unifiedLearningHub.js';
-import { applyTelexInput, applyToneToEnd, applyToneToWord } from '../src/utils/vietTelex.js';
+import {
+  applyTelexIfEnabled, applyTelexInput, applyToneToEnd, applyToneToWord, isTelexEnabled, setTelexEnabled, subscribeTelex,
+} from '../src/utils/vietTelex.js';
 
 const texts = new Map();
 const add = (vi, voice) => { if (vi && !texts.has(vi)) texts.set(vi, voice); };
@@ -244,9 +246,9 @@ assert.ok(roadmap.zhAdjustedHours < roadmap.standardHours);
 const md = exportRoadmapMarkdown(roadmap);
 assert.ok(md.includes('週一') && md.includes('週日') && md.includes('https://'));
 
-const store = new Map([['viet_a', '1'], ['other', 'x']]);
-const backup = exportProgress({ length: 2, key: index => [...store.keys()][index], getItem: key => store.get(key) });
-assert.deepEqual(readBackup(backup), [['viet_a', '1']]);
+const store = new Map([['viet_a', '1'], ['viet.recall.offset.alphabet', '5'], ['macropol_lang', 'vi'], ['other', 'x']]);
+const backup = exportProgress({ length: store.size, key: index => [...store.keys()][index], getItem: key => store.get(key) });
+assert.deepEqual(readBackup(backup), [['viet_a', '1'], ['viet.recall.offset.alphabet', '5'], ['macropol_lang', 'vi']]);
 assert.throws(() => readBackup('{"entries":{}}'));
 
 assert.deepEqual(readAppRoute('#/mastery?unit=c2-debate&view=read'), { tab: 'mastery', unit: 'c2-debate', view: 'read' });
@@ -298,13 +300,31 @@ globalThis.localStorage = mockStorage;
 globalThis.window = { scrollTo() {}, addEventListener() {}, removeEventListener() {} };
 globalThis.requestAnimationFrame = cb => { cb(); return 0; };
 
-// Test unified cross-site progress & due queue aggregation
+// Test global Telex state sync & unified 8-engine cross-site progress/due aggregation
+let telexObserved = null;
+const unsubTelex = subscribeTelex(v => { telexObserved = v; });
+assert.equal(isTelexEnabled(), true, 'global Telex defaults enabled');
+assert.equal(applyTelexIfEnabled('d', 'dd'), 'đ');
+setTelexEnabled(false);
+assert.equal(telexObserved, false);
+assert.equal(applyTelexIfEnabled('d', 'dd'), 'dd', 'disabled Telex passes ASCII through');
+setTelexEnabled(true);
+assert.equal(telexObserved, true);
+unsubTelex();
+
 markModuleStudied('grammar', now, mockStorage);
 mem.set('viet_srs_flashcards', JSON.stringify({ w1: { reviews: 2, interval: 16, dueDate: now - 1000 } }));
 mem.set('viet_listening_study_v1', JSON.stringify({ l1: { level: 1, due: now - 1000, earned: true } }));
+mem.set('viet_quest_progress_v2', JSON.stringify({ nodes: { 'u1-n1': { done: true } }, mistakesBank: { q1: { q: { id: 'q1' }, dueAt: now - 500 } } }));
+mem.set('viet_bridge_v1_grammar', JSON.stringify({ level: 1, due: now - 500, completed: 1 }));
+mem.set('viet_kp_mastered_v1_grammar', JSON.stringify([0, 1, 2]));
+mem.set('viet_global_bookmarks', JSON.stringify([{ id: 'b1', viet: 'cảm ơn' }]));
 const unified = collectSiteLearningState(now, mockStorage);
-assert.equal(unified.totalDue, 2, 'aggregates due items across modules');
+assert.equal(unified.totalDue, 4, 'aggregates due items across flashcards, listening, quest & knowledge bridge');
 assert.equal(unified.moduleProgress.grammar, '已練 1 次');
+assert.equal(unified.moduleProgress.quest, '1 / 32 關');
+assert.equal(unified.knowledge.masteredPoints, 3);
+assert.equal(unified.bookmarkCount, 1);
 assert.ok(unified.moduleProgress.flashcards.includes('已練 1 詞'));
 mem.clear();
 

@@ -21,6 +21,7 @@ await build({
   logLevel: 'error'
 });
 const { audioEngine } = await import(pathToFileURL(bundle).href);
+await audioEngine.ensureManifest?.();
 
 const zh = new Map();
 const vi = new Map();

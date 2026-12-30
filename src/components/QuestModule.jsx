@@ -12,6 +12,7 @@ import {
   finalizeSession, checkpointSession, normalizeText, MAX_HEARTS, DAILY_XP_GOAL, localDateKey, getDueMistakes
 } from '../utils/questEngine';
 import { audioEngine } from '../services/audioEngine';
+import { applyTelexIfEnabled } from '../utils/vietTelex.js';
 import './QuestModule.css';
 import { speechLanguage, readableAnswer, repairAdvice } from '../utils/questLearning';
 
@@ -834,10 +835,10 @@ export function QuestModule({ selectedAccent = 'north', updateUserStats }) {
                         type="text"
                         className="quest-text-input"
                         aria-label="輸入越南語答案"
-                        placeholder="請在此輸入答案..."
+                        placeholder="請在此輸入答案（支援內建 Telex）..."
                         value={userAnswer}
                         disabled={!!feedback}
-                        onChange={(e) => setUserAnswer(e.target.value)}
+                        onChange={(e) => { const raw = e.target.value; setUserAnswer(prev => applyTelexIfEnabled(prev, raw)); }}
                       />
 
                       {/* Quick Diacritics Bar for Typing Vietnamese easily */}

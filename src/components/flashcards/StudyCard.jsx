@@ -4,6 +4,7 @@ import { audioEngine } from '../../services/audioEngine';
 import {
   RATINGS, TONES, previewIntervals, buildOptions, diagnoseConfusion, compareVietnamese, toneOf
 } from '../../services/flashcardScheduler';
+import { applyTelexIfEnabled } from '../../utils/vietTelex.js';
 import { ToneWord, ToneRibbon, AudioButtons, CardDetails } from './VocabParts';
 
 const MODE_PROMPT = {
@@ -27,7 +28,7 @@ function Repair({word}) {
   }}>
     <label>再寫一次 · 不影響本次評分
       <input lang="vi" value={value} autoComplete="off" spellCheck={false}
-        onChange={e=>{setValue(e.target.value);setMessage('');}} />
+        onChange={e=>{const raw=e.target.value;setValue(prev=>applyTelexIfEnabled(prev,raw));setMessage('');}} />
     </label>
     <button type="submit" disabled={!value.trim()}>核對訂正</button>
     <span role="status">{message}</span>
@@ -285,13 +286,13 @@ export const StudyCard = ({ card, srs, mode, pool, accent, activeKey, learningMo
             id={`fs-type-${card.id}`}
             ref={inputRef}
             value={typed}
-            onChange={(e) => setTyped(e.target.value)}
+            onChange={(e) => { const raw = e.target.value; setTyped(prev => applyTelexIfEnabled(prev, raw)); }}
             disabled={!!typedResult}
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
             lang="vi"
-            placeholder="例如：cam on 或 cảm ơn"
+            placeholder="例如：cảm ơn（支援內建 Telex）"
           />
           {!typedResult && <button type="submit" className="fs-primary" disabled={!typed.trim()}>檢查</button>}
         </form>

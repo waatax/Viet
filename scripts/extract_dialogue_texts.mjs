@@ -46,6 +46,7 @@ await build({
 });
 
 const mod = await import(pathToFileURL(bundlePath).href);
+await mod.audioEngine?.ensureManifest?.();
 const { audioEngine, situationalScenarios, SITUATIONAL_TOPICS, numbersAndCurrency, multiScenarios, FAST_TRACK_DAYS, SYMPTOM_POINT_SPEAK_LIST, EMERGENCY_CARDS, SCENARIO_EXEGESIS, EXTRA_PLAYBACK_LESSONS, practicalPhrases, knowledgeGuides, speakableVi, listeningChecks } = mod;
 
 const groups = [];

@@ -9,6 +9,7 @@ fs.mkdirSync('scripts/cache', { recursive: true });
 const bundle = path.resolve('scripts/cache/learning-audio.mjs');
 await build({ entryPoints: ['src/services/audioEngine.js'], bundle: true, format: 'esm', platform: 'node', outfile: bundle, define: { 'import.meta.env': '{"BASE_URL":"/Viet/"}' }, logLevel: 'error' });
 const { audioEngine } = await import(pathToFileURL(bundle).href);
+await audioEngine.ensureManifest?.();
 const zh = new Map(), viMissing = new Map();
 const add = (raw, lang = speechLanguage(raw)) => {
   const cleaned = lang === 'zh' ? audioEngine.cleanNativeText(raw, 'zh') : audioEngine.cleanText(raw);

@@ -318,3 +318,35 @@ export function applyToneToEnd(text, toneKey) {
   cleaned[target] = combineLetterTone(cleaned[target], TONE_MARKS[key]);
   return prefix + cleaned.join('') + trailing;
 }
+
+export const TELEX_STORAGE_KEY = 'viet_telex_enabled';
+const telexListeners = new Set();
+
+export function isTelexEnabled() {
+  try {
+    return globalThis.localStorage?.getItem(TELEX_STORAGE_KEY) !== 'false';
+  } catch {
+    return true;
+  }
+}
+
+export function setTelexEnabled(enabled) {
+  const next = Boolean(enabled);
+  try {
+    globalThis.localStorage?.setItem(TELEX_STORAGE_KEY, String(next));
+  } catch { /* Private browsing fallback. */ }
+  telexListeners.forEach(fn => {
+    try { fn(next); } catch { /* Ignore subscriber error. */ }
+  });
+  return next;
+}
+
+export function subscribeTelex(listener) {
+  telexListeners.add(listener);
+  return () => telexListeners.delete(listener);
+}
+
+export function applyTelexIfEnabled(previousValue, nextValue) {
+  return isTelexEnabled() ? applyTelexInput(previousValue, nextValue) : String(nextValue ?? '');
+}
+

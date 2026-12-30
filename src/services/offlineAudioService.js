@@ -156,6 +156,7 @@ class OfflineAudioService {
       return { total: 0, cached: 0 };
     }
 
+    if (typeof audioEngine.ensureManifest === 'function') await audioEngine.ensureManifest();
     const { urls: urlList, missingCount } = resolveScenarioAudio(lines, accent);
     const total = urlList.length + missingCount;
     let completed = missingCount;
@@ -193,6 +194,7 @@ class OfflineAudioService {
       return { total: 0, cachedCount: 0, isFullyCached: false, percent: 0 };
     }
 
+    if (typeof audioEngine.ensureManifest === 'function') await audioEngine.ensureManifest();
     const { urls: urlList, missingCount } = resolveScenarioAudio(lines, accent);
     if (urlList.length + missingCount === 0) {
       return { total: 0, cachedCount: 0, isFullyCached: false, percent: 0 };

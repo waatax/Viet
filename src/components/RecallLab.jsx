@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Sprout, Volume2 } from 'lucide-react';
 import { audioEngine } from '../services/audioEngine';
 import { TONES, toneOf, removeTones, removeAllMarks } from '../services/flashcardScheduler';
+import { applyTelexIfEnabled } from '../utils/vietTelex.js';
 import './RecallLab.css';
 
 const normalize = s => s.normalize('NFC').trim().toLowerCase();
@@ -66,7 +67,7 @@ function Round({rows,unit,accent}) {
       {spelling&&!result&&!hint&&<button onClick={()=>setHint(true)}>提示字母</button>}
     </div>
     {!result && (spelling ? <form onSubmit={e=>{e.preventDefault();check(typed);}}>
-      <input aria-label="補寫一個越文音節，含聲調" placeholder="填入一個音節，含聲調" lang="vi" autoComplete="off" spellCheck={false} value={typed} onChange={e=>setTyped(e.target.value)}/>
+      <input aria-label="補寫一個越文音節，含聲調" placeholder="填入一個音節，支援 Telex 聲調" lang="vi" autoComplete="off" spellCheck={false} value={typed} onChange={e=>{const raw=e.target.value;setTyped(prev=>applyTelexIfEnabled(prev,raw));}}/>
       <button className="rl-go" disabled={!typed.trim()}>核對</button>
     </form> : <><small>標記處已隱藏聲調。聽原句，選出這個音節的聲調。</small>
       <div className="rl-tones">{Object.keys(signs).map(id=><button key={id} onClick={()=>check(id)}>{toneLabel(id)}</button>)}</div></>)}

@@ -40,6 +40,7 @@ await build({
   logLevel: 'error'
 });
 const m = await import(pathToFileURL(outfile).href);
+await m.audioEngine?.ensureManifest?.();
 fs.rmSync(tmp, { recursive: true, force: true });
 
 const { knowledgeGuides, curriculumStages, knowledgeMaps, SYLLABUS_REGISTRY, situationalScenarios, audioEngine, ext } = m;

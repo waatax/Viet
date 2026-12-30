@@ -5,6 +5,7 @@ import modelAudio from '../data/sentenceFirstAudio.json';
 import { previewIntervals, RATINGS } from '../services/flashcardScheduler.js';
 import { audioEngine } from '../services/audioEngine';
 import { sentenceMatches } from '../services/sentenceFirstProgress.js';
+import { applyTelexIfEnabled } from '../utils/vietTelex.js';
 
 export function SentenceAudio({ text, accent, rate = 1, onUnavailable }) {
   const [status, setStatus] = useState('');
@@ -206,8 +207,9 @@ export function SentencePractice({ item, mode, skill, accent, card, turn, onAnsw
     </div>}
     {!flash && !listeningChoice && mode !== 'arrange' && !result && <form onSubmit={event => { event.preventDefault(); check(value); }}>
       {speaking && <SentenceMic onResult={transcript => { setValue(transcript); setSpoken(true); }} />}
-      <label className="sf-field"> {speaking ? '辨識結果或輸入文字' : '輸入越語'}
-        <input lang="vi" value={value} autoComplete="off" spellCheck={false} onChange={event => { setValue(event.target.value); setSpoken(false); }} />
+      <label className="sf-field"> {speaking ? '辨識結果或輸入文字' : '輸入越語（支援內建 Telex）'}
+        <input lang="vi" value={value} autoComplete="off" spellCheck={false}
+          onChange={event => { const raw = event.target.value; setValue(prev => applyTelexIfEnabled(prev, raw)); setSpoken(false); }} />
       </label>
       <div className="sf-actions">
         <button type="submit" className="sf-primary" disabled={!value.trim()}>送出對照</button>

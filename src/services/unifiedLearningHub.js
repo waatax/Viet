@@ -1,6 +1,7 @@
 // Lightweight read-only cross-site progress aggregator & unified daily review queue.
-// Intentionally avoids importing heavy lesson/sentence data arrays to keep initial bundle lean.
+// Covers all 8 review/progress engines without importing heavy lesson/vocab data arrays.
 
+import { MODULE_IDS } from '../config/navigation.js';
 import { JOURNEY_SCENES } from '../data/conversationJourney.js';
 import { loadJourneyRecord } from './conversationJourney.js';
 import { loadMastery, masteryOverview } from './masteryEngine.js';
@@ -9,9 +10,13 @@ export const MODULE_STUDY_KEY = 'viet_module_study_v1';
 const SENTENCE_STORAGE_KEY = 'viet_sentence_first_v1';
 const FLASHCARD_SRS_KEY = 'viet_srs_flashcards';
 const LISTENING_STUDY_KEY = 'viet_listening_study_v1';
+const QUEST_STORAGE_KEY = 'viet_quest_progress_v2';
+const BOOKMARKS_KEY = 'viet_global_bookmarks';
 const SENTENCE_SKILLS = new Set(['read', 'recall', 'listen', 'speak', 'apply']);
 const TOTAL_SENTENCES = 330;
 const TOTAL_LISTENING = 48;
+const TOTAL_QUEST_NODES = 32;
+const TOTAL_KNOWLEDGE_POINTS = 200;
 
 function safeGet(storage, key) {
   try {
@@ -94,8 +99,50 @@ function readListeningSummary(storage, now) {
   }
 }
 
+function readQuestSummary(storage, now) {
+  try {
+    const raw = JSON.parse(safeGet(storage, QUEST_STORAGE_KEY));
+    if (!raw || typeof raw !== 'object') return { doneNodes: 0, dueMistakes: 0, total: TOTAL_QUEST_NODES };
+    const doneNodes = Object.values(raw.nodes || {}).filter(node => node?.done).length;
+    const dueMistakes = Object.values(raw.mistakesBank || {})
+      .filter(rec => rec?.q && (!rec.dueAt || rec.dueAt <= now)).length;
+    return { doneNodes, dueMistakes, total: TOTAL_QUEST_NODES };
+  } catch {
+    return { doneNodes: 0, dueMistakes: 0, total: TOTAL_QUEST_NODES };
+  }
+}
+
+function readKnowledgeSummary(storage, now) {
+  let masteredPoints = 0;
+  let dueBridges = 0;
+  let firstDueModule = null;
+  for (const id of MODULE_IDS) {
+    try {
+      const pts = JSON.parse(safeGet(storage, `viet_kp_mastered_v1_${id}`));
+      if (Array.isArray(pts)) masteredPoints += Math.min(10, new Set(pts).size);
+    } catch { /* ignore */ }
+    try {
+      const bridge = JSON.parse(safeGet(storage, `viet_bridge_v1_${id}`));
+      if (bridge && Number.isFinite(bridge.due) && bridge.due > 0 && bridge.due <= now) {
+        dueBridges += 1;
+        if (!firstDueModule) firstDueModule = id;
+      }
+    } catch { /* ignore */ }
+  }
+  return { masteredPoints, totalPoints: TOTAL_KNOWLEDGE_POINTS, dueBridges, firstDueModule };
+}
+
+function readBookmarkCount(storage) {
+  try {
+    const raw = JSON.parse(safeGet(storage, BOOKMARKS_KEY));
+    return Array.isArray(raw) ? raw.length : 0;
+  } catch {
+    return 0;
+  }
+}
+
 /**
- * Aggregates live progress & due reviews across all core learning engines on the site.
+ * Aggregates live progress & due reviews across all 8 learning engines on the site.
  */
 export function collectSiteLearningState(now = Date.now(), storage) {
   const masteryState = loadMastery(storage);
@@ -116,6 +163,9 @@ export function collectSiteLearningState(now = Date.now(), storage) {
   const sentences = readSentenceSummary(storage, now);
   const listening = readListeningSummary(storage, now);
   const flashcards = readFlashcardSummary(storage, now);
+  const quest = readQuestSummary(storage, now);
+  const knowledge = readKnowledgeSummary(storage, now);
+  const bookmarkCount = readBookmarkCount(storage);
   const studyLog = loadModuleStudyLog(storage);
 
   const dueQueue = [];
@@ -169,12 +219,33 @@ export function collectSiteLearningState(now = Date.now(), storage) {
       unitText: '張到期',
     });
   }
+  if (quest.dueMistakes > 0) {
+    dueQueue.push({
+      id: 'due-quest',
+      tab: 'quest',
+      destination: undefined,
+      label: '越語闖關：錯題庫複習',
+      count: quest.dueMistakes,
+      unitText: '題到期',
+    });
+  }
+  if (knowledge.dueBridges > 0 && knowledge.firstDueModule) {
+    dueQueue.push({
+      id: 'due-knowledge',
+      tab: knowledge.firstDueModule,
+      destination: undefined,
+      label: '知識圖解：到期口說檢核',
+      count: knowledge.dueBridges,
+      unitText: '單元到期',
+    });
+  }
 
   const moduleProgress = {
     mastery: `${mastery.done} / ${mastery.total} 單元`,
     session: `${journeyDone} / ${JOURNEY_SCENES.length} 幕`,
     sentences: `${sentences.done} / ${sentences.total} 句`,
     listen: `${listening.completed} / ${listening.total} 課`,
+    quest: `${quest.doneNodes} / ${quest.total} 關`,
     flashcards: flashcards.reviewed > 0 ? `已練 ${flashcards.reviewed} 詞（精熟 ${flashcards.mastered}）` : '10,000 高頻詞庫',
   };
 
@@ -188,6 +259,8 @@ export function collectSiteLearningState(now = Date.now(), storage) {
     mastery,
     dueQueue,
     totalDue: dueQueue.reduce((sum, item) => sum + item.count, 0),
+    knowledge,
+    bookmarkCount,
     moduleProgress,
     studyLog,
     studiedModulesCount: Object.keys(studyLog).length,

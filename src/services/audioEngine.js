@@ -11,8 +11,8 @@
  * 7. State Management: Event subscription for active audio status, playing animation, and speed control
  */
 
-import audioManifest from '../data/audioManifest.json';
-import audioManifestZh from '../data/audioManifestZh.json';
+// Audio manifests (1.93 MB combined) load dynamically via ensureManifest() so initial
+// page render does not block on downloading/parsing 22k+ audio entries.
 
 class AudioEngine {
   constructor() {
@@ -23,7 +23,9 @@ class AudioEngine {
     this.synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
     this.voices = [];
     this.hasNativeVietVoice = false;
-    this.manifest = audioManifest || {};
+    this.manifest = {};
+    this.manifestLoaded = false;
+    this.manifestPromise = null;
     this.normalizedManifest = new Map();
     this.zhManifest = new Map();
     this.sessionId = 0;
@@ -32,9 +34,7 @@ class AudioEngine {
     // same element keep playing later clips from timers, so sequenced dialogues don't get blocked on iOS.
     this.mediaEl = null;
     this.stopListeners = new Set();
-    
-    this.initManifest();
-    
+
     this.speechRate = 1.0;
     if (typeof window !== 'undefined') {
       try {
@@ -59,8 +59,38 @@ class AudioEngine {
         this.synth.onvoiceschanged = () => this.initVoices();
       }
       this.setupUserGestureUnlock();
+      this.scheduleManifestWarmup();
     }
     this.offlineService = null;
+  }
+
+  scheduleManifestWarmup() {
+    if (typeof window === 'undefined' || this.manifestLoaded) return;
+    const warm = () => { this.ensureManifest(); };
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(warm, { timeout: 1800 });
+    } else {
+      setTimeout(warm, 600);
+    }
+  }
+
+  ensureManifest() {
+    if (this.manifestLoaded) return Promise.resolve();
+    if (!this.manifestPromise) {
+      this.manifestPromise = Promise.all([
+        import('../data/audioManifest.json'),
+        import('../data/audioManifestZh.json')
+      ])
+        .then(([viMod, zhMod]) => {
+          this.manifest = viMod?.default || viMod || {};
+          this.initManifest(zhMod?.default || zhMod || {});
+          this.manifestLoaded = true;
+        })
+        .catch(() => {
+          this.manifestPromise = null;
+        });
+    }
+    return this.manifestPromise;
   }
 
   setOfflineService(service) {
@@ -198,7 +228,7 @@ class AudioEngine {
   }
 
 
-  initManifest() {
+  initManifest(zhData = {}) {
     if (this.manifest) {
       Object.entries(this.manifest).forEach(([text, file]) => {
         if (text && file) {
@@ -216,7 +246,7 @@ class AudioEngine {
         }
       });
     }
-    Object.entries(audioManifestZh || {}).forEach(([text, file]) => {
+    Object.entries(zhData || {}).forEach(([text, file]) => {
       if (!text || !file) return;
       const key = String(text).normalize('NFC').trim();
       this.zhManifest.set(key, file);
@@ -481,6 +511,12 @@ class AudioEngine {
    */
   preload(rawText, options = {}) {
     if (!rawText || typeof window === 'undefined') return;
+    if (!this.manifestLoaded) {
+      this.ensureManifest().then(() => {
+        if (this.manifestLoaded) this.preload(rawText, options);
+      });
+      return;
+    }
     const accent = options.accent || 'north';
     const lang = options.lang || 'vi';
     let manifestFile = null;
@@ -506,6 +542,31 @@ class AudioEngine {
         } catch (e) {}
       }
     }
+  }
+
+  dispatchResolvedPlayback(manifestFile, cleanedText, rate, fileRate, accent, options, session) {
+    if (this.sessionId !== session) return;
+    if (manifestFile) {
+      const audioPath = this.buildAudioUrl(manifestFile);
+      this.playLocalFile(audioPath, fileRate, options, session)
+        .catch((err) => {
+          if (this.sessionId !== session) return;
+          if (err?.name === 'AbortError') return;
+          const relativeAudioPath = `./audio/${manifestFile}`;
+          if (relativeAudioPath !== audioPath) {
+            this.playLocalFile(relativeAudioPath, fileRate, options, session)
+              .catch((err2) => {
+                if (this.sessionId !== session) return;
+                if (err2?.name === 'AbortError') return;
+                this.fallbackSpeech(cleanedText, rate, { ...options, accent }, session);
+              });
+          } else {
+            this.fallbackSpeech(cleanedText, rate, { ...options, accent }, session);
+          }
+        });
+      return;
+    }
+    this.fallbackSpeech(cleanedText, rate, { ...options, accent }, session);
   }
 
   /**
@@ -534,6 +595,8 @@ class AudioEngine {
     const defaultBaseRate = accent === 'south' ? 1.04 : 0.96;
     const rate = options.rate || (this.speechRate && this.speechRate !== 1.0 ? this.speechRate : defaultBaseRate);
     const key = options.key || rawText;
+    // Native-language clips are recorded at natural speed; never slow the translation down
+    const fileRate = lang === 'vi' ? rate : (options.rate || 1.0);
 
     this.notifyState({
       isPlaying: true,
@@ -545,39 +608,28 @@ class AudioEngine {
 
     if (options.onStart) options.onStart();
 
-    // 1. Priority 0: Pre-bundled audio bank (Vietnamese with accent awareness, zh-TW narration bank)
-    {
-      const manifestFile = options.localFile || (lang === 'vi'
-        ? (this.resolveManifestFile(cleanedText, accent) || this.resolveManifestFile(rawText, accent))
-        : this.resolveNativeFile(rawText, lang));
-      // Native-language clips are recorded at natural speed; never slow the translation down
-      const fileRate = lang === 'vi' ? rate : (options.rate || 1.0);
-
-      if (manifestFile) {
-        const audioPath = this.buildAudioUrl(manifestFile);
-        this.playLocalFile(audioPath, fileRate, options, session)
-          .catch((err) => {
-            if (this.sessionId !== session) return;
-            if (err?.name === 'AbortError') return;
-            // Secondary relative attempt in case BASE_URL pathing differs on current origin
-            const relativeAudioPath = `./audio/${manifestFile}`;
-            if (relativeAudioPath !== audioPath) {
-              this.playLocalFile(relativeAudioPath, fileRate, options, session)
-                .catch((err2) => {
-                  if (this.sessionId !== session) return;
-                  if (err2?.name === 'AbortError') return;
-                  this.fallbackSpeech(cleanedText, rate, { ...options, accent }, session);
-                });
-            } else {
-              this.fallbackSpeech(cleanedText, rate, { ...options, accent }, session);
-            }
-          });
-        return;
-      }
+    // 1. Priority 0a: Direct localFile bypasses manifest lookup completely (0ms startup)
+    if (options.localFile) {
+      this.dispatchResolvedPlayback(options.localFile, cleanedText, rate, fileRate, accent, options, session);
+      return;
     }
 
-    // 2. Fallback: Web Speech API or Online Stream
-    this.fallbackSpeech(cleanedText, rate, { ...options, accent }, session);
+    // 2. Priority 0b: Synchronous manifest hit once lazy manifest is warm
+    const resolveFromManifest = () => (lang === 'vi'
+      ? (this.resolveManifestFile(cleanedText, accent) || this.resolveManifestFile(rawText, accent))
+      : this.resolveNativeFile(rawText, lang));
+
+    if (this.manifestLoaded) {
+      this.dispatchResolvedPlayback(resolveFromManifest(), cleanedText, rate, fileRate, accent, options, session);
+      return;
+    }
+
+    // 3. First-tap before idle warmup completed: prime media element inside gesture, then play
+    if (typeof window !== 'undefined') this.getMediaElement();
+    this.ensureManifest().then(() => {
+      if (this.sessionId !== session) return;
+      this.dispatchResolvedPlayback(resolveFromManifest(), cleanedText, rate, fileRate, accent, options, session);
+    });
   }
 
   /**
