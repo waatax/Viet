@@ -7,7 +7,7 @@ import { isPlainChunk } from '../data/mastery/course.js';
 import { STAGE_MATERIALS } from '../data/mastery/materials.js';
 import { STAGE_BY_ID } from '../data/mastery/stages.js';
 import {
-  buildPlacementReport, compareText, feedbackPrompt, PASS, reviewWriting,
+  buildPlacementReport, compareText, feedbackPrompt, LINTS, PASS, reviewWriting,
   speakingFeedbackPrompt, summarizeDiff, words,
 } from '../services/masteryEngine.js';
 import { audioEngine } from '../services/audioEngine';
@@ -19,7 +19,7 @@ import {
 const DRAFTS = 'viet_mastery_drafts';
 const percent = value => `${Math.round(value * 100)}%`;
 const KIND_TEXT = { ok: '正確', tone: '聲調不同', mark: '母音或 đ 不同', wrong: '用字不同', missing: '漏掉', extra: '多出來' };
-const PLACEMENT_KIND_LABEL = { listen: '聽力辨識', read: '閱讀理解', usage: '語法與語用' };
+const PLACEMENT_KIND_LABEL = { listen: '聽力辨識', read: '閱讀理解', usage: '語法結構', pragmatics: '語用與文化' };
 
 function useGlobalTelex() {
   const [enabled, setEnabled] = useState(isTelexEnabled);
@@ -597,7 +597,7 @@ export function WriteStep({ unit, accent, onResult }) {
       </ul>
       {review.copied && <p>這篇和範文幾乎相同。換成你自己的經驗再寫一次。</p>}
       {review.hints.map(hint => <p key={hint}>華語負遷移提醒：{hint}</p>)}
-      <p className="sf-note">程式只檢查篇幅、聲調符號、目標句構與 24 項常見華語負遷移；語意自然度請用上方的「複製母語批改提示詞」或請母語老師審閱。</p>
+      <p className="sf-note">程式只檢查篇幅、聲調符號、目標句構與 {LINTS.length} 項常見華語負遷移；語意自然度請用上方的「複製母語批改提示詞」或請母語老師審閱。</p>
     </div>}
     {showModel && <section className="sf-reference ms-noticing-compare">
       <h3>我的草稿 vs. 參考範文（Noticing 差距比對）</h3>
@@ -670,7 +670,7 @@ export function PlacementStep({ items, accent, onDone }) {
     }
   };
   return <>
-    <p>最多 {items.length} 題（每階段涵蓋聽力、閱讀、語法語用 3 題）。不會就選「不確定」；單一階段答對 2 題以上即晉級，遇到不穩的階段會自動定位起點並產生三軸能力報告。</p>
+    <p>最多 {items.length} 題（每階段涵蓋聽力、閱讀、語法結構、語用文化 4 題）。不會就選「不確定」；單一階段答對 3 題以上即晉級，遇到不穩的階段會自動定位起點並產生四軸能力報告。</p>
     <p className="sf-note">目前題目：{STAGE_BY_ID[item.stage].cefr}・{STAGE_BY_ID[item.stage].name}・{PLACEMENT_KIND_LABEL[item.kind] || '綜合'}（第 {index + 1} / {items.length} 題）</p>
     <progress max={items.length} value={index} aria-label="檢測進度" />
     <div key={index}>

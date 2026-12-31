@@ -137,7 +137,7 @@ export default function MasteryStudio({ view, unitId, accent, onNavigate, onOpen
       <div className="sf-actions">
         {overview.unit && <button type="button" className="sf-primary" onClick={() => onOpen({ unit: overview.unit.id, view: overview.skill })}>{overview.started ? '繼續主線學習' : '從零開始'}<ArrowRight size={18} aria-hidden="true" /></button>}
         <button type="button" onClick={() => onOpen({ view: 'materials' })}>看學習資料方案</button>
-        <button type="button" onClick={() => onOpen({ view: 'placement' })}>三軸程度檢測</button>
+        <button type="button" onClick={() => onOpen({ view: 'placement' })}>四軸程度檢測</button>
       </div>
     </div><figure><img alt="" src={import.meta.env.BASE_URL + 'images/scenarios/market.jpg'} width="600" height="415" /></figure></header>
 
@@ -150,14 +150,14 @@ export default function MasteryStudio({ view, unitId, accent, onNavigate, onOpen
     {warning}
 
     {activeHub === 'placement' && <section className="sf-content">
-      <h2>三軸程度檢測（聽力・閱讀・語法語用）</h2>
+      <h2>四軸程度檢測（聽力・閱讀・語法結構・語用文化）</h2>
       {result ? <div className="sf-reference ms-placement-report"><h3>建議從「{STAGE_BY_ID[result.stage].name}（{STAGE_BY_ID[result.stage].cefr}）」開始</h3>
         <p>{STAGE_BY_ID[result.stage].promise}</p>
         <dl className="sf-skill-grid">{result.axes.map(axis => <div key={axis.key}>
           <dt>{axis.label}</dt>
           <dd><strong>{axis.correct} / {axis.total}</strong>（{axis.total ? `${Math.round(axis.rate * 100)}%` : '—'}）</dd>
         </div>)}</dl>
-        {result.weakest && <p className="sf-note">優先補強軸向：<strong>{result.weakest.label}</strong>。檢測涵蓋聽、讀與語法語用；若開口或長篇寫作較生疏，從前一階段開始會更穩。</p>}
+        {result.weakest && <p className="sf-note">優先補強軸向：<strong>{result.weakest.label}</strong>。檢測涵蓋聽、讀、語法結構與語用文化；若開口或長篇寫作較生疏，從前一階段開始會更穩。</p>}
         <div className="sf-actions"><button type="button" className="sf-primary" onClick={() => {
           commit({ type: 'start', stage: result.stage });
           setResult(null);

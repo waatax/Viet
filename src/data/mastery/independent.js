@@ -18,6 +18,7 @@ export const independentSource = String.raw`
 - 習慣用 thường、luôn、nào … cũng；領悟用 mãi đến khi … mới。
 - 直接引一句話，比形容「她很愛我」更有力。
 - 結尾回到現在：bây giờ …，nhưng mỗi lần … lại …。
+- 留意南北詞彙色差：河內人說 bát phở、đầu ngõ，胡志明市則說 tô phở、đầu hẻm，讀故事時同步累積雙腔感。
 ? Vì sao bà nói “Bà no rồi”? | Vì bà muốn nhường phần ngon cho cháu | Vì bà không thích ăn phở | Vì bà đã ăn sáng ở nhà | 文中沒有明說。從「總是把最好的肉夾給我」和「後來才懂」可以推論，外婆是捨不得吃。
 ? “Mãi đến khi đi học xa, tôi mới hiểu” cho biết điều gì? | Tác giả hiểu ra khá muộn | Tác giả hiểu ngay lúc đó | Tác giả vẫn chưa hiểu | mãi đến khi … mới 強調事情發生得晚。
 ? Quán phở bây giờ thế nào? | Đã đóng cửa | Đông khách hơn trước | Chuyển sang phố khác | bây giờ quán đã đóng cửa。
@@ -155,6 +156,38 @@ x Tôi yêu cầu bạn trả tiền lại nha! (正式信) | Tôi đề nghị 
 x Dù bận rộn, nhưng Tết là vẫn quan trọng. | Dù bận rộn, Tết vẫn quan trọng. | dù … vẫn …；形容詞前不加 là。
 x Mọi nhà đều cũng dọn dẹp. | Nhà nào cũng dọn dẹp. | đều 與 cũng 不疊用。用 nào cũng 或 đều 擇一。
 
+# b1-health-habit|健康作息與壓力調節|Sức khỏe và thói quen tốt|f
+= Trước đây, vì công việc bận rộn nên tôi thường xuyên thức khuya và bỏ bữa sáng. | 以前因為工作忙碌，我經常熬夜而且不吃早餐。
+=* Hậu quả là ban ngày tôi lúc nào cũng uể oải, rất khó tập trung vào việc quan trọng. | 結果白天我總是沒精神，很難專注在重要的工作上。
+= Một lần khám sức khỏe định kỳ, bác sĩ nhắc tôi rằng nếu không sớm điều chỉnh thì dạ dày sẽ có vấn đề. | 有一次定期健康檢查，醫生提醒我如果不早點調整，胃會出毛病。
+=* Từ đó, thay vì lướt điện thoại đến nửa đêm, tôi đặt lịch tắt màn hình lúc mười một giờ. | 從那之後，我不再滑手機到半夜，改成訂好十一點關掉螢幕的規律。
+= Mỗi tuần ba buổi, tôi đi bộ nhanh nửa tiếng ở công viên gần nhà để giảm căng thẳng. | 每週三次，我會在家附近公園快走半小時來紓解壓力。
+= Ban đầu việc duy trì thói quen mới khá vất vả, nhất là những hôm trời mưa hoặc phải tăng ca. | 一開始維持新習慣相當辛苦，尤其是下雨或得加班的日子。
+=* Tuy nhiên, chỉ sau hai tháng, giấc ngủ của tôi sâu hơn hẳn và tinh thần cũng thoải mái hơn nhiều. | 不過才兩個月後，我的睡眠明顯變深，精神也輕鬆許多。
+= Tôi nhận ra giữ sức khỏe không cần những thay đổi lớn lao, mà bắt đầu từ những việc nhỏ làm đều mỗi ngày. | 我體會到維持健康不需要驚天動地的改變，而是從每天穩定做的小事開始。
++ thức khuya / bỏ bữa sáng | 熬夜／略過早餐 | 談現代人作息痛點的高頻動詞組
++ hậu quả là | 結果是（負面後果） | 漢越詞「後果」，引出不良影響
++ thay vì … | 與其……不如／不再……而改為 | 提出生活調整與建議的核心句型
++ giảm căng thẳng | 減輕壓力、紓壓 | căng thẳng 是緊繃、壓力大
++ duy trì thói quen | 維持習慣 | duy trì（維持）是 B1 必備抽象動詞
+! 談個人改變與給生活建議的 B1 結構
+- 過去壞習慣（trước đây … thường xuyên …）→ 轉折警訊（hậu quả là … / bác sĩ nhắc …）→ 具體新做法（từ đó, thay vì … tôi …）→ 實際成效與體悟（tuy nhiên chỉ sau … tôi nhận ra …）。
+- 區分 kết quả（中性或正面「結果」）與 hậu quả（負面「後果」）：生病、延誤、沒精神用 hậu quả 最準確。
+- 向朋友提建議時，用 thay vì … hãy …（與其……不如……）比命令句 Đừng… 更溫和、有說服力。
+- 「明顯……許多」可接 hơn hẳn（比之前明顯進步一大截），放在形容詞後：ngủ sâu hơn hẳn。
+? Nguyên nhân trực tiếp khiến tác giả quyết định thay đổi thói quen là gì? | Lời nhắc của bác sĩ trong lần khám sức khỏe định kỳ | Bạn bè rủ đi tập thể dục cùng | Công ty rút ngắn giờ làm việc | bác sĩ nhắc nếu không sớm điều chỉnh thì dạ dày sẽ có vấn đề。
+? Tác giả làm gì mỗi tuần ba buổi để giảm căng thẳng? | Đi bộ nhanh nửa tiếng ở công viên gần nhà | Ngủ bù vào cuối tuần | Uống nhiều cà phê buổi tối | đi bộ nhanh nửa tiếng ở công viên gần nhà để giảm căng thẳng。
+? Theo câu cuối, bí quyết giữ sức khỏe là gì? | Bắt đầu từ những việc nhỏ và làm đều mỗi ngày | Thay đổi hoàn toàn cuộc sống ngay trong một tuần | Mua thật nhiều thực phẩm đắt tiền | bắt đầu từ những việc nhỏ làm đều mỗi ngày。
+> Chia sẻ trong hai phút về một thói quen xấu bạn từng có, cách bạn thay đổi và lời khuyên cho người hay bị căng thẳng. | trước đây / hậu quả là / thay vì / giảm căng thẳng / duy trì thói quen / nhận ra
+< 寫一段約 100 字的短文，分享你或朋友如何改善作息或紓解壓力：寫出原本的困擾、一個具體替代做法（thay vì）、執行的困難與最後的收穫。 | 85 | Trước đây, tôi hay uống trà sữa mỗi chiều và ngồi làm việc liên tục nhiều giờ mà không đứng dậy. Hậu quả là tôi thường đau lưng và tối đến lại khó ngủ. Sau khi đọc bài viết về sức khỏe văn phòng, tôi quyết định thay đổi. Thay vì uống đồ ngọt, tôi mang theo bình nước lọc và đặt hẹn giờ đứng lên vươn vai sau mỗi tiếng. Tuần đầu việc duy trì thói quen này khá khó vì hay quên lúc bận. Tuy nhiên, chỉ sau một tháng, tôi thấy bớt mỏi vai gáy và làm việc tập trung hơn hẳn. Tôi nhận ra chỉ cần kiên trì từng chút một, sức khỏe sẽ cải thiện rõ rệt. | 以前我常每天下午喝奶茶，而且一坐就是好幾個小時不起來。結果常腰痠背痛，晚上又不好睡。讀了一篇職場健康文章後，我決定改變。與其喝甜飲，我改帶白開水並設鬧鐘每小時起身伸展。第一週維持這習慣很難，忙起來就忘。不過才一個月後，肩頸沒那麼痠，工作專注度明顯提高。我體會到只要一點一點堅持，健康就會明顯改善。
+~ 說明過去習慣或困擾 | trước đây|thường|hay
+~ 用 hậu quả 或 kết quả 說明影響 | hậu quả|kết quả|vì vậy|nên
+~ 用 thay vì 提出替代做法 | thay vì
+~ 提到維持或改善成效 | duy trì|cải thiện|hơn hẳn|giảm căng thẳng
+~ 有總結體悟 | nhận ra|hiểu ra|tuy nhiên
+x Hậu quả của việc tập thể dục đều đặn là sức khỏe rất tốt. | Kết quả của việc tập thể dục đều đặn là sức khỏe rất tốt. | hậu quả 專指負面後果；正面成果用 kết quả。
+x Tôi thay vì uống cà phê ban đêm, tôi uống nước ấm. | Thay vì uống cà phê ban đêm, tôi uống nước ấm. | 主語 tôi 放在後半句，不必在 thay vì 前重複寫。
+
 # b2-remote|遠距工作的利弊|Làm việc từ xa|f
 = Vài năm gần đây, làm việc từ xa không còn là chuyện lạ. | 近幾年，遠距工作已不是新鮮事。
 =* Người ủng hộ cho rằng hình thức này giúp tiết kiệm thời gian đi lại và tăng sự tập trung. | 支持者認為，這種形式節省通勤時間，並提高專注力。
@@ -173,6 +206,7 @@ x Mọi nhà đều cũng dọn dẹp. | Nhà nào cũng dọn dẹp. | đều �
 - 先公平介紹對方：người ủng hộ cho rằng …／không ít người lo ngại …。
 - 用 không … mà …（不是……而是……）把焦點移到你的論點。
 - 用 dĩ nhiên 承認例外，再用 vì thế 收束。có lẽ 讓結論留有餘地。
+- B2 寫作要刻意擺脫「絕對化口吻」：少用 tất cả / luôn luôn，改用 không ít、phần lớn、có lẽ 立刻顯得老練客觀。
 ? Luận điểm chính của tác giả là gì? | Cách tổ chức quan trọng hơn địa điểm | Làm ở văn phòng luôn hiệu quả hơn | Người trẻ không nên làm từ xa | 關鍵句是 vấn đề không nằm ở chỗ ngồi mà ở cách tổ chức công việc。
 ? Câu “Dĩ nhiên, người mới đi làm…” có vai trò gì? | Thừa nhận một ngoại lệ | Đưa ra kết luận | Phản bác người ủng hộ | 作者承認例外，使論證更公允。
 ? “Có lẽ” cho thấy thái độ thế nào? | Thận trọng | Chắc chắn tuyệt đối | Mỉa mai | có lẽ 是「也許」，語氣保留。
@@ -309,4 +343,37 @@ x Tôi lo rằng anh ấy sẽ tự ái vì anh ấy rất yêu bản thân. (�
 ~ 避免以偏概全 | không phải ai|tất nhiên|có lẽ|thường
 x Tôi nghĩ chị ấy đồng ý, nhưng thật ra không. (誤以為) | Tôi tưởng chị ấy đồng ý, nhưng thật ra không. | 事後證明錯的想法用 tưởng 最精確。
 x Để em đã xem. (先讓我看看) | Để em xem đã. | 表示「先做這件事」的 đã 放句尾。
+
+# b2-crisis-apology|危機處理與正式致歉信|Xử lý sự cố và xin lỗi đối tác|m
+= Kính gửi anh Khánh và toàn thể đội ngũ Công ty Minh Phát, | 慶先生暨明發公司全體團隊您好：
+=* Trước hết, thay mặt bộ phận vận hành, tôi xin gửi lời xin lỗi chân thành về sự cố giao nhầm mã hàng trong lô giao ngày 12 tháng 8 vừa qua. | 首先，謹代表營運部，針對 8 月 12 日批次誤送錯貨號之事故致上最誠摯的歉意。
+= Chúng tôi hiểu rằng sai sót này đã ảnh hưởng trực tiếp đến lịch chạy chuyền của quý công ty và xin nhận hoàn toàn trách nhiệm. | 我們深知此疏失已直接影響貴公司的產線排程，並願承擔全部責任。
+=* Qua kiểm tra nội bộ, nguyên nhân gốc rễ là hệ thống in tem đã tự động gọi nhầm tệp danh mục cũ sau bản cập nhật tối hôm trước. | 經內部清查，根本原因在於標籤列印系統在前晚更新後誤讀了舊版清單檔。
+= Để khắc phục ngay lập tức, chúng tôi đã điều xe chuyên dụng vận chuyển lô hàng thay thế và cam kết giao đến kho của anh trước 14 giờ hôm nay. | 為立即補救，我方已派遣專車運送替換貨品，並承諾於今日 14 時前送達貴司倉庫。
+= Toàn bộ chi phí vận chuyển hai chiều cùng chi phí thu hồi lô hàng lỗi sẽ do bên chúng tôi chi trả. | 所有雙向運費與不良批次回收費用均由我方全額負擔。
+=* Bên cạnh đó, chúng tôi xin áp dụng mức chiết khấu 5% cho đơn hàng này như một lời cam kết thiện chí. | 此外，我們願針對本筆訂單提供 5% 折扣，作為誠意補償。
+= Về dài hạn, chúng tôi đã bổ sung bước quét mã đối chiếu hai lớp trước khi xuất kho nhằm phòng ngừa sự cố tái diễn. | 長期而言，我們已於出庫前增設雙重掃碼核對程序，以防範事故重演。
+= Một lần nữa, chúng tôi thành thật xin lỗi và rất mong nhận được sự thông cảm của quý công ty. Trân trọng, Hoàng Nam | 再次誠摯致歉，敬請貴公司見諒。黃南 敬上
++ thay mặt | 代表（部門、團隊、公司） | 商務正式信函起手式
++ nhận hoàn toàn trách nhiệm | 承擔全部責任 | 危機溝通最忌推諉藉口，先扛責再解釋
++ nguyên nhân gốc rễ | 根本原因（Root Cause） | 製造業與專案事故報告必備詞
++ khắc phục ngay lập tức | 立即補救修復 | 漢越詞「克服」，用於故障與事故處理
++ áp dụng mức chiết khấu | 提供折扣折讓 | 商務補償用語，比 giảm giá 正式
++ phòng ngừa tái diễn | 防範重演 | 對外給客戶長期安心的關鍵語塊
+! 商務危機致歉信的五段專業結構
+- ① 立即致歉並扛責（xin gửi lời xin lỗi chân thành … xin nhận hoàn toàn trách nhiệm）→ ② 客觀說明根因不推託（qua kiểm tra nội bộ, nguyên nhân gốc rễ là …）→ ③ 立即止血與明確時限（để khắc phục ngay lập tức … cam kết trước …）→ ④ 費用與實質補償（toàn bộ chi phí … chiết khấu …）→ ⑤ 預防機制與致謝見諒（phòng ngừa tái diễn … sự thông cảm）。
+- 區分「解釋原因（nguyên nhân）」與「找藉口（biện minh）」：絕不怪罪客戶、供應商或單一員工，聚焦系統或流程漏洞。
+- 結尾用 sự thông cảm（見諒、體諒）與 Trân trọng，切忌在危機信件使用 nhé、nha 或 thông cảm nhé 等過於輕浮的口語。
+? Theo bức thư, nguyên nhân gốc rễ của sự cố là gì? | Hệ thống in tem gọi nhầm tệp danh mục cũ sau bản cập nhật | Tài xế giao nhầm địa chỉ kho hàng | Kho hàng hết tồn kho mã hàng mới | nguyên nhân gốc rễ là hệ thống in tem đã tự động gọi nhầm tệp danh mục cũ。
+? Bên gửi đưa ra biện pháp khắc phục tức thời và bồi thường nào? | Gửi xe chuyên dụng giao hàng thay thế trước 14 giờ, chịu phí vận chuyển và chiết khấu 5% | Đợi đến tuần sau mới giao lại cùng đơn hàng mới | Chỉ hoàn lại 50% tiền vận chuyển | 同時提供專車換貨、全額吸收雙向運費與 5% 折扣。
+? Biện pháp dài hạn nào được đưa ra để ngăn lỗi lặp lại? | Bổ sung bước quét mã đối chiếu hai lớp trước khi xuất kho | Thay toàn bộ nhân viên kho hàng | Ngừng cập nhật phần mềm vĩnh viễn | bổ sung bước quét mã đối chiếu hai lớp trước khi xuất kho。
+> Gọi điện khẩn cấp trong ba phút cho đối tác: xin lỗi vì giao thiếu hàng, nêu rõ nguyên nhân, cam kết giờ giao bổ sung, chịu phí phát sinh và giải thích cách phòng ngừa. | thay mặt / xin nhận hoàn toàn trách nhiệm / nguyên nhân gốc rễ / khắc phục ngay lập tức / cam kết trước / phòng ngừa tái diễn
+< 寫一封約 130 字的正式商業危機致歉信（例如線上系統中斷三小時或出貨誤貼標籤）：須包含誠摯承擔責任、根本原因、即時補救時限、補償方案與長期預防措施。 | 110 | Kính gửi chị Lan và quý đối tác, Thay mặt bộ phận kỹ thuật, tôi xin gửi lời xin lỗi chân thành về sự cố gián đoạn hệ thống đặt hàng từ 9 giờ đến 12 giờ sáng nay. Chúng tôi hiểu rằng việc này đã làm chậm tiến độ xử lý đơn của quý công ty và xin nhận hoàn toàn trách nhiệm. Qua kiểm tra, nguyên nhân gốc rễ là lỗi cấu hình máy chủ dự phòng khi lượng truy cập tăng đột biến. Để khắc phục ngay lập tức, đội ngũ đã khôi phục toàn bộ dữ liệu và cam kết hoàn tất kiểm tra an toàn trước 15 giờ hôm nay. Bên cạnh đó, chúng tôi xin miễn phí phí dịch vụ tháng này để bù đắp bất tiện. Về dài hạn, chúng tôi đã thiết lập hệ thống cảnh báo sớm nhằm phòng ngừa tái diễn. Rất mong nhận được sự thông cảm của quý công ty. Trân trọng, Tuấn | 蘭女士暨合作夥伴您好：謹代表技術部，針對今早 9 至 12 時訂購系統中斷事故致上誠摯歉意。我們深知此事拖延貴司訂單作業，並願承擔全部責任。經查，根因為流量驟增時備援主機設定異常。為立即補救，團隊已還原全部資料，並承諾今 15 時前完成安全檢查。此外，我們將免收本月服務費以作補償。長期方面，我們已建置預警機制防範重演。敬請貴司見諒。俊 敬上
+~ 正式稱呼與致歉扛責 | kính gửi|thay mặt|trách nhiệm
+~ 說明根本原因 | nguyên nhân
+~ 有即時補救與時限 | khắc phục|cam kết|trước
+~ 有實質補償或費用承擔 | chi phí|chiết khấu|miễn phí|bồi thường|bù đắp
+~ 有長期預防與見諒收尾 | phòng ngừa|tái diễn|thông cảm|trân trọng
+x Em xin lỗi cho chị về sự cố hôm qua nhé! (正式商務致歉信) | Tôi xin gửi lời xin lỗi chân thành đến chị về sự cố hôm qua. | 正式商務信件不用 xin lỗi cho 與口語 nhé，應使用 xin lỗi＋對象 或 gửi lời xin lỗi đến …。
+x Nguyên nhân gốc rễ là do lỗi của nhân viên kho không có kiểm tra. | Nguyên nhân gốc rễ là do quy trình kiểm tra trước khi xuất kho chưa có bước đối chiếu hai lớp. | 正式危機致歉不對外推責給單一員工，且書面否定用 chưa / không，不寫 không có kiểm tra。
 `;

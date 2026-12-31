@@ -69,7 +69,7 @@ export default function JourneyHome({ goalId, onSelectGoal, onOpenSession, onNav
       <section className="journey-section journey-panel journey-roadmap" aria-labelledby="journey-roadmap-title">
         <div className="journey-section-header"><div>
           <h2 id="journey-roadmap-title">從零到近母語，一條路走到底</h2>
-          <p>七個階段、{course.total} 個聽說讀寫主線單元，串聯全站教材、漢越假朋友自測、南北越詞庫與個人化週課表。</p>
+          <p>七個階段、{course.total} 個聽說讀寫主線單元，串聯全站教材、12 大語氣詞調色盤、漢越假朋友自測、南北越詞庫與個人化週課表。</p>
         </div></div>
         <ol>{course.stages.map(({ stage, done, complete }) => <li key={stage.id} aria-current={stage.id === course.current.id ? 'step' : undefined}>
           <button type="button" className="journey-stage-btn" onClick={() => go('mastery', { unit: stage.units[0].id, view: 'listen' })}>
@@ -81,7 +81,7 @@ export default function JourneyHome({ goalId, onSelectGoal, onOpenSession, onNav
             {course.started ? `繼續：${course.unit.title}・${SKILL_NAMES[course.skill]}` : '從零開始'} <ArrowRight size={18} aria-hidden="true" /></button>}
           <button type="button" className="journey-button journey-outline" onClick={() => go('mastery', { view: 'materials' })}>學習資料方案</button>
           <button type="button" className="journey-button journey-outline" onClick={() => go('mastery', { view: 'planner' })}>個人化週課表</button>
-          {!course.started && <button type="button" className="journey-button journey-outline" onClick={() => go('mastery', { view: 'placement' })}>三軸程度檢測</button>}
+          {!course.started && <button type="button" className="journey-button journey-outline" onClick={() => go('mastery', { view: 'placement' })}>四軸程度檢測</button>}
           <button type="button" className="journey-text-link" onClick={() => go('mastery', { view: 'playbook' })}>台灣華語母語攻略 <ArrowUpRight size={16} aria-hidden="true" /></button>
         </div>
       </section>

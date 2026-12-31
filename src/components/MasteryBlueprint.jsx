@@ -3,9 +3,10 @@ import {
   ArrowRight, Bookmark, Check, Compass, Copy, Download, ExternalLink, HelpCircle, RotateCcw, Search, Sparkles, Volume2,
 } from 'lucide-react';
 import {
-  ACCENT_TRACKS, EXAM_BENCHMARKS, HANVIET_FALSE_FRIENDS, NORTH_SOUTH_ESSENTIALS,
-  STAGE_MATERIALS, TAIWAN_PLAYBOOK, TOOLKIT_GROUPS,
+  ACCENT_TRACKS, DISCOURSE_PARTICLE_QUIZ, DISCOURSE_PARTICLES, EXAM_BENCHMARKS, HANVIET_FALSE_FRIENDS,
+  NORTH_SOUTH_ESSENTIALS, STAGE_MATERIALS, TAIWAN_PLAYBOOK, TOOLKIT_GROUPS,
 } from '../data/mastery/materials.js';
+import modelAudio from '../data/mastery/audio.json';
 import { SKILL_NAMES, STAGE_BY_ID, STAGES } from '../data/mastery/stages.js';
 import {
   buildStudyRoadmap, DAILY_MINUTES, exportRoadmapMarkdown, SKILL_ORDER,
@@ -15,6 +16,63 @@ import { bookmarkService } from '../services/bookmarkService';
 
 const SKILL_BADGE = { listen: '聽', read: '讀', speak: '說', write: '寫' };
 const NS_CATEGORIES = ['全部', '生活與動作', '飲食與蔬果', '口語語尾與合音'];
+const PARTICLE_FILTERS = ['全部', '南北通用', '北越為主', '南越為主'];
+
+function DiscourseParticleQuiz({ accent }) {
+  const [idx, setIdx] = useState(0);
+  const [picked, setPicked] = useState(null);
+  const [hits, setHits] = useState(0);
+  const finished = idx >= DISCOURSE_PARTICLE_QUIZ.length;
+  const current = DISCOURSE_PARTICLE_QUIZ[idx];
+
+  const restart = () => {
+    setIdx(0);
+    setPicked(null);
+    setHits(0);
+  };
+
+  if (finished) {
+    return <div className="sf-reference ms-quiz-card" role="status">
+      <h3>語氣詞實戰調色測驗完成：{hits} / {DISCOURSE_PARTICLE_QUIZ.length} 題答對（{Math.round((hits / DISCOURSE_PARTICLE_QUIZ.length) * 100)}%）</h3>
+      <p>{hits >= 5 ? '你已掌握越南語句尾語氣的溫度與親疏分寸！快在真實聊天與主線口說中實際用出來。' : '句尾小詞決定說話的禮貌與溫度，建議回到上方調色盤把答錯的幾個語氣詞連同例句多聽兩遍。'}</p>
+      <div className="sf-actions">
+        <button type="button" className="sf-primary" onClick={restart}><RotateCcw size={16} aria-hidden="true" />再測一次（6 題）</button>
+      </div>
+    </div>;
+  }
+
+  const shift = idx % current.options.length;
+  const options = [...current.options.slice(shift), ...current.options.slice(0, shift)];
+  const filledSentence = current.stemVi.replace('___', current.answer);
+
+  return <div className="ms-item ms-quiz-card">
+    <div className="ms-resource-head">
+      <span className="ms-level">第 {idx + 1} / {DISCOURSE_PARTICLE_QUIZ.length} 題</span>
+      <strong>{current.prompt}</strong>
+    </div>
+    <p lang="vi" className="ms-ff-word">{current.stemVi}</p>
+    <div className="ms-options">
+      {options.map(option => <button type="button" key={option} disabled={picked !== null}
+        className={picked === null ? '' : option === current.answer ? 'ms-right' : option === picked ? 'ms-miss' : ''}
+        onClick={() => {
+          setPicked(option);
+          if (option === current.answer) setHits(value => value + 1);
+        }}><span lang="vi">{option}</span></button>)}
+    </div>
+    {picked !== null && <div className="sf-reference" role="status">
+      <strong>{picked === current.answer ? '選得真道地！語氣恰到好處。' : `最自然的選擇是：${current.answer}`}</strong>
+      <p>{current.why}</p>
+      <div className="sf-actions">
+        <button type="button" onClick={() => audioEngine.speak(filledSentence, { accent })}>
+          <Volume2 size={15} aria-hidden="true" />聽完整句示範
+        </button>
+        <button type="button" className="sf-primary" onClick={() => { setIdx(value => value + 1); setPicked(null); }}>
+          {idx + 1 === DISCOURSE_PARTICLE_QUIZ.length ? '看總結成績' : '下一題'} <ArrowRight size={15} aria-hidden="true" />
+        </button>
+      </div>
+    </div>}
+  </div>;
+}
 
 function buildFalseFriendQuiz(seed = 0, count = 8) {
   const pool = [...HANVIET_FALSE_FRIENDS];
@@ -100,11 +158,13 @@ export function MaterialsBlueprint({ currentStageId, accentTrack, onChangeAccent
 
   const visibleStages = selectedStage === 'all' ? STAGES : [STAGE_BY_ID[selectedStage] || STAGES[0]];
   const currentAccent = ACCENT_TRACKS.find(item => item.id === accentTrack) || ACCENT_TRACKS[0];
+  const totalSite = STAGES.reduce((sum, st) => sum + STAGE_MATERIALS[st.id].sitePrescriptions.length, 0);
+  const totalExt = STAGES.reduce((sum, st) => sum + STAGE_MATERIALS[st.id].externalResources.length, 0);
 
   return <>
     <section className="sf-content">
       <h2>從小白到母語級：全階段學習資料方案</h2>
-      <p>把「站內 35 項模組處方」與「37 項真實書影音、詞典、檢定與真人回饋」依階段與技能精準配對。</p>
+      <p>把「站內 {totalSite} 項模組處方」與「{totalExt} 項真實書影音、詞典、檢定與真人回饋」依階段與技能精準配對。</p>
 
       <div className="ms-filter-row" role="group" aria-label="口音路線選擇">
         {ACCENT_TRACKS.map(track => <button type="button" key={track.id} aria-pressed={accentTrack === track.id}
@@ -228,11 +288,34 @@ export function MaterialsBlueprint({ currentStageId, accentTrack, onChangeAccent
 export function TaiwanPlaybook({ accent }) {
   const [query, setQuery] = useState('');
   const [quizMode, setQuizMode] = useState(false);
+  const [particleQuizMode, setParticleQuizMode] = useState(false);
+  const [particleRegion, setParticleRegion] = useState('全部');
   const [nsCategory, setNsCategory] = useState('全部');
   const [saved, setSaved] = useState(() => Object.fromEntries([
     ...HANVIET_FALSE_FRIENDS.map(item => [item.vi, bookmarkService.isBookmarked(item.vi)]),
     ...NORTH_SOUTH_ESSENTIALS.map(item => [item.id, bookmarkService.isBookmarked(`${item.north} / ${item.south}`)]),
+    ...DISCOURSE_PARTICLES.map(item => [item.id, bookmarkService.isBookmarked(item.exampleVi)]),
   ]));
+
+  const filteredParticles = useMemo(() => {
+    if (particleRegion === '全部') return DISCOURSE_PARTICLES;
+    if (particleRegion === '南北通用') return DISCOURSE_PARTICLES.filter(item => item.region === '南北通用');
+    if (particleRegion === '北越為主') return DISCOURSE_PARTICLES.filter(item => item.region.includes('北越'));
+    return DISCOURSE_PARTICLES.filter(item => item.region.includes('南越'));
+  }, [particleRegion]);
+
+  const toggleParticle = item => {
+    const nowSaved = bookmarkService.toggle({
+      id: item.id,
+      viet: item.exampleVi,
+      zh: `【${item.particle}｜${item.tone}】${item.exampleZh}`,
+      category: '12 大核心語氣詞',
+      module: 'mastery',
+      tag: item.region,
+      note: `${item.zh}｜提醒：${item.trap}`,
+    });
+    setSaved(prev => ({ ...prev, [item.id]: nowSaved }));
+  };
 
   const filteredFriends = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -284,6 +367,48 @@ export function TaiwanPlaybook({ accent }) {
         <p>{card.summary}</p>
         <ul className="ms-points">{card.points.map(point => <li key={point}>{point}</li>)}</ul>
       </article>)}</div>
+    </section>
+
+    <section className="sf-content">
+      <div className="ms-stage-banner">
+        <div>
+          <h2>母語級靈魂密碼：{DISCOURSE_PARTICLES.length} 大核心句尾語氣詞調色盤</h2>
+          <p>越南語的禮貌、親疏距離與言外之意全靠句尾小詞定調。點例句即可離線發音、收藏，或切換 6 題情境調色即測。</p>
+        </div>
+        <button type="button" className={particleQuizMode ? '' : 'sf-primary'} onClick={() => setParticleQuizMode(on => !on)}>
+          <HelpCircle size={16} aria-hidden="true" />
+          {particleQuizMode ? `返回瀏覽 ${DISCOURSE_PARTICLES.length} 個語氣詞` : `開啟語氣詞情境測驗（${DISCOURSE_PARTICLE_QUIZ.length} 題）`}
+        </button>
+      </div>
+
+      {particleQuizMode ? <DiscourseParticleQuiz accent={accent} /> : <>
+        <div className="ms-filter-row" role="group" aria-label="篩選語氣詞地區">
+          {PARTICLE_FILTERS.map(region => <button type="button" key={region} aria-pressed={particleRegion === region}
+            onClick={() => setParticleRegion(region)}>{region}</button>)}
+        </div>
+        <div className="ms-card-grid">{filteredParticles.map(item => <article className="ms-resource-card" key={item.id}>
+          <div className="ms-resource-head">
+            <strong lang="vi" className="ms-ff-word">{item.particle}</strong>
+            <span className="ms-level">{item.tone}</span>
+            <span className="ms-chunk-btns">
+              <button type="button" aria-label={`播放語氣詞例句：${item.particle}`}
+                onClick={() => audioEngine.speak(item.exampleVi, { accent, localFile: modelAudio[item.exampleVi] })}>
+                <Volume2 size={15} aria-hidden="true" />
+              </button>
+              <button type="button" aria-pressed={Boolean(saved[item.id])}
+                aria-label={saved[item.id] ? `移出生詞本：${item.particle}` : `收藏語氣詞例句：${item.particle}`}
+                onClick={() => toggleParticle(item)}>
+                <Bookmark size={15} fill={saved[item.id] ? 'currentColor' : 'none'} aria-hidden="true" />
+              </button>
+            </span>
+          </div>
+          <div className="ms-meta-tags"><span>{item.region}</span><span>{item.register}</span></div>
+          <p><strong>語用功能：</strong>{item.zh}</p>
+          <p lang="vi"><strong>例句：</strong>{item.exampleVi}</p>
+          <p className="sf-note">{item.exampleZh}</p>
+          <p className="ms-ff-trap">避坑：{item.trap}</p>
+        </article>)}</div>
+      </>}
     </section>
 
     <section className="sf-content">

@@ -20,6 +20,7 @@ export const advancedSource = String.raw`
 - đúng là … song … 先承認事實，再指出不足。
 - không hẳn（不全然）、nhiều khi（往往）、phần nào（某種程度）控制斷言強度。
 - nói cách khác 不是重複，而是把論點推進到更抽象的層次。
+- 華語母語者常把「換句話說」直譯成 nói lại（重說一遍）；在評論裡推進定義請用 nói cách khác 或 hay nói đúng hơn。
 ? Tác giả phản đối điều gì trong cách nói “đánh cắp thời gian”? | Nó đổ hết trách nhiệm cho công nghệ | Nó không sinh động | Nó phủ nhận vai trò của nền tảng | vô tình đẩy hết trách nhiệm cho công nghệ。
 ? “Chỉ giải quyết được phần ngọn” hàm ý gì? | Giải pháp chưa chạm đến nguyên nhân sâu xa | Giải pháp hoàn toàn vô ích | Giải pháp quá khó thực hiện | phần ngọn 是枝末，對比後文的 phần gốc。
 ? Câu nào nêu đúng quan hệ giữa hai vế của câu cuối? | Trả lời được câu hỏi là điều kiện để làm chủ mạng xã hội | Dùng mạng xã hội giúp trả lời câu hỏi | Hai việc không liên quan | 「… được … mới có thể …」表示必要條件。
@@ -161,6 +162,40 @@ x Anh ấy làm việc rất tử tế và cẩn thận từng số. (想說仔�
 x Doanh số tăng lên 20% (增加了兩成，不是到兩成) | Doanh số tăng 20% | 增加的幅度不加 lên。
 x Quý hai tăng gần đôi gấp so với quý một. | Quý hai tăng gần gấp đôi so với quý một. | gấp đôi、gấp ba 語序固定。
 
+# c1-market-brief|撰寫商業與市場評估簡報|Báo cáo đánh giá thị trường|f
+= (Báo cáo mô phỏng) Trong hai năm trở lại đây, thị trường đồ uống tốt cho sức khỏe tại các đô thị lớn của Việt Nam tăng trưởng ổn định, song mức độ cạnh tranh cũng ngày càng gay gắt. | （模擬簡報）近兩年來，越南各大城市的健康飲品市場穩健成長，但競爭也日益激烈。
+=* Nhóm khách hàng mục tiêu từ hai mươi lăm đến bốn mươi tuổi sẵn sàng chi trả cao hơn, với điều kiện sản phẩm có nguồn gốc minh bạch và hàm lượng đường thấp. | 25 至 40 歲的目標客群願意支付更高價格，前提是產品來源透明且低糖。
+= Lợi thế cạnh tranh cốt lõi của chúng ta nằm ở công nghệ chiết xuất lạnh và quy trình kiểm định chất lượng khép kín. | 我們的核心競爭優勢在於冷萃技術與嚴密一貫的品質檢驗流程。
+=* Tuy nhiên, rào cản gia nhập lớn nhất không chỉ là chi phí mặt bằng, mà còn là thói quen tiêu dùng vốn đã gắn chặt với các chuỗi nội địa. | 然而，最大的進入門檻不只是店面租金成本，更在於早已與本土連鎖品牌緊密連結的消費習慣。
+= Ngoài ra, rủi ro tiềm ẩn về biến động giá nguyên liệu nhập khẩu có thể thu hẹp biên lợi nhuận nếu tỷ giá thay đổi bất lợi. | 此外，若匯率出現不利波動，進口原料價格起伏的潛在風險可能壓縮毛利率。
+=* Từ các dữ liệu trên, chúng tôi chưa khuyến nghị mở rộng ồ ạt ngay trong quý một. | 基於上述數據，我們暫不建議在第一季立刻大規模擴張。
+= Thay vào đó, phương án khả thi hơn là triển khai thí điểm tại ba điểm bán trọng điểm ở Thành phố Hồ Chí Minh trong sáu tháng. | 取而代之，更可行的方案是在胡志明市三個重點據點進行為期六個月的試行。
+= Mục tiêu của giai đoạn thí điểm là đo lường tỷ lệ khách quay lại và kiểm chứng mức giá chấp nhận được trước khi cam kết ngân sách dài hạn. | 試行階段的目標在於衡量回購率並驗證市場可接受的定價，再決定是否投入長期預算。
+= Nếu tỷ lệ quay lại vượt mốc ba mươi lăm phần trăm, dự án mới có đủ cơ sở tài chính để nhân rộng ra toàn quốc. | 唯有回購率突破 35% 門檻，該專案才具備足夠的財務依據向全國推展。
++ lợi thế cạnh tranh cốt lõi | 核心競爭優勢 | 商業評估報告高頻策略詞組
++ rào cản gia nhập | 市場進入門檻 | 產業分析必備術語
++ biên lợi nhuận | 毛利率／利潤空間 | 漢越詞「邊利潤」，財經與簡報極常用
++ rủi ro tiềm ẩn | 潛在風險 | 專業報告必備，避免過度樂觀
++ triển khai thí điểm | 展開試點／小規模試行 | 比 làm thử 正式得體許多
++ nhân rộng | 複製推廣、規模化擴張 | 專案驗證成功後進入下一階段的核心動詞
+! 高階商業評估簡報的「證據 → 門檻 → 風險 → 分階段決策」框架
+- 專業分析絕不只報喜：先界定 phân khúc（目標客群）與 lợi thế cạnh tranh（優勢），立刻並列 rào cản gia nhập（進入門檻）與 rủi ro tiềm ẩn（潛在風險）。
+- 克制建議語氣：用 chưa khuyến nghị … ồ ạt（暫不建議盲目大規模……）搭配 phương án khả thi hơn là …（更可行的方案是……），展現決策成熟度。
+- 門檻條件句：Nếu … vượt mốc … thì dự án mới có đủ cơ sở để … 把抽象建議轉化為可量化的 Go / No-Go 指標。
+- 注意區分 doanh thu（營收）、lợi nhuận（利潤）與 biên lợi nhuận（利潤率），簡報時精準選詞就能立刻建立專業公信力。
+? Theo báo cáo, hai rào cản hoặc rủi ro chính khi gia nhập thị trường là gì? | Thói quen tiêu dùng gắn với chuỗi nội địa và biến động giá nguyên liệu nhập khẩu | Thiếu nhân sự bán hàng và không có nhu cầu từ giới trẻ | Không được phép quảng cáo trực tuyến | 文中點出 thói quen tiêu dùng gắn chặt với các chuỗi nội địa 與 biến động giá nguyên liệu nhập khẩu。
+? Vì sao nhóm tác giả đề xuất triển khai thí điểm sáu tháng thay vì mở rộng ngay? | Để đo tỷ lệ khách quay lại và kiểm chứng mức giá trước khi cam kết ngân sách dài hạn | Vì chưa tìm được nguồn nguyên liệu nào | Vì sản phẩm không phù hợp với khách hàng đô thị | 為了先行驗證回購率與價格接受度，降低一次重押預算的風險。
+? Điều kiện nào để dự án được nhân rộng ra toàn quốc? | Tỷ lệ khách quay lại vượt mốc 35% | Doanh thu tháng đầu tăng gấp ba | Giảm giá sản phẩm xuống một nửa | Nếu tỷ lệ quay lại vượt mốc ba mươi lăm phần trăm。
+> Trình bày bản đánh giá thị trường trong bốn phút cho ban giám đốc về một dịch vụ mới: phân khúc, lợi thế cạnh tranh, hai rủi ro lớn và điều kiện mở rộng sau giai đoạn thí điểm. | lợi thế cạnh tranh / rào cản gia nhập / rủi ro tiềm ẩn / biên lợi nhuận / triển khai thí điểm / vượt mốc / nhân rộng
+< 寫一篇約 140 字的商業評估簡報（主題自選，如台灣手搖飲、線上課程或智慧家電進軍越南市場）：涵蓋目標客群、競爭優勢、至少一項進入門檻或潛在風險，以及附帶量化門檻的試行建議。 | 115 | Trong những năm gần đây, nhu cầu học kỹ năng số trực tuyến tại Việt Nam tăng nhanh, song thị trường cũng đã có nhiều nền tảng cạnh tranh gay gắt. Nhóm khách hàng mục tiêu từ hai mươi hai đến ba mươi lăm tuổi sẵn sàng đầu tư nếu khóa học gắn liền với ứng dụng thực tế tại nơi làm việc. Lợi thế cạnh tranh cốt lõi của chúng ta là hệ thống bài tập mô phỏng tình huống doanh nghiệp và đội ngũ cố vấn có kinh nghiệm thực chiến. Tuy nhiên, rào cản gia nhập lớn nhất là chi phí thu hút người học mới tăng cao, cùng rủi ro tiềm ẩn về tỷ lệ hoàn thành khóa học thấp. Từ thực tế đó, chúng tôi chưa khuyến nghị mở rộng danh mục khóa học ồ ạt. Thay vào đó, phương án khả thi hơn là triển khai thí điểm hai khóa học chủ lực trong bốn tháng. Nếu tỷ lệ hoàn thành vượt mốc sáu mươi phần trăm, dự án mới có đủ cơ sở để nhân rộng. | 近年來越南線上數位技能學習需求快速成長，但市場上也已有多個平台激烈競爭。只要課程緊扣職場實戰應用，22 至 35 歲的目標客群便願意投資。我們的核心競爭優勢在於企業情境模擬練習與具實戰經驗的導師團隊。然而最大的進入門檻是獲客成本攀升，外加完課率偏低的潛在風險。基於此現況，我們暫不建議盲目擴充課程清單，而建議先以兩門主力課程試行四個月。唯有完課率突破 60% 門檻，專案才具備足夠依據進一步規模化。
+~ 提及目標客群或市場趨勢 | khách hàng|thị trường|nhu cầu
+~ 說明核心競爭優勢 | lợi thế cạnh tranh|điểm mạnh
+~ 指出門檻或潛在風險 | rào cản|rủi ro|biên lợi nhuận
+~ 提出試行或克制建議 | thí điểm|chưa khuyến nghị|khả thi
+~ 設定量化驗證門檻 | vượt mốc|tỷ lệ|cơ sở|nhân rộng
+x Chúng tôi đề xuất làm thử một chút trước khi mở rộng lớn. (高階商業簡報) | Chúng tôi đề xuất triển khai thí điểm trong sáu tháng trước khi nhân rộng quy mô. | 高階商業簡報使用 triển khai thí điểm 與 nhân rộng，避免過於隨性的口語 làm thử một chút。
+x Rào cản lớn nhất không chỉ là chi phí, nhưng còn là thói quen khách hàng. | Rào cản lớn nhất không chỉ là chi phí, mà còn là thói quen khách hàng. | 「不只……而且還……」固定搭配 không chỉ … mà còn …，不用 nhưng còn。
+
 # c2-essay|讀一篇散文：巷口的雨|Tản văn: Mưa đầu ngõ|f
 = Mưa ở đây chẳng bao giờ hỏi ý ai. | 這裡的雨，從不徵求誰的同意。
 =* Vừa mới nắng chang chang đấy, ngoảnh đi ngoảnh lại, trời đã sầm xuống như ai kéo tấm rèm. | 方才還豔陽高照，一轉眼天就沉了下來，像有人拉上了簾子。
@@ -181,7 +216,7 @@ x Quý hai tăng gần đôi gấp so với quý một. | Quý hai tăng gần g
 - 疊字（từ láy）帶聲音與觸感：chang chang、lạ lùng。每個都有固定搭配，要連名詞一起記。
 - 第三個 lại 之後，日常恢復原狀。重複造成節奏，也暗示「一切照舊」。
 - chẳng 比 không 多一分口吻，可以是詩意、無奈或俏皮。
-- Chỉ có … là còn … 把焦點收在最後一個意象，不加說明。
+- Chỉ có … là còn … 把焦點收在最後一個意象，不加說明；試著朗讀時在最後一句前停頓一秒，體會越語散文的節奏呼吸。
 ? Hình ảnh “thôi không nhìn đồng hồ nữa” gợi điều gì? | Con người tạm thoát khỏi sự vội vã | Đồng hồ bị hỏng vì mưa | Mọi người rất sốt ruột | thôi 是「停止做」。不再看錶，表示放下趕時間的心情。
 ? Từ “lại” lặp ba lần tạo hiệu ứng gì? | Nhịp sống thường ngày quay trở lại | Cơn mưa quay lại | Người viết thiếu từ | 車流、時鐘、攤子接連恢復，節奏與內容一致。
 ? Câu cuối có thể hiểu như thế nào? | Khoảnh khắc bình yên vẫn còn để lại dấu vết | Ngõ cần được sửa đường | Trời sắp mưa tiếp | 積水映著天空，是那段靜默留下的痕跡。文學詮釋可以不只一種，要能從文本找到依據。
@@ -325,4 +360,38 @@ x Ta hay đánh đồng hình thức và với cốt lõi. | Ta hay đánh đồ
 ~ 有三疊結構 | (để|đủ|không) .*, \1 .* \1
 x Càng tôi đi xa, càng tôi thấy câu hỏi ấy chưa đúng. | Càng đi xa, tôi càng thấy câu hỏi ấy chưa đúng. | 主語放在第二個 càng 之前。
 x Tôi được coi như là nói người bản xứ. | Tôi được coi là nói như người bản xứ. | được coi là＋內容；như 放在比較對象前。
+
+# c2-idioms-poetry|成語、六八體詩韻與文化隱喻|Thành ngữ và lục bát|m
+= Muốn chạm đến chiều sâu của tiếng Việt, người học không thể bỏ qua kho tàng thành ngữ và ca dao. | 想觸及越南語的深層底蘊，學習者不能錯過成語與民間歌謠的寶庫。
+=* Chỉ bốn chữ ngắn gọn như “nhập gia tùy tục” hay “đầu voi đuôi chuột” đã đủ gói gọn cả một thái độ sống. | 僅僅像「入境隨俗」或「虎頭蛇尾」這樣簡短的四個字，就足以濃縮整套處世態度。
+= Điều thú vị là nhiều thành ngữ Việt dùng hình ảnh thuần Việt rất giàu nhịp điệu, chẳng hạn “đi một ngày đàng, học một sàng khôn”. | 有趣的是，許多越南成語運用極富節奏感的純越生活意象，例如「行一日之路，學一篩之智」。
+=* Bên cạnh đó, thể thơ lục bát với cấu trúc sáu chữ đi cùng tám chữ tạo nên âm hưởng êm ái như lời ru. | 除此之外，六字配八字的「六八體」詩韻，營造出宛如搖籃曲般溫潤悠揚的聲響。
+= Trong đó, chữ thứ sáu của câu lục bắt vần với chữ thứ sáu của câu bát, khiến câu thơ dễ thuộc mà khó quên. | 其中六言句的第六字與八言句的第六字互相押韻，讓詩句朗朗上口、歷久難忘。
+= Chẳng hạn câu ca dao quen thuộc: “Công cha như núi Thái Sơn / Nghĩa mẹ như nước trong nguồn chảy ra.” | 例如耳熟能詳的民謠：「父功如泰山／母恩如源頭活水長流。」
+=* Tuy nhiên, dùng thành ngữ giỏi không có nghĩa là nhồi nhét thật nhiều điển cố vào mỗi cuộc trò chuyện. | 然而，善用成語並不代表在每次聊天裡拚命塞進大量典故。
+= Một câu ví von đặt đúng chỗ sẽ khiến người nghe gật gù đồng cảm, còn đặt gượng gạo lại dễ tạo cảm giác phô trương. | 一句恰如其分的比喻能令聽者會心點頭，硬套上去卻反而顯得賣弄炫耀。
+= Rốt cuộc, thành ngữ chỉ thật sự sống khi nó mọc ra tự nhiên từ trải nghiệm của chính người nói. | 歸根結底，成語唯有自然生長自說話者自身的生命經驗時，才真正擁有生命力。
++ kho tàng | 寶庫、文化積澱 | kho（倉庫）＋ tàng（珍藏），文化評論常見
++ nhập gia tùy tục | 入境隨俗 | 漢越四字成語，跨文化場合最實用
++ đầu voi đuôi chuột | 虎頭蛇尾 | 直譯「象頭鼠尾」，批評虎頭蛇尾的專案
++ đi một ngày đàng, học một sàng khôn | 行萬里路勝讀萬卷書 | 直譯「走一天大路，學一篩聰明」，đàng 與 sàng 押內韻
++ bắt vần | 押韻、接韻 | 談詩詞歌謠格律的關鍵動詞
++ gượng gạo / phô trương | 生硬勉強／賣弄炫耀 | 高階語感雙詞，點破堆砌典故的反效果
+! 越南語六八體（lục bát）格律與成語運用美學
+- 六八體是越南最具代表性的民族詩體（《金雲翹傳》全書即採此體）：六言句第 6 字與八言句第 6 字押韻（如 Sơn ↔ nguồn），八言句第 8 字再與下一組六言句第 6 字連環相扣，形成流暢的平仄音樂感。
+- 越南成語分兩大脈絡：漢越四字對仗（nhập gia tùy tục、vạn sự khởi đầu nan）與純越生活比喻（đầu voi đuôi chuột、ăn quả nhớ kẻ trồng cây 飲水思源）。
+- C2 最高原則是「留白與自然」：一篇文章或一場演說點睛用 1–2 句即可，切忌為了炫技而每段硬塞成語（nhồi nhét）。
+- 引用民謠或成語時，可用 người xưa có câu（古人有句話說）或 như câu thành ngữ vẫn nói（正如同成語所說）自然帶出，避免說教口吻。
+? Trong thể thơ lục bát, quy luật bắt vần cơ bản giữa câu sáu chữ và câu tám chữ là gì? | Chữ thứ sáu của câu lục bắt vần với chữ thứ sáu của câu bát | Chữ đầu tiên của hai câu phải giống hệt nhau | Chỉ bắt vần ở chữ cuối cùng của câu tám chữ | chữ thứ sáu của câu lục bắt vần với chữ thứ sáu của câu bát（如 Sơn 與 nguồn）。
+? Thành ngữ “đầu voi đuôi chuột” thường được dùng để phê bình điều gì? | Việc khởi đầu rầm rộ nhưng kết thúc sơ sài, bỏ dở | Sự kiên trì bền bỉ đến phút cuối | Cách làm việc tiết kiệm và cẩn thận | 「象頭鼠尾」即虎頭蛇尾，指開頭聲勢浩大、結尾草率虎頭蛇尾。
+? Tác giả cảnh báo điều gì về việc sử dụng thành ngữ ở trình độ cao? | Nhồi nhét gượng gạo dễ tạo cảm giác phô trương thay vì tạo sự đồng cảm | Người nước ngoài tuyệt đối không nên dùng thành ngữ | Càng dùng nhiều điển cố cổ xưa thì bài nói càng hay | dùng thành ngữ giỏi không có nghĩa là nhồi nhét… đặt gượng gạo lại dễ tạo cảm giác phô trương。
+> Chia sẻ trong bốn phút một trải nghiệm thực tế của bản thân gắn với một câu thành ngữ Việt Nam (như “đi một ngày đàng, học một sàng khôn” hoặc “nhập gia tùy tục”), và phân tích vì sao câu nói đó vẫn đúng ngày nay. | kho tàng / nhập gia tùy tục / đi một ngày đàng, học một sàng khôn / bắt vần / gượng gạo / rốt cuộc
+< 寫一篇約 150 字的文化隨筆：選一則越南成語或六八體民謠，解釋它的意象與節奏美感，連結到你自身的一個真實經驗，並說明為何恰到好處的引用才動人。 | 120 | Trong kho tàng thành ngữ Việt Nam, tôi đặc biệt ấn tượng với câu “đi một ngày đàng, học một sàng khôn”. Chỉ tám chữ ngắn gọn nhưng nhịp ngắt bốn–bốn cùng cặp vần “đàng – sàng” khiến câu nói vang lên vừa chắc chắn vừa gần gũi. Hình ảnh “một sàng khôn” gợi cảm giác tri thức không phải thứ trừu tượng xa vời, mà giống như hạt gạo được sàng lọc từ đời sống thường ngày. Lần đầu sang Việt Nam công tác, tôi từng ngỡ đọc kỹ sách vở là đủ; nhưng chỉ sau một tuần ngồi ăn sáng vỉa hè và trò chuyện cùng người bản địa, tôi mới vỡ lẽ nhiều quy tắc ứng xử tinh tế mà sách không hề nhắc tới. Song tôi cũng tự nhủ không nên nhồi nhét thành ngữ một cách gượng gạo để phô trương. Rốt cuộc, một câu ví von chỉ thật sự chạm đến người nghe khi nó gắn liền với trải nghiệm chân thật của chính mình. | 在越南語成語寶庫中，我對「行一日之路，學一篩之智」印象特別深刻。短短八字卻以四四停頓搭配 đàng—sàng 押韻，讀來既鏗鏘又親切。「一篩之智」讓人感到智慧並非遙不可及的抽象概念，而是從日常生活篩選出來的實學。首次赴越出差時我原以為讀熟書本就夠了，直到坐上路邊攤吃早餐與當地人聊了一週，才悟出許多書裡沒寫的細微待人之道。但我也提醒自己切莫生硬堆砌成語賣弄。歸根究底，比喻唯有扣合自身真實體驗，才能真正打動人心。
+~ 引用一則越南成語或民謠 | nhập gia tùy tục|đầu voi đuôi chuột|đi một ngày đàng|ăn quả nhớ kẻ trồng cây|công cha như núi|vạn sự khởi đầu nan
+~ 分析意象或聲韻節奏 | hình ảnh|vần|nhịp|âm hưởng|lục bát
+~ 連結自身真實經驗 | lần đầu|tôi từng|trải nghiệm|bản thân
+~ 避免炫技或強調自然 | gượng gạo|phô trương|nhồi nhét|tự nhiên|chân thật
+~ 有高階收束詞 | rốt cuộc|bởi vậy|sau cùng|tóm lại
+x Dự án này đúng là đầu chuột đuôi voi vì lúc đầu làm rất lớn mà sau bỏ dở. | Dự án này đúng là đầu voi đuôi chuột vì lúc đầu làm rất lớn mà sau bỏ dở. | 固定語序是 đầu voi đuôi chuột（象頭鼠尾＝虎頭蛇尾），不能顛倒。
+x Tôi muốn dùng rất nhiều thành ngữ nhất để bài nói nghe hay hơn. | Tôi muốn chọn một câu thành ngữ thật đắt để bài nói thêm sâu sắc. | 最高級 nhất 不與 rất 疊用；且高階演說重精準點睛而非堆砌數量。
 `;

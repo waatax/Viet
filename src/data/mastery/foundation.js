@@ -10,12 +10,15 @@ export const foundationSource = String.raw`
 + khỏe | 健康、好 | 問聲：先降，北部會再微升
 + cảm ơn | 謝謝 | cảm 是問聲，ơn 是平聲
 + hẹn gặp lại | 下次見 | 三個字都是重聲：短、低、收緊
++ dạ | 是、好的（禮貌起手詞） | 放句首立刻顯得謙和有禮，南北皆極高頻
 ! 六個聲調就是六個不同的字
 - 平聲 ma、玄聲 mà、銳聲 má、問聲 mả、跌聲 mã、重聲 mạ。符號標在母音上，少標一個就換了意思。
-- 先練高低走向，再求速度。平聲要平而偏高，不要像華語句尾那樣往下掉。
-- 越語用稱謂代替「你、我」：對哥哥輩叫 anh，自稱 em。
+- 先練高低走向，再求速度。平聲要平而偏高，不要像華語句尾那樣往下掉；跌聲中間要微頓再拉高。
+- 越語用稱謂代替「你、我」：對哥哥輩叫 anh，自稱 em；對姐姐輩叫 chị，同樣自稱 em。
+- 回答年長者或服務對象時，句首加上 dạ（北越也常配 vâng）能立刻柔化語氣，避免聽起來生硬。
 ? 「Còn anh?」在這段對話裡的作用是什麼？ | 把同樣的問題反問對方 | 說自己還沒好 | 向對方道別 | còn 在這裡是「那……呢？」，把問題還給對方。
 ? 女生為什麼自稱 em？ | 對方年紀比她大一些 | 她的名字叫 Em | 對方是她的學生 | 稱謂看相對年齡。對方是 anh（哥哥輩），自己就是 em。
+? 如果忘了寫 cảm ơn 的聲調而打成 cam on，會發生什麼問題？ | cam 變成「柳橙」，聲調缺漏就換成別的字 | 意思完全不變，只是不正式 | 變成「你好」的口語縮寫 | 聲調符號決定字義，cam 是柳橙，cảm 才是「感」。
 > 對著鏡子演完兩個角色，不看字。 | Chào… / khỏe không / còn… / cảm ơn / hẹn gặp lại
 < 用鍵盤打出三句招呼：問好、反問、道別。Telex：s 銳聲、f 玄聲、r 問聲、x 跌聲、j 重聲。 | 8 | Chào chị. Em khỏe, còn chị? Hẹn gặp lại chị. | 姐姐好。我很好，妳呢？下次見。
 ~ 有打招呼 | chào
@@ -34,12 +37,15 @@ x Cam on anh. | Cảm ơn anh. | 沒有聲調符號就不是完整的越南文�
 + người Đài Loan | 台灣人 | 「人」在前、地名在後
 + đang học | 正在學 | đang 放動詞前表進行
 + rất vui | 很高興 | rất 放形容詞前
++ tiếng Việt | 越南語 | tiếng（語言）在前、國名在後
 ! 帶帽子的母音：ă â ê ô ơ ư đ
 - Telex 打法：aa→â、aw→ă、ee→ê、oo→ô、ow→ơ、uw→ư、dd→đ。例如 người 打 nguwowif。
-- ô 圓唇、ơ 不圓唇；u 圓唇、ư 嘴角拉開。用鏡子檢查嘴形最快。
-- d 與 đ 是兩個字母：北部 d 近似 [z]，đ 才接近「ㄉ」的位置。
+- ô 圓唇、ơ 不圓唇；u 圓唇、ư 嘴角拉開。對著鏡子把 u/ư、o/ô/ơ 交替念 20 次最容易定型。
+- d 與 đ 是兩個字母：北部 d 近似 [z]、南部近似 [j]，只有加一橫的 đ 才接近華語「ㄉ」的不送氣音。
+- 語序記住「中心語在前」：người Đài Loan（人＋台灣）、tiếng Việt（語言＋越南），切勿照中文倒置。
 ? 「台灣人」的正確語序是哪一個？ | người Đài Loan | Đài Loan người | là Đài Loan người | 越語的修飾語放在名詞後面。
 ? đang 告訴我們什麼？ | 學習這件事正在進行 | 已經學完 | 打算以後才學 | đang 放在動詞前，表示動作進行中。
+? 下列哪一個字在 Telex 輸入法中必須敲兩次 d（dd）才打得出來？ | đang（正在） | dạy（教） | dễ（容易） | 只有帶橫槓的 đ 需要打 dd；一般的 d 直接打一次 d 即可。
 > 用 20 秒自我介紹，錄音後檢查 ư、ơ、đ。 | tên là… / người… / ở… / đang học…
 < 打出你的四句自我介紹：名字、國籍、住處、正在學什麼。 | 14 | Xin chào, tôi tên là An. Tôi là người Đài Loan. Tôi ở Cao Hùng. Tôi đang học tiếng Việt. | 你好，我叫小安。我是台灣人。我住高雄。我正在學越南語。
 ~ 說出名字 | tên (là|tôi)|tôi là
@@ -58,12 +64,15 @@ x Tôi tên Minh là. | Tôi tên là Minh. | là 放在名字前面。
 + nói chậm lại | 說慢一點 | 聽不懂時最重要的一句
 + được không | 可以嗎 | 放句尾，把陳述變請求
 + ghi rồi | 記下來了 | rồi 表示已完成
++ của anh | 你的（所有格） | 所有格放中心名詞之後，口語熟悉時常省略 của
 ! 0–10 與會變音的數字
 - không 0、một 1、hai 2、ba 3、bốn 4、năm 5、sáu 6、bảy 7、tám 8、chín 9、mười 10。
-- 十位數後會變：15 是 mười lăm，21 是 hai mươi mốt，20 的「十」讀平聲 mươi。
-- một、tám 要閉得乾淨：t 舌尖抵住不送氣，m 雙唇閉起。
+- 十位數後會變：15 是 mười lăm，21 是 hai mươi mốt，20 的「十」讀平聲 mươi；24 常說 hai mươi tư。
+- một、tám 要閉得乾淨：t 舌尖抵住不送氣（像台語入聲「一」），m 雙唇完全閉合。
+- 報電話號碼時以 3–4 碼為一組短停頓，聽不懂立刻說 Anh nói chậm lại được không?（請說慢一點）。
 ? 對方沒聽清楚時用了哪個策略？ | 請對方放慢速度 | 換一個話題 | 請對方寫下來 | nói chậm lại 就是「說慢一點」。
 ? 25 的說法是哪一個？ | hai mươi lăm | hai mười năm | hai năm mươi | 十位以上的「十」變 mươi，個位的 5 變 lăm。
+? 「31」的正確讀法是哪一個？ | ba mươi mốt | ba mươi một | ba mười một | 21、31、41… 個位數的 1 改讀銳聲 mốt。
 > 一口氣念出自己的電話，再放慢念一次。 | số điện thoại của tôi là… / nói chậm lại / ghi rồi
 < 寫出你的電話（用字母拼出數字）和一句請對方說慢一點的話。 | 14 | Số điện thoại của tôi là không chín hai tám, một ba năm, bảy sáu bốn. Bạn nói chậm lại được không? | 我的電話是 0928-135-764。你可以說慢一點嗎？
 ~ 有「電話號碼」 | số điện thoại
@@ -109,12 +118,15 @@ x Thứ tư là ngày thứ tư trong tuần (星期四). | Thứ năm là thứ
 + nước cam | 柳橙汁 | nước 液體，cam 柳橙
 + ít đá thôi | 少冰就好 | thôi 表示「就這樣」
 + bao nhiêu tiền | 多少錢 | 南部口語常說 nhiêu tiền
++ uống lạnh | 喝冰的 | 形容詞 lạnh 放動詞 uống 之後
 ! 韻尾決定聽不聽得懂
 - -p、-t、-c 只做出閉合動作，不放氣：hết 舌尖抵住就停。台語的入聲字（十、一、六）是很好的參照。
-- -n 舌尖抵上齒齦，-ng 舌根靠軟顎：cam、can、cang 三個不同。
-- ạ 放句尾，讓服務人員或晚輩的話更有禮貌。
+- -n 舌尖抵上齒齦，-ng 舌根靠軟顎：cam、can、cang 三個不同；南部口語常把 -n/-ng 聽起來更接近，要配合語境聽。
+- ạ 放句尾，讓服務人員或晚輩的話更有禮貌；點餐用 Cho em / Cho anh（給我……）比直譯 Tôi muốn 更道地。
+- 越盾金額口語常以「千（nghìn / ngàn）」為單位，三萬盾就是 ba mươi nghìn（簡稱 30k）。
 ? 客人對冰塊的要求是什麼？ | 要冰，但少一點 | 完全不要冰 | 冰塊多一點 | ít 是「少」，thôi 是「就好」。
 ? 飲料多少錢？ | 三萬盾 | 一萬三千盾 | 三千盾 | ba mươi 是 30，nghìn 是千，合起來 30,000。
+? 店員在句尾加上「ạ」的作用是什麼？ | 展現對客人的禮貌與尊重 | 表示這句話是過去式 | 提醒客人快一點付錢 | ạ 是越南語最核心的禮貌句尾語氣詞。
 > 扮演客人點兩種飲料，並問價錢。 | cho… một ly / ít đá / không đường / bao nhiêu tiền
 < 寫下你平常點飲料會說的三句話：點什麼、冰量或甜度、問價錢。 | 12 | Cho tôi một ly cà phê sữa. Ít đường thôi ạ. Hết bao nhiêu tiền? | 給我一杯奶咖啡。少糖就好。總共多少錢？
 ~ 用 cho 開口點單 | cho (tôi|anh|chị|em|mình)
@@ -122,6 +134,34 @@ x Thứ tư là ngày thứ tư trong tuần (星期四). | Thứ năm là thứ
 ~ 有問價錢 | bao nhiêu
 x Cho tôi cam nước một ly. | Cho tôi một ly nước cam. | 順序是數量＋單位＋名詞＋修飾語。
 x Tôi muốn ít đá thôi nước cam. | Tôi muốn nước cam, ít đá thôi. | 先說飲料，再補充條件。
+
+# p0-convenience|超商結帳與找零|Ở cửa hàng tiện lợi|d
+= A: Dạ, của anh hết bốn mươi lăm nghìn ạ. | 您好，您的商品總共四萬五千盾。
+=* B: Anh đưa tờ một trăm nghìn nhé. | 我給妳一張十萬盾鈔票喔。
+= A: Anh có lấy túi ni-lông không ạ? | 請問您需要塑膠袋嗎？
+=* B: Không cần đâu em, anh có túi rồi. | 不用喔，我自己有袋子了。
+= A: Dạ, em gửi lại anh năm mươi lăm nghìn tiền thừa và hóa đơn ạ. | 好的，找您五萬五千盾零錢，還有發票。
+=* B: Cảm ơn em nhiều nhé. | 非常謝謝妳喔。
++ bốn mươi lăm nghìn | 四萬五千盾 | 個位 5 接在十位後讀 lăm
++ tờ một trăm nghìn | 一張十萬盾鈔票 | 紙鈔量詞固定用 tờ
++ không cần đâu | 不用啦 | đâu 放句尾柔和地否定對方提議
++ tiền thừa | 找零（北越） | 南越日常高頻說 tiền thối
++ hóa đơn | 收據、發票 | 結帳後核對金額必備詞
+! 越盾大鈔找零與超商結帳必備
+- 紙鈔量詞用 tờ（一張鈔票）：tờ một trăm nghìn（十萬鈔）、tờ năm trăm nghìn（五十萬鈔）。
+- 找零南北用語不同：北越說 tiền thừa（剩餘的錢），南越說 tiền thối（找回的零錢），兩者都要聽得懂！
+- 禮貌婉拒店員加購或塑膠袋：說 Không cần đâu em（不用喔）比生硬的 Không 友善許多，句尾 đâu 能緩衝拒絕感。
+- 越盾數字多出三個零：口算找零時直接遮掉 nghìn（千），把 100 − 45 = 55 算完再補回 nghìn 就不易算錯。
+? 客人給了店員多少錢？ | 一張十萬盾鈔票 | 五萬五千盾 | 四萬五千盾 | tờ một trăm nghìn 是十萬盾。
+? 客人為什麼不需要塑膠袋？ | 他自己已經帶了袋子 | 塑膠袋太貴了 | 他只在店裡吃 | anh có túi rồi（已經有袋子了）。
+? 店員最後找回多少錢？ | 五萬五千盾 | 四萬五千盾 | 五萬盾 | năm mươi lăm nghìn 是 55,000 盾。
+> 扮演顧客在超商結帳：遞出二十萬盾、說不需要袋子、拿取收據並道謝。 | tờ hai trăm nghìn / không cần đâu / tiền thừa / hóa đơn / cảm ơn
+< 寫出三句你在超商結帳會說的話：說明總金額或遞出的鈔票、表達要不要袋子、請對方給收據或道謝。 | 16 | Em ơi, anh đưa tờ hai trăm nghìn nhé. Anh không cần túi ni-lông đâu. Cho anh xin hóa đơn và tiền thừa, cảm ơn em. | 店員，我給妳一張二十萬盾喔。我不需要塑膠袋。請給我發票和零錢，謝謝妳。
+~ 有鈔票或金額 | tờ|nghìn
+~ 表達要不要袋子 | túi|không cần
+~ 有收據、找零或道謝 | hóa đơn|tiền thừa|tiền thối|cảm ơn
+x Em gửi anh năm mươi năm nghìn tiền thừa. | Em gửi anh năm mươi lăm nghìn tiền thừa. | 55 的個位數 5 讀 lăm，不讀 năm。
+x Anh đưa một cái trăm nghìn tiền. | Anh đưa một tờ một trăm nghìn. | 紙鈔的量詞是 tờ，不用 cái。
 
 # a1-family|我的家人|Gia đình tôi|f
 = Gia đình tôi có bốn người. | 我家有四個人。
@@ -139,6 +179,7 @@ x Tôi muốn ít đá thôi nước cam. | Tôi muốn nước cam, ít đá th
 - là 接名詞（身分），có 表示「有」。形容詞不加 là。
 - 第三人稱在稱謂後加 ấy：anh ấy、chị ấy、em ấy。南部口語常變成 ảnh、chỉ。
 - 年齡直接說「數字＋tuổi」，不用 là。
+- 台灣華語者容易把「我哥哥比我高」直譯成 hơn tôi cao，記住越語永遠是「形容詞＋hơn＋對象」（cao hơn tôi）。
 ? 誰比較高？ | 妹妹 | 說話的人 | 兩人一樣高 | Em ấy cao hơn tôi，主語 em ấy 是比較高的那一位。
 ? 這家人週末通常做什麼？ | 一起吃晚餐 | 去看奶奶 | 各自出門 | ăn tối cùng nhau 是一起吃晚餐。
 ? 媽媽的職業是什麼？ | 護理師 | 老師 | 學生 | mẹ tôi là y tá。
@@ -167,6 +208,7 @@ x Em ấy hơn tôi cao. | Em ấy cao hơn tôi. | 先說形容詞，再接 hơ
 - 時間點可放句首或句尾：Năm giờ chiều, tôi về nhà.／Tôi về nhà lúc năm giờ chiều.
 - 時點用 giờ（幾點），時長用 tiếng（幾小時）：hai giờ 兩點，hai tiếng 兩小時。
 - 連續動作用 rồi 串起來：uống cà phê rồi đi làm。
+- 搭任何交通工具都用 đi＋bằng（đi bằng xe máy／tàu điện），不直譯華語的「坐車（ngồi xe）」。
 ? 他怎麼上班？ | 騎機車 | 搭公車 | 走路 | bằng xe máy 說明交通方式。
 ? 他什麼時候學越南語？ | 睡覺前 | 起床後 | 午休時 | trước khi ngủ 是睡前。
 ? 「學兩小時」要用哪個詞？ | tiếng | giờ rưỡi | lúc | tiếng 算時長；giờ 主要說幾點。
@@ -266,6 +308,37 @@ x Tôi muốn mua hai xoài ký. | Tôi muốn mua hai ký xoài. | 數量＋單
 x Bạn đi ở đâu? (你去哪裡) | Bạn đi đâu? | 問去向用 đi đâu；ở đâu 問位置。
 x Chợ là ở bên phải. | Chợ ở bên phải. | 說位置時 ở 本身就是謂語，不加 là。
 
+# a1-hotel|飯店入住與需求|Nhận phòng khách sạn|e
+=* A: Chào em, anh đã đặt một phòng đơn qua mạng dưới tên Trần Minh. | 妳好，我在網路上用陳明的名字訂了一間單人房。
+= B: Dạ em chào anh. Anh cho em mượn hộ chiếu để làm thủ tục nhận phòng ạ. | 您好，請借我護照辦理入住手續。
+= A: Đây, hộ chiếu của anh. Bữa sáng phục vụ từ mấy giờ đến mấy giờ vậy em? | 給妳，我的護照。請問早餐是幾點到幾點供應？
+=* B: Dạ từ sáu giờ rưỡi đến chín giờ rưỡi ở tầng hai ạ. | 早上六點半到九點半在二樓供應。
+= A: Phòng của anh ở tầng mấy? Mật khẩu Wi-Fi là gì? | 我的房間在幾樓？Wi-Fi 密碼是什麼？
+= B: Phòng năm lẻ hai ở tầng năm, mật khẩu ghi ngay trên thẻ phòng ạ. | 502 號房在五樓，密碼直接寫在房卡上。
+=* A: Em ơi, nhờ em mang thêm một cái khăn tắm và hai chai nước lên phòng giúp anh nhé. | 麻煩請幫我多送一條浴巾和兩瓶水到房間喔。
+= B: Dạ vâng, em báo nhân viên mang lên ngay ạ. Giờ trả phòng là mười hai giờ trưa anh nhé. | 好的，我馬上通知房務送上來。退房時間是中午十二點喔。
++ đặt phòng qua mạng | 在網路上訂房 | đặt 是預訂，qua mạng 是透過網路
++ làm thủ tục nhận phòng | 辦理入住手續 | 對應英文 check-in；退房則是 trả phòng
++ hộ chiếu | 護照 | 漢越詞「護照」，辦理入住必備
++ mật khẩu | 密碼 | 漢越詞「密口」，問 Wi-Fi 超常用
++ mang thêm … giúp anh | 幫我多送來…… | nhờ em＋動作＋giúp anh 禮貌滿分
+! 飯店入住與客房服務的實用句型
+- nhận phòng（入住）與 trả phòng（退房）成對記憶；房號中的 0 在口語常讀 lẻ（如 502 讀 năm lẻ hai，南部多讀 năm linh hai）。
+- 詢問時間起迄用 từ … đến …（從……到……），問樓層用 ở tầng mấy（在幾樓；南部也常說 lầu mấy）。
+- 請櫃檯額外協助時，說 nhờ em … giúp anh（麻煩妳幫我……）既清楚又自然；thêm 放動詞後表示「多加、額外」。
+- 越南旅館櫃檯通常會暫留護照掃描或登記，聽到 cho em mượn hộ chiếu（借我護照）不用緊張，是標準流程。
+? Bữa sáng của khách sạn phục vụ ở đâu và mấy giờ? | Ở tầng hai, từ 6 giờ 30 đến 9 giờ 30 | Ở tầng năm, từ 6 giờ đến 9 giờ | Ở quầy lễ tân, cả ngày | từ sáu giờ rưỡi đến chín giờ rưỡi ở tầng hai。
+? Khách có thể xem mật khẩu Wi-Fi ở đâu? | Ngay trên thẻ phòng | Hỏi nhân viên nhà hàng | Ở cổng khách sạn | mật khẩu ghi ngay trên thẻ phòng。
+? Khách đã nhờ nhân viên mang thêm những gì lên phòng? | Một cái khăn tắm và hai chai nước | Hai cái gối và một chiếc bàn ủi | Một phần ăn sáng và cà phê | mang thêm một cái khăn tắm và hai chai nước。
+> 扮演旅客辦理飯店入住：說明已訂房、問早餐時間與 Wi-Fi 密碼，並請櫃檯多送一條毛巾。 | đặt phòng qua mạng / hộ chiếu / bữa sáng từ… đến… / mật khẩu Wi-Fi / mang thêm… giúp / trả phòng
+< 寫一段六句以上的櫃檯入住或客房需求訊息：說明訂房名字與房型、詢問早餐或退房時間，並提出一項額外需求（多要枕頭、毛巾或安靜房間）。 | 45 | Chào em, chị đã đặt một phòng đôi qua mạng dưới tên Lâm An. Cho chị hỏi bữa sáng phục vụ từ mấy giờ đến mấy giờ và ở tầng mấy ạ? Chị muốn xin phòng yên tĩnh ở tầng cao nếu còn trống. Nhờ em chuẩn bị thêm một cái gối giúp chị nhé. Chị dự định trả phòng lúc mười một giờ trưa ngày mai. Cảm ơn em nhiều ạ. | 妳好，我用林安的名字在網路訂了一間雙人房。請問早餐幾點到幾點、在幾樓？如果還有空房，我想住高樓層安靜的房間。麻煩幫我多準備一顆枕頭喔。我預計明天中午十一點退房。非常謝謝妳。
+~ 說明訂房或入住 | đặt (?:[\p{L}\p{N}]+ )?phòng|nhận phòng
+~ 問時間或樓層 | mấy giờ|tầng|lầu
+~ 提出額外需求（thêm／xin） | thêm|xin|nhờ
+~ 提到退房或感謝 | trả phòng|cảm ơn
+x Anh muốn trả phòng năm giờ rưỡi sáng ngày mai. (想說早上五點半退房，漏掉 lúc) | Anh muốn trả phòng lúc năm giờ rưỡi sáng ngày mai. | 動詞後接具體時間點，加上 lúc 更清楚自然。
+x Cho anh thêm một khăn tắm cái. | Cho anh thêm một cái khăn tắm. | 數量＋量詞（cái）＋名詞（khăn tắm）不可倒置。
+
 # a2-weekend|說說上週末|Cuối tuần vừa rồi|f
 = Cuối tuần vừa rồi, tôi đã đi Vũng Tàu với hai người bạn. | 上週末我和兩個朋友去了頭頓。
 =* Chúng tôi định đi từ sáng sớm, nhưng trời mưa to nên phải đợi. | 我們本來打算一大早出發，但下大雨，只好等。
@@ -283,6 +356,7 @@ x Chợ là ở bên phải. | Chợ ở bên phải. | 說位置時 ở 本身�
 - 開頭給時間，後面不必每句都加 đã。時間清楚時越語常省略。
 - nên 接結果，nhưng 接轉折，khi 引出「……的時候」。
 - 結尾加一句感受或下次的打算，故事才完整。
+- 「從來沒做過」用 chưa bao giờ（不用 không bao giờ đã），搭配 như vậy（像這樣）特別道地。
 ? 他們為什麼沒有一大早出發？ | 因為下大雨 | 因為朋友遲到 | 因為沒有車 | trời mưa to nên phải đợi。
 ? 「định」透露了什麼？ | 原本的計畫有改變 | 事情已經完成 | 這是命令 | định đi 接 nhưng，表示原定計畫沒照走。
 ? 敘事者下次想怎麼做？ | 多住一天 | 換一個地方 | 自己一個人去 | ở lại thêm một ngày 是多待一天。
@@ -414,4 +488,36 @@ x Tiền thuê bao nhiêu là một tháng? | Tiền thuê một tháng là bao 
 ~ 有感謝 | cảm ơn
 x Tôi không được đến gặp chị vì tôi bận. (我沒空去) | Tôi không đến gặp chị được vì tôi bận. | không được＋動詞是「不准」；能力或條件不允許用動詞＋được。
 x Em xin lỗi báo muộn vì. | Em xin lỗi vì báo muộn. | vì 放在原因前面。
+
+# a2-bank-sim|辦 SIM 卡與換匯|Mua SIM và đổi tiền|d
+= A: Chào anh, em mới sang công tác hai tuần nên muốn mua một chiếc SIM vào mạng. | 你好，我剛來出差兩週，想買一張能上網的 SIM 卡。
+=* B: Chị cần nhiều dung lượng hay có cần nghe gọi trong nước không ạ? | 小姐您需要大流量，還是也需要越南國內通話呢？
+= A: Em chủ yếu dùng bản đồ và nhắn tin, nhưng cũng nên có một ít phút gọi phòng khi nhận hàng. | 我主要用導航和傳訊息，但也應該有一點通話分鐘數，以防要接外送或快遞。
+=* B: Vậy gói một trăm tám mươi nghìn này rất hợp, dùng được mười lăm ngày, mỗi ngày bốn gigabyte. | 那這個十八萬盾的方案很合適，可以用十五天，每天 4GB。
+= A: Anh lắp và kích hoạt giúp em ngay tại đây được không? | 您可以直接在這裡幫我裝卡並開通嗎？
+= B: Dạ được, chị đưa em hộ chiếu để đăng ký chính chủ ạ. | 可以，請給我護照辦理實名登記。
+= A: Tiện thể anh cho em hỏi gần đây chỗ nào đổi ngoại tệ tỷ giá tốt ạ? | 順便請問這附近哪裡換外幣匯率比較好？
+=* B: Chị ra ngân hàng đối diện kia đổi cho an toàn, nhớ xin thêm một ít tiền lẻ để đi xe và ăn uống nhé. | 妳到對面那家銀行換比較安全，記得多換一點小鈔方便搭車和吃飯喔。
+= A: Dạ em rõ rồi, cảm ơn anh tư vấn nhiệt tình ạ. | 好的我明白了，謝謝您熱心建議。
++ gói cước / gói | 行動資費方案 | 買 SIM 卡時挑方案必用詞
++ dung lượng | 行動數據流量 | 漢越詞「容量」
++ kích hoạt | 開通、啟用 | 手機 SIM 卡或銀行卡啟用
++ tiện thể | 順便、順道 | 轉換下一個小問題超自然語塊
++ tỷ giá / tiền lẻ | 匯率／小額零鈔 | 換匯時避免只拿五十萬大鈔找不開
+! 辦卡、換匯與「順便發問」的自然過渡
+- 說明選購需求時用 chủ yếu（主要）＋ phòng khi（以防萬一）：Em chủ yếu dùng bản đồ, phòng khi nhận hàng（主要看地圖，也防接貨用）。
+- 轉換下一個生活問題，句首加 tiện thể（順便）比突兀發問自然非常多。
+- 越南申辦電話卡須持護照實名登記（đăng ký chính chủ），務必確認門市當場協助 lắp（裝卡）與 kích hoạt（開通）並測試連網。
+- 換匯時說 đổi ngoại tệ（換外幣）或 đổi tiền Đài Loan sang tiền Việt（台幣換越盾），並主動要一點 tiền lẻ（小鈔），搭車買小吃才方便。
+? Khách cần gói SIM như thế nào? | Chủ yếu vào mạng nhưng vẫn có một ít phút gọi | Chỉ nghe gọi, không cần vào mạng | Dùng cố định trong một năm | chủ yếu dùng bản đồ và nhắn tin, nhưng cũng nên có một ít phút gọi。
+? Vì sao nhân viên cần mượn hộ chiếu của khách? | Để đăng ký SIM chính chủ | Để đổi tiền mặt ngay tại cửa hàng | Để kiểm tra vé máy bay | đưa em hộ chiếu để đăng ký chính chủ。
+? Nhân viên khuyên khách lưu ý điều gì khi đi đổi tiền ở ngân hàng? | Xin thêm một ít tiền lẻ để tiện đi xe và ăn uống | Chỉ nên nhận tờ năm trăm nghìn | Đổi hết sang đô la Mỹ | nhớ xin thêm một ít tiền lẻ để đi xe và ăn uống。
+> 扮演剛抵達越南的旅客：挑一個 15 天上網通話 SIM 卡方案、請店員當場開通，並順便問換匯地點與要小鈔。 | mới sang… / vào mạng / nghe gọi / kích hoạt giúp / tiện thể / tỷ giá / tiền lẻ
+< 寫一段約 55 字的詢問訊息或櫃檯對話：說明你在越南停留的天數、上網與通話需求、請對方開通，以及順便詢問銀行換匯與換小鈔。 | 50 | Chào anh, em sang Việt Nam du lịch mười ngày nên muốn mua một chiếc SIM vào mạng. Em chủ yếu tra bản đồ và gửi tin nhắn, nhưng cần thêm vài phút nghe gọi phòng khi đặt xe. Nhờ anh chọn gói phù hợp rồi lắp và kích hoạt giúp em ngay nhé. Tiện thể cho em hỏi ngân hàng gần đây đổi tiền Việt tỷ giá có tốt không, em muốn xin thêm một ít tiền lẻ để đi lại cho tiện ạ. Cảm ơn anh nhiều. | 你好，我來越南旅遊十天，想買一張上網 SIM 卡。我主要查地圖和傳訊息，但也需要幾分鐘通話以防叫車用。麻煩幫我挑合適方案並現場裝卡開通。順便請問附近銀行換越盾匯率好嗎？我想多換一點小鈔方便出門。非常謝謝你。
+~ 說明停留時間或用途 | ngày|tuần|vào mạng|bản đồ
+~ 提出開通或通話需求 | kích hoạt|nghe gọi|gói
+~ 用 tiện thể 順便轉題 | tiện thể
+~ 提到換匯或小鈔 | đổi tiền|tỷ giá|tiền lẻ
+x Em muốn đổi tiền Việt cho tiền Đài Loan. (想把台幣換成越盾) | Em muốn đổi tiền Đài Loan sang tiền Việt. | 「把 A 換成 B」用 đổi A sang B，順序是原幣別在前、目標幣別在後。
+x Anh kích hoạt giúp cho em cái SIM này nhé. | Anh kích hoạt giúp em chiếc SIM này nhé. | giúp 直接接受詞（giúp em），不必再加 cho。
 `;

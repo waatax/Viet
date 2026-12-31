@@ -20,7 +20,7 @@ export const STAGE_FILTERS = [
 export const ALL_MATERIALS_CATALOG = [
   {
     id: 'mastery',
-    title: '從零到近母語（七階段 35 單元）',
+    title: '從零到近母語（七階段 42 單元）',
     pillar: 'core',
     stages: ['p0', 'a1-a2', 'b1-b2', 'c1-c2'],
     stageLabel: 'P0–C2 全主線',
@@ -28,7 +28,7 @@ export const ALL_MATERIALS_CATALOG = [
     time: '15–30 分',
     purpose: '全站唯一貫穿聽、讀、說、寫四技能與 1/3/7/21/60 天複習的總主線。',
     steps: [
-      '先做 21 題三軸檢測定位起點，再進入該階段第一單元。',
+      '先做 28 題四軸檢測定位起點，再進入該階段第一單元。',
       '同一篇課文依序走完聽寫 → 挖空精讀 → 三輪限時口說 → 改錯寫作。',
       '單元到期時不看課文直接回想，並勾選真實世界驗收任務。',
     ],
@@ -318,7 +318,7 @@ export const ALL_MATERIALS_CATALOG = [
     purpose: '放大台灣華語學習者 60% 同源詞紅利，B1 起詞彙量呈指數成長。',
     steps: [
       '每次學 3–5 個高頻字根，記住聲韻對應規律與 3 個延伸複合詞。',
-      '搭配「母語攻略」24 組漢越假朋友自測，嚴防望文生義踩雷。',
+      '搭配「母語攻略」28 組漢越假朋友自測，嚴防望文生義踩雷。',
       '閱讀新聞與主線 B1–C1 長文時主動拆解生詞字根驗證推論。',
     ],
     nextUnit: 'c1-register',

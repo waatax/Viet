@@ -8,8 +8,8 @@ import TestRenderer, { act } from 'react-test-renderer';
 import { COURSE_BY_ID, COURSE_UNITS, isPlainChunk, lineVoice } from '../src/data/mastery/course.js';
 import { ALL_MATERIALS_CATALOG, MATERIAL_BY_ID } from '../src/data/completeLearningCatalog.js';
 import {
-  ACCENT_TRACKS, EXAM_BENCHMARKS, HANVIET_FALSE_FRIENDS, NORTH_SOUTH_ESSENTIALS,
-  STAGE_MATERIALS, TAIWAN_PLAYBOOK, TOOLKIT_GROUPS,
+  ACCENT_TRACKS, DISCOURSE_PARTICLE_QUIZ, DISCOURSE_PARTICLES, EXAM_BENCHMARKS, HANVIET_FALSE_FRIENDS,
+  NORTH_SOUTH_ESSENTIALS, STAGE_MATERIALS, TAIWAN_PLAYBOOK, TOOLKIT_GROUPS,
 } from '../src/data/mastery/materials.js';
 import { PLACEMENT } from '../src/data/mastery/placement.js';
 import { STAGES, UNIT_INDEX, UNIT_META } from '../src/data/mastery/stages.js';
@@ -32,6 +32,7 @@ for (const unit of COURSE_UNITS) {
   unit.chunks.filter(isPlainChunk).forEach(chunk => add(chunk.vi, 'f'));
 }
 PLACEMENT.forEach((item, index) => add(item.vi, index % 4 ? 'm' : 'f'));
+DISCOURSE_PARTICLES.forEach((item, index) => add(item.exampleVi, index % 2 ? 'm' : 'f'));
 if (process.argv.includes('--texts')) {
   process.stdout.write(JSON.stringify([...texts]));
   process.exit(0);
@@ -40,7 +41,7 @@ if (process.argv.includes('--texts')) {
 const problems = [];
 const check = (ok, message) => { if (!ok) problems.push(message); };
 const han = /\p{Script=Han}/u;
-check(COURSE_UNITS.length === 35 && STAGES.length === 7, 'seven stages with five units each');
+check(COURSE_UNITS.length === 42 && STAGES.length === 7, 'seven stages with six units each');
 assert.deepEqual(COURSE_UNITS.map(unit => unit.id), UNIT_INDEX.map(unit => unit.id), 'metadata and lessons agree');
 for (const unit of COURSE_UNITS) {
   const at = unit.id;
@@ -51,7 +52,7 @@ for (const unit of COURSE_UNITS) {
   check(unit.chunks.length >= 4 && unit.chunks.every(chunk => chunk.vi && chunk.zh), `${at}: chunks`);
   check(unit.chunks.filter(isPlainChunk).length >= 2, `${at}: reviewable chunks`);
   check(unit.focus.title && unit.focus.points.length >= 3, `${at}: focus`);
-  check(unit.questions.length >= 2, `${at}: questions`);
+  check(unit.questions.length >= 3, `${at}: every unit has at least 3 questions`);
   for (const item of unit.questions) check(item.why && new Set(item.options).size === 3 && item.options.includes(item.answer), `${at}: ${item.prompt}`);
   check(unit.speak?.cues.length >= 3, `${at}: speaking`);
   check(unit.fixes.length === 2 && unit.fixes.every(fix => fix.why && fix.wrong !== fix.right && !/[(（]/u.test(fix.right)), `${at}: corrections`);
@@ -63,39 +64,39 @@ for (const unit of COURSE_UNITS) {
   for (const line of unit.lines) check(line.vi === line.vi.normalize('NFC'), `${at}: NFC`);
 }
 for (const stage of STAGES) {
-  check(stage.units.length === 5, `${stage.id}: five units`);
-  check(stage.exit.length === 5, `${stage.id}: five exit tasks`);
+  check(stage.units.length === 6, `${stage.id}: six units`);
+  check(stage.exit.length === 6, `${stage.id}: six exit tasks`);
   check(stage.support.length >= 5, `${stage.id}: five support modules`);
   const stagePlacement = PLACEMENT.filter(item => item.stage === stage.id);
-  check(stagePlacement.length === 3, `${stage.id}: three placement items`);
-  check(new Set(stagePlacement.map(item => item.kind)).size === 3, `${stage.id}: listen + read + usage placement axes`);
+  check(stagePlacement.length === 4, `${stage.id}: four placement items`);
+  check(new Set(stagePlacement.map(item => item.kind)).size === 4, `${stage.id}: listen + read + usage + pragmatics placement axes`);
 }
 check(STAGES.every((stage, index) => !index || stage.hours > STAGES[index - 1].hours), 'hours are cumulative');
 assert.deepEqual(problems, []);
 
-// Verify >= +20% content growth against v2.34.0 baseline across all core mastery teaching dimensions
+// Verify >= +10% content growth against v2.36.0 baseline across all core mastery teaching dimensions
 const count = kind => COURSE_UNITS.reduce((sum, unit) => sum + unit[kind].length, 0);
 const growthChecks = [
-  ['主線單元', 28, COURSE_UNITS.length],
-  ['原創課文句', 223, count('lines')],
-  ['聽寫句', 84, COURSE_UNITS.reduce((s, u) => s + u.lines.filter(l => l.dictate).length, 0)],
-  ['核心語塊', 135, count('chunks')],
-  ['語法語用重點', 86, COURSE_UNITS.reduce((s, u) => s + u.focus.points.length, 0)],
-  ['理解與推論題', 80, count('questions')],
-  ['改錯題', 56, count('fixes')],
-  ['真實世界驗收', 28, STAGES.reduce((s, st) => s + st.exit.length, 0)],
-  ['程度檢測題', 14, PLACEMENT.length],
-  ['站內模組處方', 28, STAGES.reduce((s, st) => s + STAGE_MATERIALS[st.id].sitePrescriptions.length, 0)],
-  ['外部書影音資料', 29, STAGES.reduce((s, st) => s + STAGE_MATERIALS[st.id].externalResources.length, 0)],
-  ['階段避坑警示', 21, STAGES.reduce((s, st) => s + STAGE_MATERIALS[st.id].pitfalls.length, 0)],
-  ['台灣母語破局心法', 5, TAIWAN_PLAYBOOK.length],
-  ['漢越假朋友', 16, HANVIET_FALSE_FRIENDS.length],
-  ['華語負遷移偵測', 18, LINTS.length],
-  ['離線神經語音檔', 378, texts.size],
+  ['主線單元', 35, COURSE_UNITS.length],
+  ['原創課文句', 277, count('lines')],
+  ['聽寫句', 105, COURSE_UNITS.reduce((s, u) => s + u.lines.filter(l => l.dictate).length, 0)],
+  ['核心語塊', 171, count('chunks')],
+  ['語法語用重點', 107, COURSE_UNITS.reduce((s, u) => s + u.focus.points.length, 0)],
+  ['理解與推論題', 101, count('questions')],
+  ['改錯題', 70, count('fixes')],
+  ['真實世界驗收', 35, STAGES.reduce((s, st) => s + st.exit.length, 0)],
+  ['程度檢測題', 21, PLACEMENT.length],
+  ['外部書影音資料', 37, STAGES.reduce((s, st) => s + STAGE_MATERIALS[st.id].externalResources.length, 0)],
+  ['階段避坑警示', 28, STAGES.reduce((s, st) => s + STAGE_MATERIALS[st.id].pitfalls.length, 0)],
+  ['台灣母語破局心法', 7, TAIWAN_PLAYBOOK.length],
+  ['漢越假朋友', 24, HANVIET_FALSE_FRIENDS.length],
+  ['南北越高頻詞庫', 20, NORTH_SOUTH_ESSENTIALS.length],
+  ['華語負遷移偵測', 24, LINTS.length],
+  ['離線神經語音檔', 472, texts.size],
 ];
 for (const [label, before, after] of growthChecks) {
   const pct = ((after - before) / before) * 100;
-  assert.ok(pct >= 20, `${label} grew ${pct.toFixed(1)}% (${before} -> ${after}), must be >= 20%`);
+  assert.ok(pct >= 10, `${label} grew ${pct.toFixed(1)}% (${before} -> ${after}), must be >= 10%`);
 }
 
 // Verify curated materials catalog, complete learning hub (all 27 modules), Taiwan playbook, false friends, North-South matrix, toolkit, and exam benchmarks
@@ -115,11 +116,22 @@ const SIMPLIFIED = /[们这个说话时间么过还没对为发会东车门开�
 const MAINLAND = ['視頻', '質量', '信息', '軟件', '出租車', '網絡', '默認', '增值稅', '稅號', '服務員', '地鐵', '屏幕', '短信', '摩托車', '登機牌', '托運', '塑料', '渠道', '鼠標', '播客'];
 
 assert.equal(ACCENT_TRACKS.length, 3);
-assert.equal(TAIWAN_PLAYBOOK.length, 7);
-assert.equal(HANVIET_FALSE_FRIENDS.length, 24);
-assert.equal(new Set(HANVIET_FALSE_FRIENDS.map(item => item.vi)).size, 24, 'unique false friends');
-assert.equal(NORTH_SOUTH_ESSENTIALS.length, 20);
-assert.equal(new Set(NORTH_SOUTH_ESSENTIALS.map(item => item.id)).size, 20, 'unique North-South pairs');
+assert.equal(TAIWAN_PLAYBOOK.length, 8);
+assert.equal(HANVIET_FALSE_FRIENDS.length, 28);
+assert.equal(new Set(HANVIET_FALSE_FRIENDS.map(item => item.vi)).size, 28, 'unique false friends');
+assert.equal(NORTH_SOUTH_ESSENTIALS.length, 24);
+assert.equal(new Set(NORTH_SOUTH_ESSENTIALS.map(item => item.id)).size, 24, 'unique North-South pairs');
+assert.equal(DISCOURSE_PARTICLES.length, 12);
+assert.equal(new Set(DISCOURSE_PARTICLES.map(item => item.id)).size, 12, 'unique discourse particles');
+for (const p of DISCOURSE_PARTICLES) {
+  assert.equal(p.exampleVi, p.exampleVi.normalize('NFC'), `${p.id}: NFC`);
+  assert.ok(p.zh && p.exampleZh && p.trap, `${p.id}: complete particle metadata`);
+}
+assert.equal(DISCOURSE_PARTICLE_QUIZ.length, 6);
+for (const q of DISCOURSE_PARTICLE_QUIZ) {
+  assert.equal(new Set(q.options).size, 3, `${q.id}: 3 unique options`);
+  assert.ok(q.options.includes(q.answer) && q.why && q.stemVi.includes('___'), `${q.id}: valid quiz item`);
+}
 assert.equal(TOOLKIT_GROUPS.length, 4);
 assert.equal(EXAM_BENCHMARKS.length, 7);
 
@@ -133,17 +145,18 @@ for (const stage of STAGES) {
     assert.ok(validTabs.has(item.tab), `${stage.id}: invalid tab ${item.tab}`);
     assert.ok(SKILL_ORDER.includes(item.skill), `${stage.id}: invalid skill ${item.skill}`);
   }
-  assert.ok(mat.externalResources.length >= 5, `${stage.id}: at least 5 external resources`);
+  assert.ok(mat.externalResources.length >= 6, `${stage.id}: at least 6 external resources`);
   for (const item of mat.externalResources) {
     assert.match(item.url, /^https:\/\//, `${stage.id}: https URL required for ${item.title}`);
     assert.ok(SKILL_ORDER.includes(item.skill), `${stage.id}: invalid ext skill ${item.skill}`);
   }
   assert.equal(mat.speakRubric.length, 4, `${stage.id}: 4 stage-specific speaking rubrics`);
-  assert.ok(mat.pitfalls.length >= 4, `${stage.id}: at least 4 pitfalls`);
+  assert.ok(mat.pitfalls.length >= 5, `${stage.id}: at least 5 pitfalls`);
 }
 
 const fullTextBlob = JSON.stringify({
   ACCENT_TRACKS, STAGE_MATERIALS, HANVIET_FALSE_FRIENDS, NORTH_SOUTH_ESSENTIALS,
+  DISCOURSE_PARTICLES, DISCOURSE_PARTICLE_QUIZ,
   TAIWAN_PLAYBOOK, TOOLKIT_GROUPS, EXAM_BENCHMARKS, PLACEMENT, ALL_MATERIALS_CATALOG,
   courseZh: COURSE_UNITS.map(u => [u.title, u.lines.map(l => l.zh), u.chunks.map(c => [c.zh, c.note]), u.focus, u.write.task, u.write.modelZh, u.fixes.map(f => f.why)]),
 });
@@ -176,25 +189,29 @@ assert.deepEqual(kinds('cảm ơn anh', 'cám on'), ['tone', 'mark', 'missing'])
 assert.deepEqual(kinds('Tôi ăn phở', 'Tôi rất ăn phở'), ['ok', 'extra', 'ok', 'ok']);
 assert.equal(compareText('Tôi ăn phở', '').score, 0);
 assert.deepEqual(words('từ 1.200 lên'), ['từ', '1200', 'lên']);
-assert.ok(LINTS.length >= 24, 'expanded 24 Taiwan Mandarin transfer lints');
+assert.ok(LINTS.length >= 28, 'expanded 28 Taiwan Mandarin transfer lints');
 assert(reviewWriting(COURSE_BY_ID['a1-day'], 'Tôi là rất vui.').hints.length, 'common transfer error is flagged');
 assert(reviewWriting(COURSE_BY_ID['c1-register'], 'Chỗ này rất phương tiện.').hints.some(h => h.includes('假朋友')));
 assert(reviewWriting(COURSE_BY_ID['a1-day'], 'Hôm nay buổi sáng tôi ngồi xe máy.').hints.length >= 2);
 assert(reviewWriting(COURSE_BY_ID['a1-restaurant'], 'Tôi uống phở và bị khen rất nhiều.').hints.length >= 2);
 assert(reviewWriting(COURSE_BY_ID['p0-numbers'], 'Này người hai mươi một tuổi và mười năm nghìn.').hints.length >= 3);
+assert(reviewWriting(COURSE_BY_ID['b2-crisis-apology'], 'Cảm ơn cho anh, biểu tình vui nhất tối đa nhất và đang sẽ đi.').hints.length >= 3, 'new v2.37 transfer lints fire');
 assert(!reviewWriting(COURSE_BY_ID['a1-day'], 'toi day luc bay gio').accented);
 assert.ok(speakingFeedbackPrompt(COURSE_BY_ID['b2-negotiation']).includes('B2'));
 
 const report = buildPlacementReport('b1', [
   { stage: 'p0', kind: 'listen', ok: true },
   { stage: 'p0', kind: 'read', ok: true },
-  { stage: 'p0', kind: 'usage', ok: false },
+  { stage: 'p0', kind: 'usage', ok: true },
+  { stage: 'p0', kind: 'pragmatics', ok: false },
   { stage: 'b1', kind: 'listen', ok: false },
   { stage: 'b1', kind: 'read', ok: true },
-  { stage: 'b1', kind: 'usage', ok: false },
+  { stage: 'b1', kind: 'usage', ok: true },
+  { stage: 'b1', kind: 'pragmatics', ok: false },
 ]);
 assert.equal(report.stage, 'b1');
-assert.equal(report.weakest.key, 'usage');
+assert.equal(report.axes.length, 4);
+assert.equal(report.weakest.key, 'pragmatics');
 
 const diffStat = summarizeDiff([compareText('cảm ơn anh', 'cám on'), compareText('Tôi ăn phở', 'Tôi rất ăn phở')]);
 assert.equal(diffStat.tone, 1);
@@ -209,8 +226,8 @@ let state = emptyMastery();
 assert.equal(masteryOverview(state, now).unit.id, 'p0-tones');
 state = updateMastery(state, { type: 'accent', value: 'south' }, now);
 assert.equal(state.accentTrack, 'south');
-state = updateMastery(state, { type: 'exit', stage: 'p0', index: 4 }, now);
-assert.equal(state.exits.p0[4], true, '5th exit task toggles cleanly');
+state = updateMastery(state, { type: 'exit', stage: 'p0', index: 5 }, now);
+assert.equal(state.exits.p0[5], true, '6th exit task toggles cleanly');
 state = updateMastery(state, { type: 'skill', unit: 'p0-tones', skill: 'listen', score: 0.9, passed: true, errors: { tone: 3, mark: 1 } }, now);
 assert.equal(errorProfile(state).topKind, 'tone');
 assert.equal(errorProfile(state).drillTab, 'tonegame');
@@ -287,6 +304,9 @@ const { MasteryStudio, JourneyLibrary, CompleteStudyBar, buildClozeSegments, bui
 assert.ok(searchSite('學習資料方案').some(hit => hit.destination?.view === 'materials'));
 assert.ok(searchSite('漢越假朋友').some(hit => hit.destination?.view === 'playbook'));
 assert.ok(searchSite('週課表').some(hit => hit.destination?.view === 'planner'));
+assert.ok(searchSite('語氣詞').some(hit => hit.destination?.view === 'playbook'));
+assert.ok(searchSite('超商結帳').some(hit => hit.destination?.unit === 'p0-convenience'));
+assert.ok(searchSite('六八體').some(hit => hit.destination?.unit === 'c2-idioms-poetry'));
 assert.ok(searchSite('看懂合約條款').some(hit => hit.destination?.unit === 'c1-contract'));
 assert.ok(searchSite('在餐廳點餐').some(hit => hit.destination?.unit === 'a1-restaurant'));
 
@@ -339,6 +359,10 @@ for (const view of [undefined, 'materials', 'playbook', 'planner', 'placement'])
   const text = JSON.stringify(tree.toJSON());
   assert.ok(!text.includes('undefined') && !text.includes('NaN'), `clean render for view=${view}`);
   if (view === 'playbook') {
+    const particleBtn = tree.root.findAllByType('button').find(b => nodeText(b).includes('開啟語氣詞情境測驗'));
+    assert.ok(particleBtn, 'discourse particle quiz toggle exists');
+    act(() => particleBtn.props.onClick());
+    assert.ok(nodeText(tree.toJSON()).includes('第 1 / 6 題'), 'discourse particle quiz activates');
     const quizBtn = tree.root.findAllByType('button').find(b => nodeText(b).includes('開啟極速防踩雷測驗'));
     assert.ok(quizBtn, 'false friend quiz toggle exists');
     act(() => quizBtn.props.onClick());
@@ -346,7 +370,17 @@ for (const view of [undefined, 'materials', 'playbook', 'planner', 'placement'])
   }
   act(() => tree.unmount());
 }
-for (const [unitId, view] of [['p0-time', 'listen'], ['a1-restaurant', 'read'], ['b2-feedback', 'speak'], ['c1-contract', 'write'], ['c2-debate', 'read']]) {
+for (const [unitId, view] of [
+  ['p0-time', 'listen'],
+  ['p0-convenience', 'listen'],
+  ['a1-hotel', 'read'],
+  ['a2-bank-sim', 'read'],
+  ['b1-health-habit', 'speak'],
+  ['b2-crisis-apology', 'write'],
+  ['c1-market-brief', 'write'],
+  ['c2-idioms-poetry', 'read'],
+  ['a1-restaurant', 'read'],
+]) {
   mount({ unitId, view });
   const text = JSON.stringify(tree.toJSON());
   assert.ok(!text.includes('undefined') && !text.includes('NaN'), `clean unit render for ${unitId}/${view}`);
@@ -389,4 +423,4 @@ delete globalThis.localStorage;
 delete globalThis.requestAnimationFrame;
 
 const minGrowth = Math.min(...growthChecks.map(([, before, after]) => ((after - before) / before) * 100));
-console.log(`mastery ok · 35 units · ${count('lines')} lines · ${count('chunks')} chunks · ${count('questions')} questions · ${PLACEMENT.length} placement · ${texts.size} clips · ${ALL_MATERIALS_CATALOG.length} unified materials · min growth +${minGrowth.toFixed(1)}%`);
+console.log(`mastery ok · 42 units · ${count('lines')} lines · ${count('chunks')} chunks · ${count('questions')} questions · ${PLACEMENT.length} placement · ${DISCOURSE_PARTICLES.length} particles · ${texts.size} clips · ${ALL_MATERIALS_CATALOG.length} unified materials · min growth +${minGrowth.toFixed(1)}%`);

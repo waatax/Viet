@@ -426,14 +426,19 @@ export const LINTS = [
   [edge('(?:hai|ba|bốn|năm|sáu|bảy|tám|chín) mươi một'), '21、31、41… 個位數的 1 讀 mốt（hai mươi mốt）。'],
   [edge('uống (?:phở|bún|canh|súp|cháo)'), '喝湯、喝粥、吃湯麵在越語一律用 ăn（ăn phở、ăn canh、ăn cháo），不用 uống。'],
   [edge('này (?:người|nhà|xe|áo|quán|công việc|vấn đề|món|phòng)'), '指示詞 này / kia / đó 放在名詞後面：người này、vấn đề này。'],
+  [edge('biểu tình (?:vui|buồn|tươi|lạ|trên mặt|khuôn mặt|của khuôn mặt)'), '漢越假朋友：biểu tình 是「遊行示威抗議」；臉部「表情」請用 biểu cảm。'],
+  [edge('(?:tối đa|tối thiểu) nhất'), 'tối đa（最多／上限）與 tối thiểu（最少／下限）本身已是極值，不疊加 nhất。'],
+  [edge('(?:cảm ơn|xin lỗi) cho (?:anh|chị|em|bạn|cô|chú|bác|quý)'), 'cảm ơn 與 xin lỗi 直接接對象（cảm ơn anh、xin lỗi chị），不加介詞 cho。'],
+  [edge('đang (?:đã|sẽ) '), '時貌副詞 đang（進行）、đã（完成）、sẽ（將來）不直接疊用。'],
 ];
 
-/** Summarizes a completed 3-axis placement diagnostic into a recommended stage & skill profile. */
+/** Summarizes a completed 4-axis placement diagnostic into a recommended stage & skill profile. */
 export function buildPlacementReport(recommendedStage, answers = []) {
   const axes = {
     listen: { label: '聽力辨識', correct: 0, total: 0 },
     read: { label: '閱讀理解', correct: 0, total: 0 },
-    usage: { label: '語法與語用', correct: 0, total: 0 },
+    usage: { label: '語法結構', correct: 0, total: 0 },
+    pragmatics: { label: '語用與文化', correct: 0, total: 0 },
   };
   for (const ans of answers) {
     const bucket = axes[ans.kind];
